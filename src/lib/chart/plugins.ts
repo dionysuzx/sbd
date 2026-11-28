@@ -8,6 +8,7 @@ export type MilestoneMarkerOptions = {
 	readonly label: string;
 	readonly scale: StrokeScale;
 	readonly font: string;
+	readonly labelAlign?: 'left' | 'right';
 };
 
 export type ReferenceLine = {
@@ -23,10 +24,21 @@ export type ReferenceLinesOptions = {
 	readonly font: string;
 };
 
+export type TargetBandOptions = {
+	readonly yMin: number;
+	readonly yMax: number;
+	readonly label: string;
+	readonly fill: string;
+	readonly labelColor: string;
+	readonly scale: StrokeScale;
+	readonly font: string;
+};
+
 declare module 'chart.js' {
 	interface PluginOptionsByType<TType extends ChartType> {
 		milestoneMarker?: MilestoneMarkerOptions | false;
 		referenceLines?: ReferenceLinesOptions | false;
+		targetBand?: TargetBandOptions | false;
 	}
 }
 
@@ -81,9 +93,14 @@ export const milestoneMarker: Plugin<'line'> = {
 		ctx.stroke();
 		ctx.font = `600 ${scale.labelFont}px ${options.font}`;
 		ctx.fillStyle = milestoneColors.label;
-		ctx.textAlign = 'left';
 		ctx.textBaseline = 'top';
-		ctx.fillText(options.label, x + 4, area.top + 2);
+		if (options.labelAlign === 'right') {
+			ctx.textAlign = 'right';
+			ctx.fillText(options.label, x - 4, area.top + 2);
+		} else {
+			ctx.textAlign = 'left';
+			ctx.fillText(options.label, x + 4, area.top + 2);
+		}
 		ctx.restore();
 	}
 };
@@ -108,6 +125,35 @@ export const referenceLines: Plugin<'line'> = {
 			ctx.textAlign = 'right';
 			ctx.textBaseline = 'bottom';
 			ctx.fillText(line.label, area.right - 2, y - 2);
+		}
+		ctx.restore();
+	}
+};
+
+export const targetBand: Plugin<'line'> = {
+	id: 'targetBand',
+	beforeDatasetsDraw(chart, _, options: TargetBandOptions) {
+		if (typeof options?.yMin !== 'number' || typeof options?.yMax !== 'number') return;
+		const { chartArea: area, ctx } = chart;
+		const yHigh = chart.scales.y.getPixelForValue(options.yMax);
+		const yLow = chart.scales.y.getPixelForValue(options.yMin);
+		const top = Math.max(area.top, Math.min(yHigh, yLow));
+		const bottom = Math.min(area.bottom, Math.max(yHigh, yLow));
+		if (bottom <= top) return;
+		ctx.save();
+		ctx.fillStyle = options.fill;
+		ctx.fillRect(area.left, top, area.right - area.left, bottom - top);
+		ctx.font = `600 ${options.scale.labelFont}px ${options.font}`;
+		ctx.fillStyle = options.labelColor;
+		ctx.textAlign = 'left';
+		const labelHeight = options.scale.labelFont;
+		const bandHeight = bottom - top;
+		if (bandHeight > labelHeight + 6) {
+			ctx.textBaseline = 'bottom';
+			ctx.fillText(options.label, area.left + 4, bottom - 2);
+		} else {
+			ctx.textBaseline = 'bottom';
+			ctx.fillText(options.label, area.left + 4, top - 2);
 		}
 		ctx.restore();
 	}

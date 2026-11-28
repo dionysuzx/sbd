@@ -7,6 +7,12 @@ export const plateColors = ['#C8102E', '#003DA5', '#E5A800', '#00843D', '#1A1A1A
 const fallbackPlateColors = ['#4B5563', '#374151', '#57534E'] as const;
 
 export const bodyweightColor = '#0072B2';
+export const bodyweightAverageColor = '#D55E00';
+
+export const targetBandColors = {
+	fill: 'rgba(180, 83, 9, 0.16)',
+	label: '#b45309'
+} as const;
 
 export const plateColorAt = (rank: number): string =>
 	rank < plateColors.length

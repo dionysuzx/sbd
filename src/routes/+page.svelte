@@ -111,6 +111,11 @@
 	</Collapsible>
 
 	<Collapsible title="Bodyweight">
-		<BodyweightOverview weighIns={data.weighIns} weightClasses={program.weightClasses} {timeline} />
+		<BodyweightOverview
+			weighIns={data.weighIns}
+			meetDate={program.meet.date}
+			weighInFloor={program.weightClasses.target}
+			competitionClass={program.weightClasses.next}
+		/>
 	</Collapsible>
 </main>

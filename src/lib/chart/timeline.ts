@@ -46,11 +46,11 @@ export function timelineAxis(timeline: Timeline, scale: StrokeScale): AxisOption
 	};
 }
 
-export function valueAxis(
-	text: string,
-	scale: StrokeScale,
-	range: { readonly suggestedMin: number; readonly suggestedMax: number }
-): AxisOptions {
+type ValueRange =
+	| { readonly min: number; readonly max: number }
+	| { readonly suggestedMin: number; readonly suggestedMax: number };
+
+export function valueAxis(text: string, scale: StrokeScale, range: ValueRange): AxisOptions {
 	return {
 		...range,
 		ticks: { font: { family: fontFamily, size: scale.tickFont } },

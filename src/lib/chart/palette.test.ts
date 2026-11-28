@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { markerShapes, plateColorAt, plateColors, plateColorsForCounts } from './palette.js';
+import {
+	bodyweightAverageColor,
+	bodyweightColor,
+	markerShapes,
+	plateColorAt,
+	plateColors,
+	plateColorsForCounts
+} from './palette.js';
 
 const relativeLuminance = (hex: string) => {
 	const [r, g, b] = [1, 3, 5].map((start) => {
@@ -16,6 +23,13 @@ const plateYellow = plateColors[2];
 
 describe('palette', () => {
 	it.each(cycleColors.filter((color) => color !== plateYellow))(
+		'%s meets the WCAG 3:1 contrast minimum for graphics on white',
+		(color) => {
+			expect(contrastOnWhite(color)).toBeGreaterThanOrEqual(3);
+		}
+	);
+
+	it.each([bodyweightColor, bodyweightAverageColor])(
 		'%s meets the WCAG 3:1 contrast minimum for graphics on white',
 		(color) => {
 			expect(contrastOnWhite(color)).toBeGreaterThanOrEqual(3);

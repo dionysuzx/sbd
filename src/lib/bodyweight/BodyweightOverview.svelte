@@ -1,42 +1,35 @@
 <script lang="ts">
+	import type { CalendarDate } from '#lib/calendar-date.js';
 	import { bodyweightChartConfiguration } from '#lib/chart/bodyweight-chart.js';
+	import Legend, { type LegendEntry } from '#lib/chart/Legend.svelte';
 	import { lineChart } from '#lib/chart/line-chart.svelte.js';
-	import { bodyweightColor, referenceLineColors } from '#lib/chart/palette.js';
-	import type { ReferenceLine } from '#lib/chart/plugins.js';
+	import { bodyweightAverageColor, bodyweightColor } from '#lib/chart/palette.js';
 	import { strokeScaleFor } from '#lib/chart/stroke-scale.js';
-	import type { Timeline } from '#lib/chart/timeline.js';
-	import { describeWeightClass, type WeightClass } from '#lib/competition/weight-class.js';
+	import type { WeightClass } from '#lib/competition/weight-class.js';
 	import { formatKilograms, formatPounds } from '#lib/mass.js';
-	import { summarizeBodyweight, type WeighIn } from './weigh-in.js';
+	import { summarizeBodyweight, targetBandWidthPounds, type WeighIn } from './weigh-in.js';
 
 	type Props = {
 		weighIns: readonly WeighIn[];
-		weightClasses: { target: WeightClass; next: WeightClass };
-		timeline: Timeline;
+		meetDate: CalendarDate;
+		weighInFloor: WeightClass;
+		competitionClass: WeightClass;
 	};
 
-	let { weighIns, weightClasses, timeline }: Props = $props();
+	let { weighIns, meetDate, weighInFloor, competitionClass }: Props = $props();
 
 	let chartWidth = $state(0);
 
-	const classLines = $derived<ReferenceLine[]>([
-		{
-			y: weightClasses.target.limitPounds,
-			label: describeWeightClass(weightClasses.target),
-			color: referenceLineColors.target,
-			dash: [6, 4]
-		},
-		{
-			y: weightClasses.next.limitPounds,
-			label: describeWeightClass(weightClasses.next),
-			color: referenceLineColors.next,
-			dash: [3, 3]
-		}
-	]);
-
-	const summary = $derived(summarizeBodyweight(weighIns, weightClasses.target));
-
-	const signed = (pounds: number) => `${pounds > 0 ? '+' : ''}${formatPounds(pounds)}`;
+	const floorPounds = $derived(weighInFloor.limitPounds);
+	const bandCeilingPounds = $derived(floorPounds + targetBandWidthPounds);
+	const summary = $derived(summarizeBodyweight(weighIns, floorPounds));
+	const classLimit = $derived(
+		`${competitionClass.kilograms} kg class limit: ${competitionClass.limitPounds.toFixed(1)} lb`
+	);
+	const legendEntries = [
+		{ kind: 'line', label: 'Bodyweight', color: bodyweightColor },
+		{ kind: 'line', label: '7-day average', color: bodyweightAverageColor }
+	] as const satisfies readonly LegendEntry[];
 </script>
 
 {#if summary}
@@ -45,23 +38,23 @@
 			Latest: <strong>{formatPounds(summary.latest.pounds)} lb</strong>
 			({formatKilograms(summary.latest.pounds)} kg)
 		</span>
-		{#if summary.weeklyChange !== undefined}
-			<span>7-day change: <strong>{signed(summary.weeklyChange)} lb</strong></span>
-		{/if}
-		<span>
-			{formatPounds(Math.abs(summary.marginBelowClass))} lb
-			{summary.marginBelowClass >= 0 ? 'under' : 'over'} the {weightClasses.target.kilograms} kg limit
-			({weightClasses.target.limitPounds.toFixed(1)} lb)
-		</span>
+		<span>7-day average: <strong>{formatPounds(summary.sevenDayAverage)} lb</strong></span>
+		<span>{summary.targetStatus}</span>
+		<span>{classLimit}</span>
 	</p>
+	<div class="legends">
+		<Legend entries={legendEntries} />
+	</div>
 	<div class="chart" role="img" aria-label="Bodyweight chart" bind:clientWidth={chartWidth}>
 		<canvas
 			{@attach lineChart(() =>
 				bodyweightChartConfiguration({
 					weighIns,
+					meetDate,
+					floorPounds,
+					bandCeilingPounds,
 					color: bodyweightColor,
-					classLines,
-					timeline,
+					averageColor: bodyweightAverageColor,
 					scale: strokeScaleFor(chartWidth)
 				})
 			)}
