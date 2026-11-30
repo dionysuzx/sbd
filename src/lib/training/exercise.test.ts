@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { markerShape } from '#lib/chart/palette.js';
-import { exercises, findVariation, loadKindOf, variationIndex } from './exercise.js';
+import { exercises, findVariation, isUnilateral, loadKindOf, variationIndex } from './exercise.js';
 
 describe('hamstring curl', () => {
 	const curl = exercises['hamstring-curl'];
@@ -52,5 +52,22 @@ describe('deadlift', () => {
 		expect(markerShape(variationIndex(deadlift, findVariation(deadlift, 'paused')))).toBe(
 			'triangle'
 		);
+	});
+});
+
+describe('half-kneeling Pallof press', () => {
+	const pallof = exercises['half-kneeling-pallof-press'];
+
+	it('is a weighted, unilateral accessory with a band variation', () => {
+		expect(pallof.name).toBe('Half-kneeling Pallof press with rotation');
+		expect(loadKindOf(pallof)).toBe('weight');
+		expect(isUnilateral(pallof)).toBe(true);
+		expect(pallof.variations.map((variation) => variation.id)).toEqual(['band']);
+	});
+
+	it('treats the band variation as a band load so it is not plotted by weight', () => {
+		const band = findVariation(pallof, 'band');
+		expect(band).toEqual({ id: 'band', label: 'Band', load: 'band' });
+		expect(loadKindOf(pallof, band)).toBe('band');
 	});
 });

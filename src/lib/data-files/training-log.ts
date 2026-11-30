@@ -57,8 +57,12 @@ function checkEffort(raw: RawSetGroup, exercise: Exercise): Checked<Effort> {
 	return valid({ measure, count, perSide: isUnilateral(exercise) });
 }
 
-function checkLoad(pounds: RawSetGroup['load'], exercise: Exercise): Checked<Load> {
-	const kind = loadKindOf(exercise);
+function checkLoad(
+	pounds: RawSetGroup['load'],
+	exercise: Exercise,
+	variation: Variation | undefined
+): Checked<Load> {
+	const kind = loadKindOf(exercise, variation);
 	if (kind === 'weight' || kind === 'added-to-bodyweight') {
 		return pounds === undefined
 			? invalid('load', `${exercise.name} needs a load in pounds`)
@@ -86,8 +90,8 @@ function checkVariation(
 
 function checkSetGroup(raw: RawSetGroup, exercise: Exercise): Checked<SetGroup> {
 	const effort = checkEffort(raw, exercise);
-	const load = checkLoad(raw.load, exercise);
 	const variation = checkVariation(raw.variation, exercise);
+	const load = checkLoad(raw.load, exercise, variation.ok ? variation.value : undefined);
 	if (!effort.ok || !load.ok || !variation.ok) {
 		return { ok: false, problems: [effort, load, variation].flatMap(problemsOf) };
 	}

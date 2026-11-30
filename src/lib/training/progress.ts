@@ -41,8 +41,16 @@ export function progressAxisLabel(exercise: Exercise): string {
 const heaviest = (groups: readonly SetGroup[]) =>
 	groups.reduce((best, group) => (progressValue(group) > progressValue(best) ? group : best));
 
+function chartsByWeight(exercise: Exercise): boolean {
+	const kind = loadKindOf(exercise);
+	return kind === 'weight' || kind === 'added-to-bodyweight';
+}
+
 function workingSets(session: Session): readonly SetGroup[] {
-	return session.setGroups.filter((group) => !group.warmup);
+	return session.setGroups.filter((group) => {
+		if (group.warmup) return false;
+		return !chartsByWeight(session.exercise) || loadPounds(group.load) !== undefined;
+	});
 }
 
 export function progressSeries(exercise: Exercise, sessions: readonly Session[]): ProgressSeries[] {

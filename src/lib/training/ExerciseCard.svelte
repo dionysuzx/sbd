@@ -38,7 +38,11 @@
 
 	const variationEntries = $derived.by((): LegendEntry[] => {
 		const logged = new Set(
-			sessions.flatMap((session) => session.setGroups.map((group) => group.variation?.id))
+			series.flatMap(({ points }) =>
+				points.flatMap((point) =>
+					point.groups.flatMap((group) => (group.variation ? [group.variation.id] : []))
+				)
+			)
 		);
 		const used = exercise.variations
 			.map((variation, index) => ({ variation, index }))

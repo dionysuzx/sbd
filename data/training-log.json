@@ -1567,6 +1567,7 @@
 			{
 				"sets": 3,
 				"reps": 10,
+				"variation": "band",
 				"note": "Blue band. Band weight unknown. Per Sina's email."
 			}
 		]
@@ -1810,9 +1811,22 @@
 		"source": "trainer-log",
 		"setGroups": [
 			{
-				"sets": 3,
+				"sets": 1,
 				"reps": 10,
-				"note": "Per side. Sets at 30, 40, then 50 lb; felt good. RPE not reported."
+				"load": 30,
+				"note": "Per side. Felt good. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 10,
+				"load": 40,
+				"note": "Per side. Felt good. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 10,
+				"load": 50,
+				"note": "Per side. Felt good. RPE not reported."
 			}
 		]
 	},
@@ -2005,7 +2019,8 @@
 			{
 				"sets": 3,
 				"reps": 10,
-				"note": "30 lb. Per side."
+				"load": 30,
+				"note": "Per side."
 			}
 		]
 	},
@@ -2154,9 +2169,21 @@
 		"source": "trainer-log",
 		"setGroups": [
 			{
-				"sets": 3,
+				"sets": 1,
 				"reps": 10,
-				"note": "Per side. Done before deadlifts while the platform was busy. Sets at 40, 50, then 60 lb; next time all 3 at 60. RPE not reported."
+				"load": 40,
+				"note": "Per side. Done before deadlifts while the platform was busy. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 10,
+				"load": 50
+			},
+			{
+				"sets": 1,
+				"reps": 10,
+				"load": 60,
+				"note": "Next time all 3 at 60."
 			}
 		]
 	},
@@ -2241,6 +2268,112 @@
 				"reps": 20,
 				"load": 25,
 				"note": "Load per dumbbell. RPE not reported."
+			}
+		]
+	},
+	{
+		"date": "2026-11-29",
+		"exercise": "squat",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 330,
+				"rpe": 8,
+				"variation": "paused",
+				"note": "Belted, 2-second pause. RPE assumed at target (8). Session duration 3.5 hours (walk-in to walk-out)."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 330,
+				"rpe": 8,
+				"variation": "paused",
+				"note": "Belted, 2-second pause. RPE assumed at target (8)."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 335,
+				"rpe": 8.5,
+				"variation": "paused",
+				"note": "Belted, 2-second pause."
+			}
+		]
+	},
+	{
+		"date": "2026-11-29",
+		"exercise": "bench",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 270,
+				"rpe": 8.5,
+				"variation": "paused",
+				"note": "Comp standard. RPE assumed at target (8.5)."
+			},
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 270,
+				"rpe": 9.5,
+				"variation": "paused",
+				"note": "Comp standard."
+			},
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 260,
+				"rpe": 8.5,
+				"variation": "paused",
+				"note": "Comp standard. Dropped from 270 after the previous set ran to RPE 9.5. RPE assumed at 8.5 (not reported)."
+			}
+		]
+	},
+	{
+		"date": "2026-11-29",
+		"exercise": "deadlift",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 330.5,
+				"rpe": 7.5,
+				"variation": "conventional",
+				"note": "150 kg (2 red + green + white/side), hook grip, no straps. First double. RPE assumed at target (7.5)."
+			},
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 330.5,
+				"rpe": 7.5,
+				"variation": "conventional",
+				"note": "150 kg, straps. RPE assumed at target (7.5)."
+			},
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 330.5,
+				"rpe": 7.5,
+				"variation": "conventional",
+				"note": "150 kg, straps. Felt meh; positioning is there but he doesn't feel strong in it. An observer said he may not be starting tight. Flagged for Sina. RPE assumed at target (7.5)."
+			}
+		]
+	},
+	{
+		"date": "2026-11-29",
+		"exercise": "half-kneeling-pallof-press",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 10,
+				"load": 60,
+				"note": "Per side. RPE not reported."
 			}
 		]
 	}

@@ -49,6 +49,30 @@ const hamstringCurls = TrainingLog.parse([
 	}
 ]);
 
+const pallof = TrainingLog.parse([
+	{
+		date: '2026-11-16',
+		exercise: 'half-kneeling-pallof-press',
+		source: 'trainer-log',
+		setGroups: [{ sets: 3, reps: 10, variation: 'band' }]
+	},
+	{
+		date: '2026-11-19',
+		exercise: 'half-kneeling-pallof-press',
+		source: 'trainer-log',
+		setGroups: [
+			{ sets: 1, reps: 10, load: 30 },
+			{ sets: 1, reps: 10, load: 40 },
+			{ sets: 1, reps: 10, load: 50 }
+		]
+	},
+	{
+		date: '2026-11-23',
+		exercise: 'half-kneeling-pallof-press',
+		source: 'trainer-log',
+		setGroups: [{ sets: 3, reps: 10, load: 30 }]
+	}
+]);
 describe('progressSeries', () => {
 	it('plots the heaviest working set per day, one series per rep count', () => {
 		const series = progressSeries(exercises.bench, bench);
@@ -68,6 +92,13 @@ describe('progressSeries', () => {
 			['12 reps', [90, 45]]
 		]);
 		expect(series[0].points.map((point) => point.top.variation?.id)).toEqual(['seated', 'lying']);
+	});
+
+	it('plots cable Pallof presses by weight and leaves the band session off the chart', () => {
+		const series = progressSeries(exercises['half-kneeling-pallof-press'], pallof);
+		expect(series.map(({ label, points }) => [label, points.map((point) => point.value)])).toEqual([
+			['10 reps', [50, 30]]
+		]);
 	});
 });
 

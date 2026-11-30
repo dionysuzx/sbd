@@ -97,6 +97,23 @@ describe('TrainingLog', () => {
 		]);
 	});
 
+	it('lets a band variation omit pounds on a weighted accessory', () => {
+		const pallof = (group: Record<string, unknown>) => ({
+			date: '2026-11-16',
+			exercise: 'half-kneeling-pallof-press',
+			source: 'trainer-log',
+			setGroups: [group]
+		});
+		expect(TrainingLog.safeParse([pallof({ sets: 3, reps: 10, variation: 'band' })]).success).toBe(
+			true
+		);
+		expect(issuesFor([pallof({ sets: 3, reps: 10, variation: 'band', load: 30 })])).toEqual([
+			'Half-kneeling Pallof press with rotation uses band only and takes no load'
+		]);
+		expect(issuesFor([pallof({ sets: 3, reps: 10 })])).toEqual([
+			'Half-kneeling Pallof press with rotation needs a load in pounds'
+		]);
+	});
 	it('rejects impossible dates and unknown fields', () => {
 		expect(TrainingLog.safeParse([{ ...squat(), date: '2026-02-30' }]).success).toBe(false);
 		expect(TrainingLog.safeParse([squat({ weight_lb: 235 })]).success).toBe(false);

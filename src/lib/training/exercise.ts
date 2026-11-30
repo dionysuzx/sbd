@@ -29,9 +29,14 @@ export const exerciseIds = [
 
 export type ExerciseId = (typeof exerciseIds)[number];
 
-export type Variation = { readonly id: string; readonly label: string };
-
 export type LoadKind = 'weight' | 'bodyweight' | 'added-to-bodyweight' | 'band';
+
+export type Variation = {
+	readonly id: string;
+	readonly label: string;
+	readonly load?: LoadKind;
+};
+
 export type Measure = 'reps' | 'seconds';
 
 type ExerciseShape = {
@@ -56,8 +61,8 @@ export type Exercise = MainLift | Accessory;
 
 export const BAR_POUNDS = 45;
 
-export function loadKindOf(exercise: Exercise): LoadKind {
-	return exercise.category === 'main-lift' ? 'weight' : exercise.load;
+export function loadKindOf(exercise: Exercise, variation?: Variation): LoadKind {
+	return variation?.load ?? (exercise.category === 'main-lift' ? 'weight' : exercise.load);
 }
 
 export function measureOf(exercise: Exercise): Measure {
@@ -179,7 +184,10 @@ export const exercises: { readonly [Id in ExerciseId]: Exercise & { readonly id:
 	'half-kneeling-pallof-press': accessory(
 		'half-kneeling-pallof-press',
 		'Half-kneeling Pallof press with rotation',
-		{ load: 'band', unilateral: true }
+		{
+			unilateral: true,
+			variations: [{ id: 'band', label: 'Band', load: 'band' }]
+		}
 	),
 	'hammer-strength-prone-row': accessory('hammer-strength-prone-row', 'Hammer Strength prone row', {
 		unilateral: true,
