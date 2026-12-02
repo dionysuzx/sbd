@@ -2376,5 +2376,48 @@
 				"note": "Per side. RPE not reported."
 			}
 		]
+	},
+	{
+		"date": "2026-12-01",
+		"exercise": "squat",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 325,
+				"rpe": 8,
+				"variation": "low-bar-belted",
+				"note": "Evening after Sina PT visit that morning; tired (2nd day of 5 AM wake). RPE assumed at target (8); David didn't report RPE."
+			},
+			{
+				"sets": 2,
+				"reps": 2,
+				"load": 335,
+				"rpe": 8,
+				"variation": "low-bar-belted",
+				"note": "Top doubles, hold from Nov 23. RPE assumed at target (8); David didn't report RPE."
+			},
+			{
+				"sets": 1,
+				"reps": 5,
+				"load": 295,
+				"rpe": 8,
+				"variation": "low-bar-belted",
+				"note": "Back-off. RPE assumed at target (8); David didn't report RPE."
+			}
+		]
+	},
+	{
+		"date": "2026-12-01",
+		"exercise": "leg-press",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 8,
+				"load": 340,
+				"rpe": 8,
+				"note": "Plates only, three 45s + 35 per side (340 lb plates; sled weight unknown). Bump from 320. RPE assumed at target (8); David didn't report RPE. RFE lunges, quad extension and Pallof skipped (tired, PT same day)."
+			}
+		]
 	}
 ]
