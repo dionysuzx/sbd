@@ -2382,20 +2382,12 @@
 		"exercise": "squat",
 		"setGroups": [
 			{
-				"sets": 1,
-				"reps": 2,
-				"load": 325,
-				"rpe": 8,
-				"variation": "low-bar-belted",
-				"note": "Evening after Sina PT visit that morning; tired (2nd day of 5 AM wake). RPE assumed at target (8); David didn't report RPE."
-			},
-			{
-				"sets": 2,
+				"sets": 3,
 				"reps": 2,
 				"load": 335,
 				"rpe": 8,
 				"variation": "low-bar-belted",
-				"note": "Top doubles, hold from Nov 23. RPE assumed at target (8); David didn't report RPE."
+				"note": "All three top doubles at 335 (hold from Nov 23 top). Evening after Sina PT visit that morning; tired (2nd day of 5 AM wake). RPE assumed at target (8); David didn't report RPE."
 			},
 			{
 				"sets": 1,
