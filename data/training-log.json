@@ -2411,5 +2411,39 @@
 				"note": "Plates only, three 45s + 35 per side (340 lb plates; sled weight unknown). Bump from 320. RPE assumed at target (8); David didn't report RPE. RFE lunges, quad extension and Pallof skipped (tired, PT same day)."
 			}
 		]
+	},
+	{
+		"date": "2026-12-02",
+		"exercise": "bench",
+		"setGroups": [
+			{
+				"sets": 4,
+				"reps": 5,
+				"load": 230,
+				"rpe": 8,
+				"variation": "paused",
+				"note": "Comp standard. Hold from Nov 25 (230 x5 sets at RPE 8.5). Midday session on a very poor night's sleep (lay awake until ~7:40 AM). RPE assumed at target; David didn't report RPE. Session duration and rest times not reported; accessories after pin press skipped to get home early."
+			}
+		]
+	},
+	{
+		"date": "2026-12-02",
+		"exercise": "seated-pin-press",
+		"setGroups": [
+			{
+				"sets": 2,
+				"reps": 5,
+				"load": 135,
+				"rpe": 8,
+				"note": "Same setup as Nov 25 (narrow grip, beltless, no backrest). RPE assumed at target; David didn't report RPE."
+			},
+			{
+				"sets": 1,
+				"reps": 5,
+				"load": 140,
+				"rpe": 8,
+				"note": "Bumped last set to 140. RPE assumed at target; David didn't report RPE."
+			}
+		]
 	}
 ]
