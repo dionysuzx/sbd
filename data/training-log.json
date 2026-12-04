@@ -2380,6 +2380,7 @@
 	{
 		"date": "2026-12-01",
 		"exercise": "squat",
+		"source": "trainer-log",
 		"setGroups": [
 			{
 				"sets": 3,
@@ -2402,6 +2403,7 @@
 	{
 		"date": "2026-12-01",
 		"exercise": "leg-press",
+		"source": "trainer-log",
 		"setGroups": [
 			{
 				"sets": 3,
@@ -2415,6 +2417,7 @@
 	{
 		"date": "2026-12-02",
 		"exercise": "bench",
+		"source": "trainer-log",
 		"setGroups": [
 			{
 				"sets": 4,
@@ -2429,6 +2432,7 @@
 	{
 		"date": "2026-12-02",
 		"exercise": "seated-pin-press",
+		"source": "trainer-log",
 		"setGroups": [
 			{
 				"sets": 2,
@@ -2443,6 +2447,100 @@
 				"load": 140,
 				"rpe": 8,
 				"note": "Bumped last set to 140. RPE assumed at target; David didn't report RPE."
+			}
+		]
+	},
+	{
+		"date": "2026-12-03",
+		"exercise": "deadlift",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 5,
+				"load": 319.5,
+				"rpe": 7.5,
+				"variation": "conventional",
+				"note": "145 kg (two red + green + black per side). David confirmed the plates on Dec 4 and said it all felt fine. Prescribed target was 142.5 kg (314 lb); this is the 145 kg fallback when there are no 1.25 kg change plates, a small bump from that target and a hold from 145 kg x5 at RPE 7 on Nov 19. Sets and reps assumed 3x5 as prescribed. RPE assumed at the week's 7.5 target; no number reported. Session duration and rest times not reported."
+			}
+		]
+	},
+	{
+		"date": "2026-12-03",
+		"exercise": "pull-up",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 2,
+				"reps": 8,
+				"note": "+10 lb added. First two sets. Reps assumed 8 as prescribed. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 8,
+				"note": "Last set bodyweight. David said on Dec 4 he thinks the last set was bodyweight. Reps assumed 8 as prescribed. RPE not reported."
+			}
+		]
+	},
+	{
+		"date": "2026-12-03",
+		"exercise": "lat-pullover",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 8,
+				"load": 50,
+				"variation": "glute-bridge",
+				"note": "Dumbbell lat pullover in the glute bridge, not the straight-arm pulldown. Bump from 40 lb on Nov 9. Sets and reps assumed 3x8 as prescribed. RPE not reported."
+			}
+		]
+	},
+	{
+		"date": "2026-12-03",
+		"exercise": "hamstring-curl",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 20,
+				"load": 50,
+				"variation": "lying",
+				"note": "First set. Bump from 45 lb 2x20 on Nov 27. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 20,
+				"load": 60,
+				"rpe": 8.5,
+				"variation": "lying",
+				"note": "Last set. Bump from 45 lb on Nov 27."
+			}
+		]
+	},
+	{
+		"date": "2026-12-03",
+		"exercise": "curl",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 2,
+				"reps": 20,
+				"load": 25,
+				"note": "Load per dumbbell. David said on Dec 4 he thinks he did 25 lb for 20 reps, and that he got the curls in. Sets assumed 2 as prescribed. Hold from Nov 27. RPE not reported."
+			}
+		]
+	},
+	{
+		"date": "2026-12-03",
+		"exercise": "half-kneeling-pallof-press",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 10,
+				"load": 60,
+				"note": "Per side. David said on Dec 4 he thinks he did 60 lb as prescribed, and that he got the Pallof in. Hold from Nov 29. RPE not reported."
 			}
 		]
 	}
