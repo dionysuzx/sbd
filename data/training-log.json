@@ -2543,5 +2543,114 @@
 				"note": "Per side. David said on Dec 4 he thinks he did 60 lb as prescribed, and that he got the Pallof in. Hold from Nov 29. RPE not reported."
 			}
 		]
+	},
+	{
+		"date": "2026-12-05",
+		"exercise": "squat",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 340,
+				"rpe": 6,
+				"variation": "paused",
+				"note": "Belted, 2-second pause. Run by feel to Sina's RPE targets. Session duration and rest times not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 345,
+				"rpe": 7.5,
+				"variation": "paused",
+				"note": "Belted, 2-second pause."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 350,
+				"rpe": 8.5,
+				"variation": "paused",
+				"note": "Belted, 2-second pause. Top single; bump from 335 lb on Nov 29."
+			}
+		]
+	},
+	{
+		"date": "2026-12-05",
+		"exercise": "bench",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 255,
+				"rpe": 8,
+				"variation": "paused",
+				"note": "Comp standard."
+			},
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 255,
+				"rpe": 7,
+				"variation": "paused",
+				"note": "Comp standard."
+			},
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 260,
+				"rpe": 8,
+				"variation": "paused",
+				"note": "Comp standard. Planned taper drop from 270 lb on Nov 29. David reported RPE 7.75; logged as 8 because the log uses half-point RPEs."
+			}
+		]
+	},
+	{
+		"date": "2026-12-05",
+		"exercise": "deadlift",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 341.5,
+				"rpe": 7,
+				"variation": "conventional",
+				"note": "155 kg (two red + yellow + black per side, no collars). Hook grip, no straps. First single; skipped the planned 150 kg opener-single."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 352.5,
+				"rpe": 7.5,
+				"variation": "conventional",
+				"note": "160 kg (two red + yellow + white per side). Hook grip, no straps. Top single; bump from 150 kg x2 on Nov 29."
+			},
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 314,
+				"rpe": 7,
+				"variation": "conventional",
+				"note": "142.5 kg (two red + green + 1.25 chrome per side), 89% of the 160 kg top single per Sina's 88-90% back-off rule. Back-off 1 of 3."
+			},
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 314,
+				"rpe": 6,
+				"variation": "conventional",
+				"note": "142.5 kg. Back-off 2 of 3."
+			},
+			{
+				"sets": 1,
+				"reps": 2,
+				"load": 314,
+				"rpe": 7,
+				"variation": "conventional",
+				"note": "142.5 kg. Back-off 3 of 3."
+			}
+		]
 	}
 ]
