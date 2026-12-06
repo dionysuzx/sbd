@@ -33,7 +33,7 @@ describe('ProgramWeeks', () => {
 		]);
 	});
 
-	it('plans RPE and volume, never loads', () => {
+	it('plans RPE and volume, never pound loads', () => {
 		expect(
 			issuesFor([
 				week({
@@ -41,6 +41,68 @@ describe('ProgramWeeks', () => {
 				})
 			])
 		).not.toEqual([]);
+	});
+
+	it('plans kilo loads only for barbell lifts in meet week', () => {
+		const withKg = (phase: string, exercise: string, kg: number) =>
+			week({
+				start: '2026-12-07',
+				phase,
+				days: [{ date: '2026-12-07', title: 'Lift', work: [{ exercise, sets: 1, reps: 1, kg }] }]
+			});
+		expect(issuesFor([withKg('meet-week', 'deadlift', 137.5)])).toEqual([]);
+		expect(issuesFor([withKg('build', 'deadlift', 137.5)])).toEqual([
+			'loads are planned only in meet week; other weeks go by RPE'
+		]);
+		expect(issuesFor([withKg('meet-week', 'curl', 20)])).toEqual(['Curl is not a barbell lift']);
+		expect(issuesFor([withKg('meet-week', 'deadlift', 101)])).toEqual([
+			'load must build from kilo plates on a collarless 20 kg bar'
+		]);
+	});
+
+	it('checks that meet-day warm-ups and attempts climb', () => {
+		const lift = (exercise: string, warmUps: number[], attempts: number[]) => ({
+			exercise,
+			warmUps: warmUps.map((kg) => ({ kg, reps: 1 })),
+			attempts: attempts.map((kg) => ({ kg }))
+		});
+		const meetWeek = (meet: unknown) =>
+			week({
+				start: '2026-12-07',
+				phase: 'meet-week',
+				days: [{ date: '2026-12-12', title: 'Meet', work: [], meet }]
+			});
+		const good = [
+			lift('squat', [60, 137.5], [150, 160, 167.5]),
+			lift('bench', [50, 110], [120, 125, 130]),
+			lift('deadlift', [70, 137.5], [150, 162.5, 170])
+		];
+		expect(issuesFor([meetWeek(good)])).toEqual([]);
+		expect(issuesFor([meetWeek([good[1], good[0], good[2]])])).not.toEqual([]);
+		expect(
+			issuesFor([meetWeek([lift('squat', [60, 150], [150, 160, 167.5]), good[1], good[2]])])
+		).toEqual(['the last warm-up must be lighter than the opener']);
+		expect(
+			issuesFor([meetWeek([lift('squat', [60, 137.5], [150, 147.5, 167.5]), good[1], good[2]])])
+		).toEqual(['attempts must climb']);
+		expect(
+			issuesFor([meetWeek([lift('squat', [60, 137.5], [151, 160, 167.5]), good[1], good[2]])])
+		).toEqual(['load must build from kilo plates on a 20 kg bar with 2.5 kg collars']);
+	});
+
+	it("matches Mon/Wed singles to meet-day last warm-ups, per Sina's plan", () => {
+		const meetWeek = ProgramWeeks.parse(committedWeeks).at(-1)!;
+		const meet = meetWeek.days.find((day) => day.meet)!.meet!;
+		const lastWarmUp = Object.fromEntries(
+			meet.map((lift) => [lift.exercise.id, lift.warmUps.at(-1)!.kg])
+		);
+		const singles = meetWeek.days.flatMap((day) =>
+			day.work.filter((item) => item.effort.count.max === 1 && item.kg !== undefined)
+		);
+		const firstSingle = (id: string) => singles.find((item) => item.exercise.id === id)!.kg;
+		expect(firstSingle('squat')).toBe(lastWarmUp.squat);
+		expect(firstSingle('bench')).toBe(lastWarmUp.bench);
+		expect(firstSingle('deadlift')).toBe(lastWarmUp.deadlift);
 	});
 
 	it('rejects a week that does not start on Monday', () => {

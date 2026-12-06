@@ -2,6 +2,9 @@
 	import { formatWeekdayDate, type CalendarDate } from '#lib/calendar-date.js';
 	import type { Meet } from '#lib/competition/meet.js';
 	import LinkedText from './LinkedText.svelte';
+	import MeetDayPlan from './MeetDayPlan.svelte';
+	import Plates from './Plates.svelte';
+	import { describeLoad } from './plates.js';
 	import { describeIntensity } from './intensity.js';
 	import {
 		describeDose,
@@ -50,7 +53,7 @@
 
 	<ol>
 		{#each week.days as day (day.date)}
-			<li class:today={day.date === today} class:rest={day.work.length === 0}>
+			<li class:today={day.date === today} class:rest={day.work.length === 0 && !day.meet}>
 				<p class="day">
 					<strong>{formatWeekdayDate(day.date)}</strong>
 					<span>{day.title}</span>
@@ -67,10 +70,18 @@
 								<span class="dose">
 									{describeDose(item)}{#if item.rpe}&nbsp;{describeRpe(item.rpe)}{/if}
 								</span>
+								{#if item.kg !== undefined}
+									<span class="load"
+										>{describeLoad(item.kg)} <Plates kg={item.kg} setup="gym" /></span
+									>
+								{/if}
 								{#if item.note}<span class="note"><LinkedText text={item.note} /></span>{/if}
 							</li>
 						{/each}
 					</ul>
+				{/if}
+				{#if day.meet}
+					<MeetDayPlan lifts={day.meet} />
 				{/if}
 			</li>
 		{/each}
@@ -187,6 +198,14 @@
 	.dose {
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
+	}
+
+	.load {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 4px;
+		font-variant-numeric: tabular-nums;
 	}
 
 	ul .note {

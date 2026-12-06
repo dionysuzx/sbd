@@ -1,17 +1,26 @@
 import { z } from 'zod';
 import { daysBetween, dayNumber, isMonday } from '#lib/calendar-date.js';
 import { plannedRpe } from '#lib/plan/intensity.js';
+import { platesPerSide, type BarSetup, type Kilograms } from '#lib/plan/plates.js';
 import {
 	containsDate,
 	phases,
+	type Attempt,
 	type CountRange,
+	type MeetLiftPlan,
 	type PlannedDay,
 	type Prescription,
 	type RpeTarget,
 	type TrainingWeek,
 	type WeekIntensity
 } from '#lib/plan/training-week.js';
-import { exerciseIds, exercises, isUnilateral, measureOf } from '#lib/training/exercise.js';
+import {
+	exerciseIds,
+	exercises,
+	isUnilateral,
+	measureOf,
+	type MainLift
+} from '#lib/training/exercise.js';
 import { CalendarDate, Count, Rpe } from './primitives.js';
 
 const Note = z.string().trim().min(1);
@@ -62,6 +71,18 @@ const IntensityFile = z
 		message: 'intensity needs a main-lift or bench target'
 	}) satisfies z.ZodType<WeekIntensity, unknown>;
 
+const barLoad = (setup: BarSetup) =>
+	z
+		.number()
+		.positive()
+		.refine(
+			(kg) => platesPerSide(kg, setup) !== undefined,
+			setup === 'gym'
+				? 'load must build from kilo plates on a collarless 20 kg bar'
+				: 'load must build from kilo plates on a 20 kg bar with 2.5 kg collars'
+		)
+		.transform((kg) => kg as Kilograms);
+
 const PrescriptionFile = z
 	.strictObject({
 		exercise: z.enum(exerciseIds),
@@ -69,10 +90,20 @@ const PrescriptionFile = z
 		reps: CountOrRange.optional(),
 		seconds: CountOrRange.optional(),
 		rpe: RpeTargetFile.optional(),
+		kg: barLoad('gym').optional(),
 		note: Note.optional()
 	})
 	.transform((raw, context): Prescription => {
 		const exercise = exercises[raw.exercise];
+		if (raw.kg !== undefined && exercise.category !== 'main-lift') {
+			context.issues.push({
+				code: 'custom',
+				message: `${exercise.name} is not a barbell lift`,
+				input: raw,
+				path: ['kg']
+			});
+			return z.NEVER;
+		}
 		const measure = measureOf(exercise);
 		const [expected, unexpected] =
 			measure === 'reps' ? (['reps', 'seconds'] as const) : (['seconds', 'reps'] as const);
@@ -91,15 +122,55 @@ const PrescriptionFile = z
 			sets: raw.sets,
 			effort: { measure, count, perSide: isUnilateral(exercise) },
 			rpe: raw.rpe,
+			kg: raw.kg,
 			note: raw.note
 		};
 	});
+
+const MeetLoad = barLoad('meet');
+
+const AttemptFile = z.strictObject({
+	kg: MeetLoad,
+	note: Note.optional(),
+	options: z.array(z.strictObject({ kg: MeetLoad, when: Note })).default([])
+}) satisfies z.ZodType<Attempt, unknown>;
+
+const ascending = (loads: readonly number[]) =>
+	loads.every((kg, index) => index === 0 || kg > loads[index - 1]!);
+
+const meetLift = (id: 'squat' | 'bench' | 'deadlift') =>
+	z
+		.strictObject({
+			exercise: z.literal(id),
+			note: Note.optional(),
+			warmUps: z
+				.array(z.strictObject({ kg: MeetLoad, reps: Count, note: Note.optional() }))
+				.nonempty(),
+			attempts: z.tuple([AttemptFile, AttemptFile, AttemptFile])
+		})
+		.refine(({ warmUps }) => ascending(warmUps.map((set) => set.kg)), {
+			message: 'warm-ups must climb',
+			path: ['warmUps']
+		})
+		.refine(({ attempts }) => ascending(attempts.map((attempt) => attempt.kg)), {
+			message: 'attempts must climb',
+			path: ['attempts']
+		})
+		.refine(({ warmUps, attempts }) => warmUps.at(-1)!.kg < attempts[0].kg, {
+			message: 'the last warm-up must be lighter than the opener',
+			path: ['warmUps']
+		})
+		.transform((raw): MeetLiftPlan => ({ ...raw, exercise: exercises[raw.exercise] as MainLift }));
+
+/** Meet day always runs squat, then bench, then deadlift. */
+const MeetDayFile = z.tuple([meetLift('squat'), meetLift('bench'), meetLift('deadlift')]);
 
 const PlannedDayFile = z.strictObject({
 	date: CalendarDate,
 	title: Note,
 	note: Note.optional(),
-	work: z.array(PrescriptionFile)
+	work: z.array(PrescriptionFile),
+	meet: MeetDayFile.optional()
 }) satisfies z.ZodType<PlannedDay, unknown>;
 
 const PlannedWeek = z
@@ -112,6 +183,24 @@ const PlannedWeek = z
 	})
 	.superRefine((week, context) => {
 		week.days.forEach((day, index) => {
+			if (week.phase !== 'meet-week') {
+				if (day.meet !== undefined) {
+					context.addIssue({
+						code: 'custom',
+						message: 'only meet week has a meet day',
+						path: ['days', index, 'meet']
+					});
+				}
+				day.work.forEach((item, itemIndex) => {
+					if (item.kg !== undefined) {
+						context.addIssue({
+							code: 'custom',
+							message: 'loads are planned only in meet week; other weeks go by RPE',
+							path: ['days', index, 'work', itemIndex, 'kg']
+						});
+					}
+				});
+			}
 			if (!containsDate(week, day.date)) {
 				context.addIssue({
 					code: 'custom',

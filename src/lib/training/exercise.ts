@@ -24,7 +24,8 @@ export const exerciseIds = [
 	'incline-dumbbell-press',
 	'back-supported-tricep-extension',
 	'half-kneeling-pallof-press',
-	'hammer-strength-prone-row'
+	'hammer-strength-prone-row',
+	'side-plank'
 ] as const;
 
 export type ExerciseId = (typeof exerciseIds)[number];
@@ -195,5 +196,9 @@ export const exercises: { readonly [Id in ExerciseId]: Exercise & { readonly id:
 			{ id: 'wide-outer', label: 'Wide outer handles' },
 			{ id: 'neutral-inner', label: 'Neutral inner handles' }
 		]
+	}),
+	'side-plank': accessory('side-plank', 'Side plank with exhale and reach', {
+		load: 'bodyweight',
+		unilateral: true
 	})
 };

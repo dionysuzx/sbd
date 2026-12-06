@@ -1,7 +1,8 @@
 import { dayNumber, daysBetween, formatShortDay, type CalendarDate } from '#lib/calendar-date.js';
 import type { Meet } from '#lib/competition/meet.js';
-import type { Exercise, Measure } from '#lib/training/exercise.js';
+import type { Exercise, MainLift, Measure } from '#lib/training/exercise.js';
 import type { Count, Rpe } from '#lib/training/set-group.js';
+import type { Kilograms } from './plates.js';
 
 export type CountRange = { readonly min: Count; readonly max: Count };
 
@@ -25,7 +26,27 @@ export type Prescription = {
 		readonly perSide: boolean;
 	};
 	readonly rpe?: RpeTarget;
+	/** Exact bar load on David's collarless gym bar. Meet week only. */
+	readonly kg?: Kilograms;
 	readonly note?: string;
+};
+
+export type WarmUp = { readonly kg: Kilograms; readonly reps: Count; readonly note?: string };
+
+export type AttemptOption = { readonly kg: Kilograms; readonly when: string };
+
+export type Attempt = {
+	readonly kg: Kilograms;
+	readonly note?: string;
+	readonly options: readonly AttemptOption[];
+};
+
+/** One lift on meet day, loaded on a meet bar with collars. */
+export type MeetLiftPlan = {
+	readonly exercise: MainLift;
+	readonly note?: string;
+	readonly warmUps: readonly WarmUp[];
+	readonly attempts: readonly [Attempt, Attempt, Attempt];
 };
 
 export type PlannedDay = {
@@ -33,6 +54,7 @@ export type PlannedDay = {
 	readonly title: string;
 	readonly note?: string;
 	readonly work: readonly Prescription[];
+	readonly meet?: readonly MeetLiftPlan[];
 };
 
 export const phases = ['build', 'taper', 'meet-week', 'return'] as const;

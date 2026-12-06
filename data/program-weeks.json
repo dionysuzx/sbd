@@ -644,38 +644,264 @@
 	{
 		"start": "2026-12-07",
 		"phase": "meet-week",
-		"note": "Meet week is TBD from Sina. Daily knee rehab continues: TA/IO bracing, hooklying march, prone hip CARs, hip airplanes.",
+		"note": "Sina's \"Test Week 2 days\": lift Monday and Wednesday only; PT Tuesday and Thursday; everything else is rest. Sina wants each day's single at your last warm-up before the opener. Loads on the sets of 3 are Trainer's calls: light and crisp, about RPE 6, so you arrive fresh. Gym bar is 20 kg with no collars. Keep eating a surplus with at least 180 g protein; weigh-in must be over 205.0 lb. Daily knee rehab continues: TA/IO bracing, hooklying march, prone hip CARs, hip airplanes.",
 		"days": [
 			{
 				"date": "2026-12-07",
-				"title": "TBD from Sina",
-				"work": []
+				"title": "Deadlift",
+				"note": "Warm up like meet day (gym plates per side): 70×3 (red), 100×2 (red, yellow), 120×1 (red, red), then the 137.5 single. Same wedge setup on every rep. Light pull two days after Saturday's 160, then about 5 days to the meet.",
+				"work": [
+					{
+						"exercise": "deadlift",
+						"sets": 1,
+						"reps": 1,
+						"rpe": 6,
+						"kg": 137.5,
+						"note": "Sina: last warm-up before the opener. This is exactly the 137.5 you'll pull about 8–10 min before your meet opener. Hook grip, no straps. Last session: 160 kg top single @7.5 (Dec 5), so this is a planned taper drop."
+					},
+					{
+						"exercise": "deadlift",
+						"sets": 2,
+						"reps": 3,
+						"rpe": "<=7",
+						"kg": 130,
+						"note": "Trainer's load (Sina left it open): about 74% of your ~175 kg estimated max, should feel like RPE 6. Fast and crisp, no grinders. Straps OK (back-off rule). Last back-offs: 142.5 kg 3×2 @6–7 (Dec 5), a taper drop."
+					},
+					{
+						"exercise": "hamstring-curl",
+						"sets": 2,
+						"reps": 15,
+						"note": "Optional pump (Sina). Lying."
+					},
+					{
+						"exercise": "side-plank",
+						"sets": 2,
+						"reps": 5,
+						"note": "Sina: 1–2 sets of 5 per side. Exhale fully and reach on each rep."
+					}
+				]
 			},
 			{
 				"date": "2026-12-08",
-				"title": "TBD from Sina",
+				"title": "PT with Sina, 8:30 AM",
+				"note": "Ask Sina: her attempts vs. ours (150/120/150 openers), go over meet commands today rather than a separate trip, paused deadlifts, squat depth, and book more visits at checkout.",
 				"work": []
 			},
 			{
 				"date": "2026-12-09",
-				"title": "TBD from Sina",
-				"work": []
+				"title": "Squat + comp bench",
+				"note": "Warm up like meet day (gym plates per side). Squat: 60×5 (blue), 90×3 (red, green), 110×2 (red, blue), 125×1 (red, red, black), then the 137.5 single. Bench: 50×5 (yellow), 70×3 (red), 85×2 (red, white, black), 100×1 (red, yellow), then the 110 and 120 singles. Have someone call squat and rack, and start, press, rack on bench if you can.",
+				"work": [
+					{
+						"exercise": "squat",
+						"sets": 1,
+						"reps": 1,
+						"rpe": 6,
+						"kg": 137.5,
+						"note": "Sina: last warm-up before the opener, same 137.5 as meet day. Belted and unpaused like the meet, wrist wraps on to rehearse meet setup. Last squat session: paused singles 340/345/350 lb (154/156.5/159 kg) @6/7.5/8.5 (Dec 5), a taper drop."
+					},
+					{
+						"exercise": "squat",
+						"sets": 2,
+						"reps": 3,
+						"rpe": "<=7",
+						"kg": 130,
+						"note": "Trainer's load: about 76% of your ~172 kg estimated comp max, about RPE 6. Belted, no wraps. Last: 3×2 at 335 lb (152 kg) @8 (Dec 1), a taper drop."
+					},
+					{
+						"exercise": "bench",
+						"sets": 1,
+						"reps": 1,
+						"rpe": 6,
+						"kg": 110,
+						"note": "Sina: pre-opener (your meet-day last warm-up). Make it an extra-good pause: a small pause after the unrack, at the bottom, and after the press."
+					},
+					{
+						"exercise": "bench",
+						"sets": 1,
+						"reps": 1,
+						"rpe": 7,
+						"kg": 120,
+						"note": "Sina: opener. Same three pauses. Last bench: comp standard doubles 255/255/260 lb (115.5–118 kg) (Dec 5). A single at 120 is a hold in effort, lighter than your 122.5 kg doubles from Nov 29."
+					},
+					{
+						"exercise": "bench",
+						"sets": 2,
+						"reps": 3,
+						"rpe": "<=7",
+						"kg": 105,
+						"note": "Trainer's load: about 80% of your ~132 kg estimated max, about RPE 6. Comp standard."
+					}
+				]
 			},
 			{
 				"date": "2026-12-10",
-				"title": "TBD from Sina",
+				"title": "PT with Sina, 10 AM",
+				"note": "No lifting. Knee rehab only.",
 				"work": []
 			},
 			{
 				"date": "2026-12-11",
-				"title": "TBD from Sina",
+				"title": "Rest",
+				"note": "Pack: belt, wrist wraps, singlet, knee-high socks for deadlift, chalk, shoes, ID and membership card, food and water for a long day. Normal salt and water, eat well, bed early. Alarm 4:30 AM.",
 				"work": []
 			},
 			{
 				"date": "2026-12-12",
 				"title": "Meet: King Prime Classic",
+				"note": "Wake 4:30, leave 5:00, arrive about 6:45 (The Trenches Gym, Richmond). Weigh-in 7:00–8:30 and you must be over 205.0 lb; hand in openers there (squat 150, bench 120, deadlift 150) plus rack heights, then eat and drink right away. Lifting starts 9:00; your flight and start time are unconfirmed (maybe the last flight, around 2–3 PM), so check the flight board. Start each warm-up ladder about 35–40 min before your first attempt, 3–5 min between sets, and take the last warm-up 8–10 min before the opener. Hand in your next attempt within a minute of each lift. Commands: squat (start, rack), bench (start, press, rack), deadlift (down). Wrist wraps on squat. Hook grip deadlift, no straps. Second and third attempts are the plan; pick the \"or\" option based on how the previous attempt moved.",
 				"work": [],
-				"note": "Attempts and session plan are TBD from Sina."
+				"meet": [
+					{
+						"exercise": "squat",
+						"note": "Belted, unpaused, wraps on from 125. Empty bar ×5–10 first.",
+						"warmUps": [
+							{
+								"kg": 60,
+								"reps": 5
+							},
+							{
+								"kg": 90,
+								"reps": 3
+							},
+							{
+								"kg": 110,
+								"reps": 2
+							},
+							{
+								"kg": 125,
+								"reps": 1
+							},
+							{
+								"kg": 137.5,
+								"reps": 1,
+								"note": "Same single as Wednesday. 8–10 min before the opener."
+							}
+						],
+						"attempts": [
+							{
+								"kg": 150,
+								"note": "Lighter than your Dec 1 doubles (152 kg ×2 @8). A sure opener."
+							},
+							{
+								"kg": 160,
+								"note": "About your 159 kg paused single @8.5 (Dec 5), without the pause."
+							},
+							{
+								"kg": 167.5,
+								"note": "About RPE 9 off a ~172 kg estimate.",
+								"options": [
+									{
+										"kg": 170,
+										"when": "if the 2nd flies (RPE 7.5 or less)"
+									},
+									{
+										"kg": 165,
+										"when": "if the 2nd grinds (RPE 9 or more)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"exercise": "bench",
+						"note": "Comp standard, wait for every command. Empty bar ×10 first.",
+						"warmUps": [
+							{
+								"kg": 50,
+								"reps": 5
+							},
+							{
+								"kg": 70,
+								"reps": 3
+							},
+							{
+								"kg": 85,
+								"reps": 2
+							},
+							{
+								"kg": 100,
+								"reps": 1
+							},
+							{
+								"kg": 110,
+								"reps": 1,
+								"note": "Same as Wednesday's pre-opener. 8–10 min before the opener."
+							}
+						],
+						"attempts": [
+							{
+								"kg": 120,
+								"note": "Below your 122.5 kg doubles (Nov 29)."
+							},
+							{
+								"kg": 125,
+								"note": "About RPE 8.5."
+							},
+							{
+								"kg": 130,
+								"note": "About RPE 9.5 off a ~132 kg estimate.",
+								"options": [
+									{
+										"kg": 132.5,
+										"when": "if the 2nd flies (RPE 7.5 or less)"
+									},
+									{
+										"kg": 127.5,
+										"when": "if the 2nd grinds (RPE 9 or more)"
+									}
+								]
+							}
+						]
+					},
+					{
+						"exercise": "deadlift",
+						"note": "Hook grip, no straps, the same wedge setup on every rep. It's the end of a long day, so eat and drink between lifts.",
+						"warmUps": [
+							{
+								"kg": 70,
+								"reps": 3
+							},
+							{
+								"kg": 100,
+								"reps": 2
+							},
+							{
+								"kg": 120,
+								"reps": 1
+							},
+							{
+								"kg": 137.5,
+								"reps": 1,
+								"note": "Same single as Monday. 8–10 min before the opener."
+							}
+						],
+						"attempts": [
+							{
+								"kg": 150,
+								"note": "About RPE 6: you pulled 150 ×2 ×3 @7.5 (Nov 29) and 155 @7 (Dec 5)."
+							},
+							{
+								"kg": 162.5,
+								"note": "Just over your 160 @7.5 (Dec 5)."
+							},
+							{
+								"kg": 170,
+								"note": "About RPE 9 off a ~175 kg estimate.",
+								"options": [
+									{
+										"kg": 172.5,
+										"when": "if the 2nd is fast (RPE 7.5 or less)"
+									},
+									{
+										"kg": 167.5,
+										"when": "if the 2nd is slow (RPE 9 or more)"
+									}
+								]
+							}
+						]
+					}
+				]
 			},
 			{
 				"date": "2026-12-13",
