@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { daysBetween, dayNumber, isMonday } from '#lib/calendar-date.js';
 import { plannedRpe } from '#lib/plan/intensity.js';
-import { platesPerSide, type BarSetup, type Kilograms } from '#lib/plan/plates.js';
+import { isEmptyBar, platesPerSide, type BarSetup, type Kilograms } from '#lib/plan/plates.js';
 import {
 	containsDate,
 	phases,
@@ -129,6 +129,16 @@ const PrescriptionFile = z
 
 const MeetLoad = barLoad('meet');
 
+/** Empty bar (20 kg, no collars) or a load that builds on the collared meet bar. */
+const WarmUpLoad = z
+	.number()
+	.positive()
+	.refine(
+		(kg) => isEmptyBar(kg) || platesPerSide(kg, 'meet') !== undefined,
+		'a warm-up is the empty 20 kg bar, or kilo plates on a 20 kg bar with 2.5 kg collars'
+	)
+	.transform((kg) => kg as Kilograms);
+
 const AttemptFile = z.strictObject({
 	kg: MeetLoad,
 	note: Note.optional(),
@@ -144,7 +154,7 @@ const meetLift = (id: 'squat' | 'bench' | 'deadlift') =>
 			exercise: z.literal(id),
 			note: Note.optional(),
 			warmUps: z
-				.array(z.strictObject({ kg: MeetLoad, reps: Count, note: Note.optional() }))
+				.array(z.strictObject({ kg: WarmUpLoad, reps: CountOrRange, note: Note.optional() }))
 				.nonempty(),
 			attempts: z.tuple([AttemptFile, AttemptFile, AttemptFile])
 		})

@@ -88,6 +88,32 @@ describe('ProgramWeeks', () => {
 		expect(
 			issuesFor([meetWeek([lift('squat', [60, 137.5], [151, 160, 167.5]), good[1], good[2]])])
 		).toEqual(['load must build from kilo plates on a 20 kg bar with 2.5 kg collars']);
+		expect(
+			issuesFor([meetWeek([lift('squat', [20, 137.5], [150, 160, 167.5]), good[1], good[2]])])
+		).toEqual([]);
+		expect(
+			issuesFor([
+				meetWeek([
+					{
+						exercise: 'squat',
+						warmUps: [{ kg: 20, reps: 1 }],
+						attempts: [{ kg: 20 }, { kg: 160 }, { kg: 167.5 }]
+					},
+					good[1],
+					good[2]
+				])
+			])
+		).toContain('load must build from kilo plates on a 20 kg bar with 2.5 kg collars');
+	});
+
+	it('starts squat and bench from the empty bar, and deadlift from 70 kg', () => {
+		const meet = ProgramWeeks.parse(committedWeeks)
+			.at(-1)!
+			.days.find((day) => day.meet)!.meet!;
+		expect(meet[0].warmUps[0]).toMatchObject({ kg: 20, reps: { min: 5, max: 10 } });
+		expect(meet[1].warmUps[0]).toMatchObject({ kg: 20, reps: { min: 10, max: 10 } });
+		expect(meet[2].warmUps[0].kg).toBe(70);
+		expect(meet[2].warmUps.some((set) => set.kg === 20)).toBe(false);
 	});
 
 	it("matches Mon/Wed singles to meet-day last warm-ups, per Sina's plan", () => {

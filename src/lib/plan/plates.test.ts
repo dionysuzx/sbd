@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeLoad, describePlates, platesPerSide } from './plates.js';
+import { describeLoad, describePlates, isEmptyBar, platesPerSide } from './plates.js';
 
 const colors = (kg: number, setup: 'gym' | 'meet') => {
 	const side = platesPerSide(kg, setup);
@@ -22,11 +22,21 @@ describe('platesPerSide', () => {
 	it('rejects loads the plates cannot build', () => {
 		expect(platesPerSide(101, 'gym')).toBeUndefined();
 		expect(platesPerSide(22.5, 'meet')).toBeUndefined();
+		expect(platesPerSide(20, 'meet')).toBeUndefined();
+	});
+});
+
+describe('isEmptyBar', () => {
+	it('is only the bare 20 kg bar', () => {
+		expect(isEmptyBar(20)).toBe(true);
+		expect(isEmptyBar(25)).toBe(false);
 	});
 });
 
 describe('describeLoad', () => {
 	it('shows kilos with rounded pounds', () => {
+		expect(describeLoad(20)).toBe('20 kg (44 lb)');
+		expect(describeLoad(137.5)).toBe('137.5 kg (303 lb)');
 		expect(describeLoad(150)).toBe('150 kg (331 lb)');
 	});
 });

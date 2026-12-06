@@ -649,7 +649,7 @@
 			{
 				"date": "2026-12-07",
 				"title": "Deadlift",
-				"note": "Warm up like meet day (gym plates per side): 70×3 (red), 100×2 (red, yellow), 120×1 (red, red), then the 137.5 single. Same wedge setup on every rep. Light pull two days after Saturday's 160, then about 5 days to the meet.",
+				"note": "You're not already warm like on meet day, so take a few empty-bar reps if you want, then the same loaded ladder (gym plates per side, no collars): 70×3 (red), 100×2 (red, yellow), 120×1 (red, red), then the 137.5 single. Same wedge setup on every rep. Light pull two days after Saturday's 160, then about 5 days to the meet.",
 				"work": [
 					{
 						"exercise": "deadlift",
@@ -690,7 +690,7 @@
 			{
 				"date": "2026-12-09",
 				"title": "Squat + comp bench",
-				"note": "Warm up like meet day (gym plates per side). Squat: 60×5 (blue), 90×3 (red, green), 110×2 (red, blue), 125×1 (red, red, black), then the 137.5 single. Bench: 50×5 (yellow), 70×3 (red), 85×2 (red, white, black), 100×1 (red, yellow), then the 110 and 120 singles. Have someone call squat and rack, and start, press, rack on bench if you can.",
+				"note": "Warm up like meet day, including empty-bar sets, but with gym plates (bare 20 kg bar, no collars). Squat: empty bar ×5–10, 60×5 (blue), 90×3 (red, green), 110×2 (red, blue), 125×1 (red, red, black), then the 137.5 single. Bench: empty bar ×10, 50×5 (yellow), 70×3 (red), 85×2 (red, white, black), 100×1 (red, yellow), then the 110 and 120 singles. Have someone call squat and rack, and start, press, rack on bench if you can.",
 				"work": [
 					{
 						"exercise": "squat",
@@ -754,8 +754,13 @@
 				"meet": [
 					{
 						"exercise": "squat",
-						"note": "Belted, unpaused, wraps on from 125. Empty bar ×5–10 first.",
+						"note": "Belted, unpaused, wraps on from 125.",
 						"warmUps": [
+							{
+								"kg": 20,
+								"reps": "5-10",
+								"note": "Just the 20 kg bar, no collars."
+							},
 							{
 								"kg": 60,
 								"reps": 5
@@ -805,8 +810,13 @@
 					},
 					{
 						"exercise": "bench",
-						"note": "Comp standard, wait for every command. Empty bar ×10 first.",
+						"note": "Comp standard, wait for every command.",
 						"warmUps": [
+							{
+								"kg": 20,
+								"reps": 10,
+								"note": "Just the 20 kg bar, no collars."
+							},
 							{
 								"kg": 50,
 								"reps": 5
@@ -856,7 +866,7 @@
 					},
 					{
 						"exercise": "deadlift",
-						"note": "Hook grip, no straps, the same wedge setup on every rep. It's the end of a long day, so eat and drink between lifts.",
+						"note": "Hook grip, no straps, the same wedge setup on every rep. No empty-bar set — start at 70 kg; you're already warm from squat and bench. It's the end of a long day, so eat and drink between lifts.",
 						"warmUps": [
 							{
 								"kg": 70,

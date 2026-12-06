@@ -1,18 +1,27 @@
 <script lang="ts">
 	import LinkedText from './LinkedText.svelte';
 	import Plates from './Plates.svelte';
-	import { describeLoad } from './plates.js';
-	import type { MeetLiftPlan } from './training-week.js';
+	import { describeLoad, isEmptyBar } from './plates.js';
+	import { describeCount, type MeetLiftPlan, type WarmUp } from './training-week.js';
 
 	type Props = { lifts: readonly MeetLiftPlan[] };
 
 	let { lifts }: Props = $props();
 
 	const attemptLabels = ['Opener', '2nd', '3rd'] as const;
+
+	function warmUpLabel(set: WarmUp, index: number, last: number): string {
+		if (isEmptyBar(set.kg)) return 'Empty bar';
+		return index === last ? 'Last warm-up' : 'Warm-up';
+	}
 </script>
 
 <p class="setup">
-	Meet bar: 20 kg + 2.5 kg collar each side. No collars in the warm-up room? Add a black per side.
+	Meet loads are the bar's total weight on a 20 kg bar plus 2.5 kg collars each side (25 kg before
+	plates). The numbers are the same as in the gym; the collars are already in that total, so you
+	load a black (2.5 kg) less per side than you would on the bare 20 kg gym bar. Monday and Wednesday
+	use that gym bar, no collars. If a warm-up bar has no collars, add a black per side to hit the
+	listed number. Empty-bar sets are just the 20 kg bar (44 lb), no collars.
 </p>
 
 {#each lifts as lift (lift.exercise.id)}
@@ -23,9 +32,13 @@
 			<tbody>
 				{#each lift.warmUps as set, index (index)}
 					<tr>
-						<th scope="row">{index === lift.warmUps.length - 1 ? 'Last warm-up' : 'Warm-up'}</th>
-						<td class="load">{describeLoad(set.kg)} × {set.reps}</td>
-						<td><Plates kg={set.kg} setup="meet" /></td>
+						<th scope="row">{warmUpLabel(set, index, lift.warmUps.length - 1)}</th>
+						<td class="load">{describeLoad(set.kg)} × {describeCount(set.reps)}</td>
+						<td>
+							{#if !isEmptyBar(set.kg)}
+								<Plates kg={set.kg} setup="meet" />
+							{/if}
+						</td>
 					</tr>
 					{#if set.note}
 						<tr class="sub"><td></td><td colspan="2" class="note">{set.note}</td></tr>

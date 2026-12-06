@@ -31,7 +31,7 @@ export type Prescription = {
 	readonly note?: string;
 };
 
-export type WarmUp = { readonly kg: Kilograms; readonly reps: Count; readonly note?: string };
+export type WarmUp = { readonly kg: Kilograms; readonly reps: CountRange; readonly note?: string };
 
 export type AttemptOption = { readonly kg: Kilograms; readonly when: string };
 
@@ -111,7 +111,8 @@ export function describeWeek(week: TrainingWeek, meet: Meet): string {
 	return parts.join(' · ');
 }
 
-const describeCount = ({ min, max }: CountRange) => (min === max ? `${min}` : `${min}–${max}`);
+export const describeCount = ({ min, max }: CountRange) =>
+	min === max ? `${min}` : `${min}–${max}`;
 
 export function describeDose({ sets, effort }: Prescription): string {
 	const unit = effort.measure === 'seconds' ? 's' : '';

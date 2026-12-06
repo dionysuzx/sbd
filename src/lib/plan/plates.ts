@@ -21,12 +21,19 @@ export const plates: readonly Plate[] = [
 
 export type BarSetup = 'gym' | 'meet';
 
-/** David's gym: 20 kg bar, no collars. Meet: 20 kg bar plus a 2.5 kg collar each side. */
-const emptyBar: { readonly [S in BarSetup]: number } = { gym: 20, meet: 25 };
+/** Bare 20 kg bar, no plates and no collars. Used for empty-bar warm-ups. */
+export const EMPTY_BAR_KG = 20;
+
+/** David's gym: 20 kg bar, no collars. Meet attempts: 20 kg bar plus a 2.5 kg collar each side. */
+const barWeight: { readonly [S in BarSetup]: number } = { gym: 20, meet: 25 };
+
+export function isEmptyBar(kg: number): boolean {
+	return kg === EMPTY_BAR_KG;
+}
 
 /** Plates for one side, heaviest first, or undefined when the load can't be built. */
 export function platesPerSide(kg: number, setup: BarSetup): readonly Plate[] | undefined {
-	let remaining = (kg - emptyBar[setup]) / 2;
+	let remaining = (kg - barWeight[setup]) / 2;
 	if (remaining < 0) return undefined;
 	const side: Plate[] = [];
 	for (const plate of plates) {
