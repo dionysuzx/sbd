@@ -649,7 +649,7 @@
 			{
 				"date": "2026-12-07",
 				"title": "Deadlift",
-				"note": "You're not already warm like on meet day, so take a few empty-bar reps if you want, then the same loaded ladder (gym plates per side, no collars): 70×3 (red), 100×2 (red, yellow), 120×1 (red, red), then the 137.5 single. Same wedge setup on every rep. Light pull two days after Saturday's 160, then about 5 days to the meet.",
+				"note": "Warm up exactly like meet day (gym plates per side, bare 20 kg bar, no collars): empty-bar RDLs ×8–10 from the hang (not the floor), 70×5 (red), 100×3 (red, yellow), 120×1 (red, red), then the 137.5 single (last warm-up). Same wedge setup on every floor pull. Light pull two days after Saturday's 160, then about 5 days to the meet.",
 				"work": [
 					{
 						"exercise": "deadlift",
@@ -690,7 +690,7 @@
 			{
 				"date": "2026-12-09",
 				"title": "Squat + comp bench",
-				"note": "Warm up like meet day, including empty-bar sets, but with gym plates (bare 20 kg bar, no collars). Squat: empty bar ×5–10, 60×5 (blue), 90×3 (red, green), 110×2 (red, blue), 125×1 (red, red, black), then the 137.5 single. Bench: empty bar ×10, 50×5 (yellow), 70×3 (red), 85×2 (red, white, black), 100×1 (red, yellow), then the 110 and 120 singles. Have someone call squat and rack, and start, press, rack on bench if you can.",
+				"note": "Warm up exactly like meet day (gym plates per side, bare 20 kg bar, no collars). Squat: empty bar ×5–10, 60×5 (blue), 90×3 (red, green), 110×2 (red, blue), 125×1 (red, red, black), then the 137.5 single. Bench: empty bar ×10, 50×5 (yellow), 70×3 (red), 85×2 (red, white, black), 100×1 (red, yellow), then the 110 and 120 singles. Have someone call squat and rack, and start, press, rack on bench if you can.",
 				"work": [
 					{
 						"exercise": "squat",
@@ -866,15 +866,20 @@
 					},
 					{
 						"exercise": "deadlift",
-						"note": "Hook grip, no straps, the same wedge setup on every rep. No empty-bar set — start at 70 kg; you're already warm from squat and bench. It's the end of a long day, so eat and drink between lifts.",
+						"note": "Hook grip, no straps, the same wedge setup on every floor pull. 70 kg is the lightest load with full-diameter plates (blue on the meet bar) so you get true pull height. There's typically a 45–90 min gap after bench, so this fuller ramp is needed. Eat and drink between lifts.",
 						"warmUps": [
 							{
+								"kg": 20,
+								"reps": "8-10",
+								"note": "RDLs from the hang, not from the floor. Just the 20 kg bar, no collars."
+							},
+							{
 								"kg": 70,
-								"reps": 3
+								"reps": 5
 							},
 							{
 								"kg": 100,
-								"reps": 2
+								"reps": 3
 							},
 							{
 								"kg": 120,

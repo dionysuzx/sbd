@@ -106,14 +106,33 @@ describe('ProgramWeeks', () => {
 		).toContain('load must build from kilo plates on a 20 kg bar with 2.5 kg collars');
 	});
 
-	it('starts squat and bench from the empty bar, and deadlift from 70 kg', () => {
+	it('starts each lift from the empty bar, with a fuller deadlift ramp', () => {
 		const meet = ProgramWeeks.parse(committedWeeks)
 			.at(-1)!
 			.days.find((day) => day.meet)!.meet!;
-		expect(meet[0].warmUps[0]).toMatchObject({ kg: 20, reps: { min: 5, max: 10 } });
-		expect(meet[1].warmUps[0]).toMatchObject({ kg: 20, reps: { min: 10, max: 10 } });
-		expect(meet[2].warmUps[0].kg).toBe(70);
-		expect(meet[2].warmUps.some((set) => set.kg === 20)).toBe(false);
+		expect(meet[0].warmUps.map((set) => [set.kg, set.reps])).toEqual([
+			[20, { min: 5, max: 10 }],
+			[60, { min: 5, max: 5 }],
+			[90, { min: 3, max: 3 }],
+			[110, { min: 2, max: 2 }],
+			[125, { min: 1, max: 1 }],
+			[137.5, { min: 1, max: 1 }]
+		]);
+		expect(meet[1].warmUps.map((set) => [set.kg, set.reps])).toEqual([
+			[20, { min: 10, max: 10 }],
+			[50, { min: 5, max: 5 }],
+			[70, { min: 3, max: 3 }],
+			[85, { min: 2, max: 2 }],
+			[100, { min: 1, max: 1 }],
+			[110, { min: 1, max: 1 }]
+		]);
+		expect(meet[2].warmUps.map((set) => [set.kg, set.reps])).toEqual([
+			[20, { min: 8, max: 10 }],
+			[70, { min: 5, max: 5 }],
+			[100, { min: 3, max: 3 }],
+			[120, { min: 1, max: 1 }],
+			[137.5, { min: 1, max: 1 }]
+		]);
 	});
 
 	it("matches Mon/Wed singles to meet-day last warm-ups, per Sina's plan", () => {
