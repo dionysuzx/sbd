@@ -40,3 +40,19 @@ describe('describeLoad', () => {
 		expect(describeLoad(150)).toBe('150 kg (331 lb)');
 	});
 });
+
+describe('meet-week collar chart loads', () => {
+	it('loads one black (2.5 kg) less per side on the meet bar', () => {
+		const chart: Record<number, readonly [string, string]> = {
+			70: ['red', 'blue, black'],
+			100: ['red, yellow', 'red, green, black'],
+			120: ['red, red', 'red, blue, black'],
+			130: ['red, red, white', 'red, red, black'],
+			137.5: ['red, red, white, black, chrome', 'red, red, white, chrome']
+		};
+		for (const [kg, [gym, meet]] of Object.entries(chart)) {
+			expect(colors(Number(kg), 'gym')).toBe(gym);
+			expect(colors(Number(kg), 'meet')).toBe(meet);
+		}
+	});
+});

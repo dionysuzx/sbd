@@ -645,11 +645,18 @@
 		"start": "2026-12-07",
 		"phase": "meet-week",
 		"note": "Sina's \"Test Week 2 days\": lift Monday and Wednesday only; PT Tuesday and Thursday; everything else is rest. Sina wants each day's single at your last warm-up before the opener. Loads on the sets of 3 are Trainer's calls: light and crisp, about RPE 6, so you arrive fresh. Gym bar is 20 kg with no collars. Keep eating a surplus with at least 180 g protein; weigh-in must be over 205.0 lb. Daily knee rehab continues: TA/IO bracing, hooklying march, prone hip CARs, hip airplanes.",
+		"collarChart": [
+			70,
+			100,
+			120,
+			130,
+			137.5
+		],
 		"days": [
 			{
 				"date": "2026-12-07",
 				"title": "Deadlift",
-				"note": "Warm up exactly like meet day (gym plates per side, bare 20 kg bar, no collars): empty-bar RDLs ×8–10 from the hang (not the floor), 70×5 (red), 100×3 (red, yellow), 120×1 (red, red), then the 137.5 single (last warm-up). Same wedge setup on every floor pull. Light pull two days after Saturday's 160, then about 5 days to the meet.",
+				"note": "Warm up exactly like meet day (gym plates per side, bare 20 kg bar, no collars): Banded PVC hip hinge ×8–10, 70×5 (red), 100×3 (red, yellow), 120×1 (red, red), then the 137.5 single (last warm-up). Same wedge setup on every floor pull. Light pull two days after Saturday's 160, then about 5 days to the meet.",
 				"work": [
 					{
 						"exercise": "deadlift",
@@ -743,7 +750,7 @@
 			{
 				"date": "2026-12-11",
 				"title": "Rest",
-				"note": "Pack: belt, wrist wraps, singlet, knee-high socks for deadlift, chalk, shoes, ID and membership card, food and water for a long day. Normal salt and water, eat well, bed early. Alarm 4:30 AM.",
+				"note": "Pack: belt, wrist wraps, singlet, knee-high socks for deadlift, PVC pipe and band, chalk, shoes, ID and membership card, food and water for a long day. Normal salt and water, eat well, bed early. Alarm 4:30 AM.",
 				"work": []
 			},
 			{
@@ -751,172 +758,195 @@
 				"title": "Meet: King Prime Classic",
 				"note": "Wake 4:30, leave 5:00, arrive about 6:45 (The Trenches Gym, Richmond). Weigh-in 7:00–8:30 and you must be over 205.0 lb; hand in openers there (squat 150, bench 120, deadlift 150) plus rack heights, then eat and drink right away. Lifting starts 9:00; your flight and start time are unconfirmed (maybe the last flight, around 2–3 PM), so check the flight board. Start each warm-up ladder about 35–40 min before your first attempt, 3–5 min between sets, and take the last warm-up 8–10 min before the opener. Hand in your next attempt within a minute of each lift. Commands: squat (start, rack), bench (start, press, rack), deadlift (down). Wrist wraps on squat. Hook grip deadlift, no straps. Second and third attempts are the plan; pick the \"or\" option based on how the previous attempt moved.",
 				"work": [],
-				"meet": [
-					{
-						"exercise": "squat",
-						"note": "Belted, unpaused, wraps on from 125.",
-						"warmUps": [
-							{
-								"kg": 20,
-								"reps": "5-10",
-								"note": "Just the 20 kg bar, no collars."
-							},
-							{
-								"kg": 60,
-								"reps": 5
-							},
-							{
-								"kg": 90,
-								"reps": 3
-							},
-							{
-								"kg": 110,
-								"reps": 2
-							},
-							{
-								"kg": 125,
-								"reps": 1
-							},
-							{
-								"kg": 137.5,
-								"reps": 1,
-								"note": "Same single as Wednesday. 8–10 min before the opener."
+				"meet": {
+					"timingNote": "On meet day, time is counted in attempts (about 1 attempt per minute). Watch the scoreboard and count how many attempts are left before yours. If your flight is first, the opener is about 9:00, so start squat warm-ups about 8:20.",
+					"lifts": [
+						{
+							"exercise": "squat",
+							"note": "Unpaused, wait for squat and rack.",
+							"warmUps": [
+								{
+									"kg": 20,
+									"reps": "5-10",
+									"note": "Just the 20 kg bar, no collars.",
+									"minutesBeforeOpener": 40
+								},
+								{
+									"kg": 60,
+									"reps": 5,
+									"minutesBeforeOpener": 35
+								},
+								{
+									"kg": 90,
+									"reps": 3,
+									"minutesBeforeOpener": 30
+								},
+								{
+									"kg": 110,
+									"reps": 2,
+									"minutesBeforeOpener": 25
+								},
+								{
+									"kg": 125,
+									"reps": 1,
+									"minutesBeforeOpener": 18
+								},
+								{
+									"kg": 137.5,
+									"reps": 1,
+									"note": "Same single as Wednesday. 8–10 min before the opener.",
+									"minutesBeforeOpener": 10
+								}
+							],
+							"attempts": [
+								{
+									"kg": 150,
+									"note": "Lighter than your Dec 1 doubles (152 kg ×2 @8). A sure opener."
+								},
+								{
+									"kg": 160,
+									"note": "About your 159 kg paused single @8.5 (Dec 5), without the pause."
+								},
+								{
+									"kg": 167.5,
+									"note": "About RPE 9 off a ~172 kg estimate.",
+									"options": [
+										{
+											"kg": 170,
+											"when": "if the 2nd flies (RPE 7.5 or less)"
+										},
+										{
+											"kg": 165,
+											"when": "if the 2nd grinds (RPE 9 or more)"
+										}
+									]
+								}
+							],
+							"gear": {
+								"beltFrom": 110,
+								"wrapsFrom": 125
 							}
-						],
-						"attempts": [
-							{
-								"kg": 150,
-								"note": "Lighter than your Dec 1 doubles (152 kg ×2 @8). A sure opener."
-							},
-							{
-								"kg": 160,
-								"note": "About your 159 kg paused single @8.5 (Dec 5), without the pause."
-							},
-							{
-								"kg": 167.5,
-								"note": "About RPE 9 off a ~172 kg estimate.",
-								"options": [
-									{
-										"kg": 170,
-										"when": "if the 2nd flies (RPE 7.5 or less)"
-									},
-									{
-										"kg": 165,
-										"when": "if the 2nd grinds (RPE 9 or more)"
-									}
-								]
-							}
-						]
-					},
-					{
-						"exercise": "bench",
-						"note": "Comp standard, wait for every command.",
-						"warmUps": [
-							{
-								"kg": 20,
-								"reps": 10,
-								"note": "Just the 20 kg bar, no collars."
-							},
-							{
-								"kg": 50,
-								"reps": 5
-							},
-							{
-								"kg": 70,
-								"reps": 3
-							},
-							{
-								"kg": 85,
-								"reps": 2
-							},
-							{
-								"kg": 100,
-								"reps": 1
-							},
-							{
-								"kg": 110,
-								"reps": 1,
-								"note": "Same as Wednesday's pre-opener. 8–10 min before the opener."
-							}
-						],
-						"attempts": [
-							{
-								"kg": 120,
-								"note": "Below your 122.5 kg doubles (Nov 29)."
-							},
-							{
-								"kg": 125,
-								"note": "About RPE 8.5."
-							},
-							{
-								"kg": 130,
-								"note": "About RPE 9.5 off a ~132 kg estimate.",
-								"options": [
-									{
-										"kg": 132.5,
-										"when": "if the 2nd flies (RPE 7.5 or less)"
-									},
-									{
-										"kg": 127.5,
-										"when": "if the 2nd grinds (RPE 9 or more)"
-									}
-								]
-							}
-						]
-					},
-					{
-						"exercise": "deadlift",
-						"note": "Hook grip, no straps, the same wedge setup on every floor pull. 70 kg is the lightest load with full-diameter plates (blue on the meet bar) so you get true pull height. There's typically a 45–90 min gap after bench, so this fuller ramp is needed. Eat and drink between lifts.",
-						"warmUps": [
-							{
-								"kg": 20,
-								"reps": "8-10",
-								"note": "RDLs from the hang, not from the floor. Just the 20 kg bar, no collars."
-							},
-							{
-								"kg": 70,
-								"reps": 5
-							},
-							{
-								"kg": 100,
-								"reps": 3
-							},
-							{
-								"kg": 120,
-								"reps": 1
-							},
-							{
-								"kg": 137.5,
-								"reps": 1,
-								"note": "Same single as Monday. 8–10 min before the opener."
-							}
-						],
-						"attempts": [
-							{
-								"kg": 150,
-								"note": "About RPE 6: you pulled 150 ×2 ×3 @7.5 (Nov 29) and 155 @7 (Dec 5)."
-							},
-							{
-								"kg": 162.5,
-								"note": "Just over your 160 @7.5 (Dec 5)."
-							},
-							{
-								"kg": 170,
-								"note": "About RPE 9 off a ~175 kg estimate.",
-								"options": [
-									{
-										"kg": 172.5,
-										"when": "if the 2nd is fast (RPE 7.5 or less)"
-									},
-									{
-										"kg": 167.5,
-										"when": "if the 2nd is slow (RPE 9 or more)"
-									}
-								]
-							}
-						]
-					}
-				]
+						},
+						{
+							"exercise": "bench",
+							"note": "Comp standard, wait for every command. No belt.",
+							"warmUps": [
+								{
+									"kg": 20,
+									"reps": 10,
+									"note": "Just the 20 kg bar, no collars.",
+									"minutesBeforeOpener": 35
+								},
+								{
+									"kg": 50,
+									"reps": 5,
+									"minutesBeforeOpener": 30
+								},
+								{
+									"kg": 70,
+									"reps": 3,
+									"minutesBeforeOpener": 25
+								},
+								{
+									"kg": 85,
+									"reps": 2,
+									"minutesBeforeOpener": 20
+								},
+								{
+									"kg": 100,
+									"reps": 1,
+									"minutesBeforeOpener": 15
+								},
+								{
+									"kg": 110,
+									"reps": 1,
+									"note": "Same as Wednesday's pre-opener. 8–10 min before the opener.",
+									"minutesBeforeOpener": 9
+								}
+							],
+							"attempts": [
+								{
+									"kg": 120,
+									"note": "Below your 122.5 kg doubles (Nov 29)."
+								},
+								{
+									"kg": 125,
+									"note": "About RPE 8.5."
+								},
+								{
+									"kg": 130,
+									"note": "About RPE 9.5 off a ~132 kg estimate.",
+									"options": [
+										{
+											"kg": 132.5,
+											"when": "if the 2nd flies (RPE 7.5 or less)"
+										},
+										{
+											"kg": 127.5,
+											"when": "if the 2nd grinds (RPE 9 or more)"
+										}
+									]
+								}
+							]
+						},
+						{
+							"exercise": "deadlift",
+							"note": "Hook grip, no straps, the same wedge setup on every floor pull. 70 kg is the lightest load with full-diameter plates (blue on the meet bar) so you get true pull height. There's typically a 45–90 min gap after bench, so this fuller ramp is needed. Eat and drink between lifts.",
+							"warmUps": [
+								{
+									"name": "Banded PVC hip hinge",
+									"reps": "8-10",
+									"minutesBeforeOpener": 32
+								},
+								{
+									"kg": 70,
+									"reps": 5,
+									"minutesBeforeOpener": 27
+								},
+								{
+									"kg": 100,
+									"reps": 3,
+									"minutesBeforeOpener": 21
+								},
+								{
+									"kg": 120,
+									"reps": 1,
+									"minutesBeforeOpener": 15
+								},
+								{
+									"kg": 137.5,
+									"reps": 1,
+									"note": "Same single as Monday. 8–10 min before the opener.",
+									"minutesBeforeOpener": 9
+								}
+							],
+							"attempts": [
+								{
+									"kg": 150,
+									"note": "About RPE 6: you pulled 150 ×2 ×3 @7.5 (Nov 29) and 155 @7 (Dec 5)."
+								},
+								{
+									"kg": 162.5,
+									"note": "Just over your 160 @7.5 (Dec 5)."
+								},
+								{
+									"kg": 170,
+									"note": "About RPE 9 off a ~175 kg estimate.",
+									"options": [
+										{
+											"kg": 172.5,
+											"when": "if the 2nd is fast (RPE 7.5 or less)"
+										},
+										{
+											"kg": 167.5,
+											"when": "if the 2nd is slow (RPE 9 or more)"
+										}
+									]
+								}
+							]
+						}
+					]
+				}
 			},
 			{
 				"date": "2026-12-13",

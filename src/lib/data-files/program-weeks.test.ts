@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import committedWeeks from '../../../data/program-weeks.json';
-import { describeRpe } from '#lib/plan/training-week.js';
+import { describeRpe, gearFor, isBarWarmUp, lastBarWarmUp } from '#lib/plan/training-week.js';
 import { ProgramWeeks } from './program-weeks.js';
 
 const week = (overrides: Record<string, unknown> = {}) => ({
@@ -60,94 +60,203 @@ describe('ProgramWeeks', () => {
 		]);
 	});
 
-	it('checks that meet-day warm-ups and attempts climb', () => {
-		const lift = (exercise: string, warmUps: number[], attempts: number[]) => ({
-			exercise,
-			warmUps: warmUps.map((kg) => ({ kg, reps: 1 })),
-			attempts: attempts.map((kg) => ({ kg }))
+	const lift = (exercise: string, warmUps: number[], attempts: number[]) => ({
+		exercise,
+		warmUps: warmUps.map((kg, index) => ({
+			kg,
+			reps: 1,
+			minutesBeforeOpener: (warmUps.length - index) * 5
+		})),
+		attempts: attempts.map((kg) => ({ kg }))
+	});
+	const meetWeek = (lifts: unknown) =>
+		week({
+			start: '2026-12-07',
+			phase: 'meet-week',
+			days: [
+				{
+					date: '2026-12-12',
+					title: 'Meet',
+					work: [],
+					meet: { timingNote: 'Count attempts on the scoreboard.', lifts }
+				}
+			]
 		});
-		const meetWeek = (meet: unknown) =>
-			week({
-				start: '2026-12-07',
-				phase: 'meet-week',
-				days: [{ date: '2026-12-12', title: 'Meet', work: [], meet }]
-			});
-		const good = [
-			lift('squat', [60, 137.5], [150, 160, 167.5]),
-			lift('bench', [50, 110], [120, 125, 130]),
-			lift('deadlift', [70, 137.5], [150, 162.5, 170])
-		];
-		expect(issuesFor([meetWeek(good)])).toEqual([]);
-		expect(issuesFor([meetWeek([good[1], good[0], good[2]])])).not.toEqual([]);
+	const goodLifts = [
+		lift('squat', [60, 137.5], [150, 160, 167.5]),
+		lift('bench', [50, 110], [120, 125, 130]),
+		lift('deadlift', [70, 137.5], [150, 162.5, 170])
+	];
+
+	it('checks that meet-day warm-ups and attempts climb', () => {
+		expect(issuesFor([meetWeek(goodLifts)])).toEqual([]);
+		expect(issuesFor([meetWeek([goodLifts[1], goodLifts[0], goodLifts[2]])])).not.toEqual([]);
 		expect(
-			issuesFor([meetWeek([lift('squat', [60, 150], [150, 160, 167.5]), good[1], good[2]])])
+			issuesFor([
+				meetWeek([lift('squat', [60, 150], [150, 160, 167.5]), goodLifts[1], goodLifts[2]])
+			])
 		).toEqual(['the last warm-up must be lighter than the opener']);
 		expect(
-			issuesFor([meetWeek([lift('squat', [60, 137.5], [150, 147.5, 167.5]), good[1], good[2]])])
+			issuesFor([
+				meetWeek([lift('squat', [60, 137.5], [150, 147.5, 167.5]), goodLifts[1], goodLifts[2]])
+			])
 		).toEqual(['attempts must climb']);
 		expect(
-			issuesFor([meetWeek([lift('squat', [60, 137.5], [151, 160, 167.5]), good[1], good[2]])])
+			issuesFor([
+				meetWeek([lift('squat', [60, 137.5], [151, 160, 167.5]), goodLifts[1], goodLifts[2]])
+			])
 		).toEqual(['load must build from kilo plates on a 20 kg bar with 2.5 kg collars']);
 		expect(
-			issuesFor([meetWeek([lift('squat', [20, 137.5], [150, 160, 167.5]), good[1], good[2]])])
+			issuesFor([
+				meetWeek([lift('squat', [20, 137.5], [150, 160, 167.5]), goodLifts[1], goodLifts[2]])
+			])
 		).toEqual([]);
 		expect(
 			issuesFor([
 				meetWeek([
 					{
 						exercise: 'squat',
-						warmUps: [{ kg: 20, reps: 1 }],
+						warmUps: [{ kg: 20, reps: 1, minutesBeforeOpener: 10 }],
 						attempts: [{ kg: 20 }, { kg: 160 }, { kg: 167.5 }]
 					},
-					good[1],
-					good[2]
+					goodLifts[1],
+					goodLifts[2]
 				])
 			])
 		).toContain('load must build from kilo plates on a 20 kg bar with 2.5 kg collars');
 	});
 
-	it('starts each lift from the empty bar, with a fuller deadlift ramp', () => {
+	it('allows a movement warm-up before loaded sets and requires times to count down', () => {
+		const withPvc = {
+			...goodLifts[2],
+			warmUps: [
+				{ name: 'Banded PVC hip hinge', reps: '8-10', minutesBeforeOpener: 15 },
+				{ kg: 70, reps: 5, minutesBeforeOpener: 10 },
+				{ kg: 137.5, reps: 1, minutesBeforeOpener: 5 }
+			]
+		};
+		expect(issuesFor([meetWeek([goodLifts[0], goodLifts[1], withPvc])])).toEqual([]);
+		expect(
+			issuesFor([
+				meetWeek([
+					{
+						...goodLifts[0],
+						warmUps: [
+							...goodLifts[0].warmUps,
+							{ name: 'Banded PVC hip hinge', reps: 8, minutesBeforeOpener: 1 }
+						]
+					},
+					goodLifts[1],
+					goodLifts[2]
+				])
+			])
+		).toEqual(['loaded warm-ups must follow any movement warm-ups']);
+		expect(
+			issuesFor([
+				meetWeek([
+					{
+						...goodLifts[0],
+						warmUps: goodLifts[0].warmUps.map((set) => ({ ...set, minutesBeforeOpener: 10 }))
+					},
+					goodLifts[1],
+					goodLifts[2]
+				])
+			])
+		).toEqual(['warm-up times must count down toward the opener']);
+	});
+
+	it('starts squat and bench from the empty bar, and deadlift from a banded PVC hinge', () => {
 		const meet = ProgramWeeks.parse(committedWeeks)
 			.at(-1)!
 			.days.find((day) => day.meet)!.meet!;
-		expect(meet[0].warmUps.map((set) => [set.kg, set.reps])).toEqual([
-			[20, { min: 5, max: 10 }],
-			[60, { min: 5, max: 5 }],
-			[90, { min: 3, max: 3 }],
-			[110, { min: 2, max: 2 }],
-			[125, { min: 1, max: 1 }],
-			[137.5, { min: 1, max: 1 }]
+		const shown = (set: (typeof meet.lifts)[number]['warmUps'][number]) =>
+			isBarWarmUp(set)
+				? [set.kg, set.reps, set.minutesBeforeOpener]
+				: [set.name, set.reps, set.minutesBeforeOpener];
+		expect(meet.lifts[0]!.warmUps.map(shown)).toEqual([
+			[20, { min: 5, max: 10 }, 40],
+			[60, { min: 5, max: 5 }, 35],
+			[90, { min: 3, max: 3 }, 30],
+			[110, { min: 2, max: 2 }, 25],
+			[125, { min: 1, max: 1 }, 18],
+			[137.5, { min: 1, max: 1 }, 10]
 		]);
-		expect(meet[1].warmUps.map((set) => [set.kg, set.reps])).toEqual([
-			[20, { min: 10, max: 10 }],
-			[50, { min: 5, max: 5 }],
-			[70, { min: 3, max: 3 }],
-			[85, { min: 2, max: 2 }],
-			[100, { min: 1, max: 1 }],
-			[110, { min: 1, max: 1 }]
+		expect(meet.lifts[1]!.warmUps.map(shown)).toEqual([
+			[20, { min: 10, max: 10 }, 35],
+			[50, { min: 5, max: 5 }, 30],
+			[70, { min: 3, max: 3 }, 25],
+			[85, { min: 2, max: 2 }, 20],
+			[100, { min: 1, max: 1 }, 15],
+			[110, { min: 1, max: 1 }, 9]
 		]);
-		expect(meet[2].warmUps.map((set) => [set.kg, set.reps])).toEqual([
-			[20, { min: 8, max: 10 }],
-			[70, { min: 5, max: 5 }],
-			[100, { min: 3, max: 3 }],
-			[120, { min: 1, max: 1 }],
-			[137.5, { min: 1, max: 1 }]
+		expect(meet.lifts[2]!.warmUps.map(shown)).toEqual([
+			['Banded PVC hip hinge', { min: 8, max: 10 }, 32],
+			[70, { min: 5, max: 5 }, 27],
+			[100, { min: 3, max: 3 }, 21],
+			[120, { min: 1, max: 1 }, 15],
+			[137.5, { min: 1, max: 1 }, 9]
 		]);
 	});
 
+	it('puts a squat belt on from 110 and wraps from 125; bench and deadlift stay unbelted', () => {
+		const meet = ProgramWeeks.parse(committedWeeks)
+			.at(-1)!
+			.days.find((day) => day.meet)!.meet!;
+		const squat = meet.lifts[0]!;
+		expect(squat.gear).toEqual({ beltFrom: 110, wrapsFrom: 125 });
+		expect(
+			squat.warmUps.filter(isBarWarmUp).map((set) => [set.kg, gearFor(set.kg, squat.gear)])
+		).toEqual([
+			[20, []],
+			[60, []],
+			[90, []],
+			[110, ['belt']],
+			[125, ['belt', 'wraps']],
+			[137.5, ['belt', 'wraps']]
+		]);
+		expect(squat.attempts.map((attempt) => gearFor(attempt.kg, squat.gear))).toEqual([
+			['belt', 'wraps'],
+			['belt', 'wraps'],
+			['belt', 'wraps']
+		]);
+		expect(meet.lifts[1]!.gear).toBeUndefined();
+		expect(meet.lifts[2]!.gear).toBeUndefined();
+	});
+
 	it("matches Mon/Wed singles to meet-day last warm-ups, per Sina's plan", () => {
-		const meetWeek = ProgramWeeks.parse(committedWeeks).at(-1)!;
-		const meet = meetWeek.days.find((day) => day.meet)!.meet!;
+		const planned = ProgramWeeks.parse(committedWeeks).at(-1)!;
+		const meet = planned.days.find((day) => day.meet)!.meet!;
 		const lastWarmUp = Object.fromEntries(
-			meet.map((lift) => [lift.exercise.id, lift.warmUps.at(-1)!.kg])
+			meet.lifts.map((plannedLift) => [
+				plannedLift.exercise.id,
+				lastBarWarmUp(plannedLift.warmUps)!.kg
+			])
 		);
-		const singles = meetWeek.days.flatMap((day) =>
+		const singles = planned.days.flatMap((day) =>
 			day.work.filter((item) => item.effort.count.max === 1 && item.kg !== undefined)
 		);
 		const firstSingle = (id: string) => singles.find((item) => item.exercise.id === id)!.kg;
 		expect(firstSingle('squat')).toBe(lastWarmUp.squat);
 		expect(firstSingle('bench')).toBe(lastWarmUp.bench);
 		expect(firstSingle('deadlift')).toBe(lastWarmUp.deadlift);
+	});
+
+	it('packs a PVC pipe and band for the deadlift warm-up', () => {
+		const friday = ProgramWeeks.parse(committedWeeks)
+			.at(-1)!
+			.days.find((day) => day.date === '2026-12-11')!;
+		expect(friday.note).toMatch(/PVC pipe and band/);
+	});
+
+	it('keeps a gym vs meet collar chart only in meet week', () => {
+		const planned = ProgramWeeks.parse(committedWeeks).at(-1)!;
+		expect(planned.collarChart).toEqual([70, 100, 120, 130, 137.5]);
+		expect(issuesFor([week({ collarChart: [70] })])).toEqual([
+			'only meet week has a gym vs meet collar chart'
+		]);
+		expect(
+			issuesFor([week({ start: '2026-12-07', phase: 'meet-week', collarChart: [20], days: [] })])
+		).toEqual(['collar chart loads must build on both the gym and meet bars']);
 	});
 
 	it('rejects a week that does not start on Monday', () => {

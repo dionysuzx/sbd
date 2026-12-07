@@ -4,10 +4,16 @@ import { plannedRpe } from '#lib/plan/intensity.js';
 import { isEmptyBar, platesPerSide, type BarSetup, type Kilograms } from '#lib/plan/plates.js';
 import {
 	containsDate,
+	isBarWarmUp,
+	lastBarWarmUp,
 	phases,
 	type Attempt,
+	type BarWarmUp,
 	type CountRange,
+	type MeetDay,
+	type MeetGear,
 	type MeetLiftPlan,
+	type MovementWarmUp,
 	type PlannedDay,
 	type Prescription,
 	type RpeTarget,
@@ -139,26 +145,85 @@ const WarmUpLoad = z
 	)
 	.transform((kg) => kg as Kilograms);
 
+const ChartLoad = z
+	.number()
+	.positive()
+	.refine(
+		(kg) => platesPerSide(kg, 'gym') !== undefined && platesPerSide(kg, 'meet') !== undefined,
+		'collar chart loads must build on both the gym and meet bars'
+	)
+	.transform((kg) => kg as Kilograms);
+
+const MinutesOut = Count;
+
 const AttemptFile = z.strictObject({
 	kg: MeetLoad,
 	note: Note.optional(),
 	options: z.array(z.strictObject({ kg: MeetLoad, when: Note })).default([])
 }) satisfies z.ZodType<Attempt, unknown>;
 
+const BarWarmUpFile = z
+	.strictObject({
+		kg: WarmUpLoad,
+		reps: CountOrRange,
+		minutesBeforeOpener: MinutesOut,
+		note: Note.optional()
+	})
+	.transform((raw): BarWarmUp => ({ kind: 'bar', ...raw }));
+
+const MovementWarmUpFile = z
+	.strictObject({
+		name: Note,
+		reps: CountOrRange,
+		minutesBeforeOpener: MinutesOut,
+		note: Note.optional()
+	})
+	.transform((raw): MovementWarmUp => ({ kind: 'movement', ...raw }));
+
+const WarmUpFile = z.union([BarWarmUpFile, MovementWarmUpFile]);
+
+const MeetGearFile = z
+	.strictObject({
+		beltFrom: z
+			.number()
+			.positive()
+			.transform((kg) => kg as Kilograms)
+			.optional(),
+		wrapsFrom: z
+			.number()
+			.positive()
+			.transform((kg) => kg as Kilograms)
+			.optional()
+	})
+	.refine((gear) => gear.beltFrom !== undefined || gear.wrapsFrom !== undefined, {
+		message: 'gear needs a beltFrom or wrapsFrom load'
+	}) satisfies z.ZodType<MeetGear, unknown>;
+
 const ascending = (loads: readonly number[]) =>
 	loads.every((kg, index) => index === 0 || kg > loads[index - 1]!);
+
+const countingDown = (minutes: readonly number[]) =>
+	minutes.every((value, index) => index === 0 || value < minutes[index - 1]!);
+
+const loadedWarmUpsFollowMovements = (warmUps: readonly { kind: string }[]) => {
+	const firstBar = warmUps.findIndex((set) => set.kind === 'bar');
+	return firstBar !== -1 && warmUps.slice(firstBar).every((set) => set.kind === 'bar');
+};
 
 const meetLift = (id: 'squat' | 'bench' | 'deadlift') =>
 	z
 		.strictObject({
 			exercise: z.literal(id),
 			note: Note.optional(),
-			warmUps: z
-				.array(z.strictObject({ kg: WarmUpLoad, reps: CountOrRange, note: Note.optional() }))
-				.nonempty(),
+			gear: MeetGearFile.optional(),
+			warmUps: z.array(WarmUpFile).nonempty(),
 			attempts: z.tuple([AttemptFile, AttemptFile, AttemptFile])
 		})
-		.refine(({ warmUps }) => ascending(warmUps.map((set) => set.kg)), {
+		.refine(({ warmUps }) => loadedWarmUpsFollowMovements(warmUps), {
+			message: 'loaded warm-ups must follow any movement warm-ups',
+			path: ['warmUps']
+		})
+		.refine(({ warmUps }) => ascending(warmUps.filter(isBarWarmUp).map((set) => set.kg)), {
 			message: 'warm-ups must climb',
 			path: ['warmUps']
 		})
@@ -166,14 +231,27 @@ const meetLift = (id: 'squat' | 'bench' | 'deadlift') =>
 			message: 'attempts must climb',
 			path: ['attempts']
 		})
-		.refine(({ warmUps, attempts }) => warmUps.at(-1)!.kg < attempts[0].kg, {
-			message: 'the last warm-up must be lighter than the opener',
+		.refine(
+			({ warmUps, attempts }) => {
+				const last = lastBarWarmUp(warmUps);
+				return last !== undefined && last.kg < attempts[0].kg;
+			},
+			{
+				message: 'the last warm-up must be lighter than the opener',
+				path: ['warmUps']
+			}
+		)
+		.refine(({ warmUps }) => countingDown(warmUps.map((set) => set.minutesBeforeOpener)), {
+			message: 'warm-up times must count down toward the opener',
 			path: ['warmUps']
 		})
 		.transform((raw): MeetLiftPlan => ({ ...raw, exercise: exercises[raw.exercise] as MainLift }));
 
 /** Meet day always runs squat, then bench, then deadlift. */
-const MeetDayFile = z.tuple([meetLift('squat'), meetLift('bench'), meetLift('deadlift')]);
+const MeetDayFile = z.strictObject({
+	timingNote: Note,
+	lifts: z.tuple([meetLift('squat'), meetLift('bench'), meetLift('deadlift')])
+}) satisfies z.ZodType<MeetDay, unknown>;
 
 const PlannedDayFile = z.strictObject({
 	date: CalendarDate,
@@ -183,15 +261,28 @@ const PlannedDayFile = z.strictObject({
 	meet: MeetDayFile.optional()
 }) satisfies z.ZodType<PlannedDay, unknown>;
 
+const CollarChartFile = z
+	.array(ChartLoad)
+	.nonempty()
+	.refine((loads) => ascending(loads), { message: 'collar chart loads must climb' });
+
 const PlannedWeek = z
 	.strictObject({
 		start: CalendarDate.refine((date) => isMonday(dayNumber(date)), 'a week starts on a Monday'),
 		phase: z.enum(phases),
 		note: Note.optional(),
 		intensity: IntensityFile.optional(),
+		collarChart: CollarChartFile.optional(),
 		days: z.array(PlannedDayFile)
 	})
 	.superRefine((week, context) => {
+		if (week.phase !== 'meet-week' && week.collarChart !== undefined) {
+			context.addIssue({
+				code: 'custom',
+				message: 'only meet week has a gym vs meet collar chart',
+				path: ['collarChart']
+			});
+		}
 		week.days.forEach((day, index) => {
 			if (week.phase !== 'meet-week') {
 				if (day.meet !== undefined) {

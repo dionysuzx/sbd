@@ -2,7 +2,14 @@ import { describe, expect, it } from 'vitest';
 import type { CalendarDate } from '#lib/calendar-date.js';
 import type { Meet } from '#lib/competition/meet.js';
 import { ProgramWeeks } from '#lib/data-files/program-weeks.js';
-import { describeDose, describeRpe, describeWeek, weekIndexFor } from './training-week.js';
+import {
+	describeDose,
+	describeMinutesOut,
+	describeRpe,
+	describeWeek,
+	gearFor,
+	weekIndexFor
+} from './training-week.js';
 
 const meet: Meet = { name: 'King Prime Classic', date: '2026-12-12' as CalendarDate };
 
@@ -77,5 +84,24 @@ describe('prescriptions', () => {
 			'@8.5',
 			'close to failure'
 		]);
+	});
+});
+
+describe('gearFor', () => {
+	const squat = { beltFrom: 110 as never, wrapsFrom: 125 as never };
+
+	it('turns gear on at the threshold and keeps it on', () => {
+		expect(gearFor(90, squat)).toEqual([]);
+		expect(gearFor(110, squat)).toEqual(['belt']);
+		expect(gearFor(125, squat)).toEqual(['belt', 'wraps']);
+		expect(gearFor(150, squat)).toEqual(['belt', 'wraps']);
+		expect(gearFor(150, undefined)).toEqual([]);
+	});
+});
+
+describe('describeMinutesOut', () => {
+	it('shows minutes before the opener', () => {
+		expect(describeMinutesOut(40 as never)).toBe('−40 min');
+		expect(describeMinutesOut(9 as never)).toBe('−9 min');
 	});
 });

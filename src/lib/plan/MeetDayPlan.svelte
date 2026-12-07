@@ -2,29 +2,39 @@
 	import LinkedText from './LinkedText.svelte';
 	import Plates from './Plates.svelte';
 	import { describeLoad, isEmptyBar } from './plates.js';
-	import { describeCount, type MeetLiftPlan, type WarmUp } from './training-week.js';
+	import {
+		describeCount,
+		describeMinutesOut,
+		gearFor,
+		isBarWarmUp,
+		type MeetDay,
+		type WarmUp
+	} from './training-week.js';
 
-	type Props = { lifts: readonly MeetLiftPlan[] };
+	type Props = { meet: MeetDay };
 
-	let { lifts }: Props = $props();
+	let { meet }: Props = $props();
 
 	const attemptLabels = ['Opener', '2nd', '3rd'] as const;
 
-	function warmUpLabel(set: WarmUp, index: number, last: number): string {
+	function lastBarIndex(warmUps: readonly WarmUp[]): number {
+		return warmUps.findLastIndex(isBarWarmUp);
+	}
+
+	function warmUpLabel(set: WarmUp, index: number, lastBar: number): string {
+		if (!isBarWarmUp(set)) return set.name;
 		if (isEmptyBar(set.kg)) return 'Empty bar';
-		return index === last ? 'Last warm-up' : 'Warm-up';
+		return index === lastBar ? 'Last warm-up' : 'Warm-up';
 	}
 </script>
 
 <p class="setup">
-	Meet loads are the bar's total weight on a 20 kg bar plus 2.5 kg collars each side (25 kg before
-	plates). The numbers are the same as in the gym; the collars are already in that total, so you
-	load a black (2.5 kg) less per side than you would on the bare 20 kg gym bar. Monday and Wednesday
-	use that gym bar, no collars. If a warm-up bar has no collars, add a black per side to hit the
-	listed number. Empty-bar sets are just the 20 kg bar (44 lb), no collars.
+	Totals below include the meet collars (25 kg before plates). Empty-bar sets are the 20 kg bar, no
+	collars. See the gym vs meet plate chart at the top of the week.
 </p>
+<p class="setup"><LinkedText text={meet.timingNote} /></p>
 
-{#each lifts as lift (lift.exercise.id)}
+{#each meet.lifts as lift (lift.exercise.id)}
 	<section>
 		<h4>{lift.exercise.name}</h4>
 		{#if lift.note}<p class="note"><LinkedText text={lift.note} /></p>{/if}
@@ -32,32 +42,58 @@
 			<tbody>
 				{#each lift.warmUps as set, index (index)}
 					<tr>
-						<th scope="row">{warmUpLabel(set, index, lift.warmUps.length - 1)}</th>
-						<td class="load">{describeLoad(set.kg)} × {describeCount(set.reps)}</td>
+						<th scope="row">{warmUpLabel(set, index, lastBarIndex(lift.warmUps))}</th>
+						<td class="load">
+							{#if isBarWarmUp(set)}
+								{describeLoad(set.kg)} × {describeCount(set.reps)}
+							{:else}
+								× {describeCount(set.reps)}
+							{/if}
+						</td>
+						<td class="time">{describeMinutesOut(set.minutesBeforeOpener)}</td>
+						<td class="gear">
+							{#if isBarWarmUp(set)}
+								{#each gearFor(set.kg, lift.gear) as tag (tag)}
+									<span class="tag">{tag}</span>
+								{/each}
+							{/if}
+						</td>
 						<td>
-							{#if !isEmptyBar(set.kg)}
+							{#if isBarWarmUp(set) && !isEmptyBar(set.kg)}
 								<Plates kg={set.kg} setup="meet" />
 							{/if}
 						</td>
 					</tr>
 					{#if set.note}
-						<tr class="sub"><td></td><td colspan="2" class="note">{set.note}</td></tr>
+						<tr class="sub"><td></td><td colspan="4" class="note">{set.note}</td></tr>
 					{/if}
 				{/each}
 				{#each lift.attempts as attempt, index (index)}
 					<tr class="attempt">
 						<th scope="row">{attemptLabels[index]}</th>
 						<td class="load">{describeLoad(attempt.kg)}</td>
+						<td class="time"></td>
+						<td class="gear">
+							{#each gearFor(attempt.kg, lift.gear) as tag (tag)}
+								<span class="tag">{tag}</span>
+							{/each}
+						</td>
 						<td><Plates kg={attempt.kg} setup="meet" /></td>
 					</tr>
 					{#if attempt.note}
-						<tr class="sub"><td></td><td colspan="2" class="note">{attempt.note}</td></tr>
+						<tr class="sub"><td></td><td colspan="4" class="note">{attempt.note}</td></tr>
 					{/if}
 					{#each attempt.options as option (option.kg)}
 						<tr class="sub">
 							<td class="note">or</td>
 							<td class="load">{describeLoad(option.kg)} <span class="note">{option.when}</span></td
 							>
+							<td></td>
+							<td class="gear">
+								{#each gearFor(option.kg, lift.gear) as tag (tag)}
+									<span class="tag">{tag}</span>
+								{/each}
+							</td>
 							<td><Plates kg={option.kg} setup="meet" /></td>
 						</tr>
 					{/each}
@@ -107,8 +143,29 @@
 		white-space: nowrap;
 	}
 
-	.load {
+	.load,
+	.time {
 		font-variant-numeric: tabular-nums;
+		white-space: nowrap;
+	}
+
+	.time {
+		color: var(--muted);
+	}
+
+	.gear {
+		white-space: nowrap;
+	}
+
+	.tag {
+		display: inline-block;
+		margin-right: 4px;
+		padding: 0 6px;
+		border-radius: 4px;
+		background: #e5e7eb;
+		color: #111827;
+		font-size: 0.72rem;
+		font-weight: 600;
 	}
 
 	.attempt th,
