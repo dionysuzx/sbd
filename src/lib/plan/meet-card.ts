@@ -314,8 +314,8 @@ export function meetCardHtml(card: MeetCard): string {
 				<h2>${escape(lift.name)} <span class="bar">${escape(lift.barLabel)}</span></h2>
 				<table>
 					<colgroup>
-						<col style="width:26%"><col style="width:8%"><col style="width:7%">
-						<col style="width:14%"><col style="width:26%"><col style="width:19%">
+						<col style="width:28%"><col style="width:7%"><col style="width:7%">
+						<col style="width:14%"><col style="width:26%"><col style="width:18%">
 					</colgroup>
 					<thead><tr>
 						<th>Set</th><th>kg</th><th>lb</th><th>Min to opener</th><th>Plates per side</th><th>Gear</th>
@@ -337,52 +337,58 @@ export function meetCardHtml(card: MeetCard): string {
 <meta charset="utf-8">
 <title>${escape(card.title)}</title>
 <style>
-  @page { size: letter; margin: 0.4in; }
+  @page { size: letter; margin: 0; }
   * { box-sizing: border-box; }
-  html, body {
+  html { margin: 0; padding: 0; }
+  body {
     margin: 0;
-    padding: 0;
-    font: 11px/1.25 "DejaVu Sans", Arial, sans-serif;
+    padding: 0.3in;
+    font: 13px/1.28 "DejaVu Sans", Arial, sans-serif;
     color: #111;
     background: #fff;
   }
-  h1 { margin: 0; text-align: center; font-size: 20px; }
-  .sub, .collar { margin: 2px 0 0; text-align: center; color: #333; font-size: 10px; }
+  h1 { margin: 0; text-align: center; font-size: 24px; }
+  .sub, .collar { margin: 4px 0 0; text-align: center; color: #333; font-size: 12px; }
   .banner {
-    margin: 4px 0 10px;
+    margin: 5px 0 4px;
     text-align: center;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: 700;
     letter-spacing: 0.01em;
   }
   section { margin-top: 10px; }
-  h2 { margin: 0 0 2px; font-size: 14px; }
-  h2 .bar { font-size: 11px; font-weight: 700; color: #111; margin-left: 8px; }
+  h2 { margin: 0 0 3px; font-size: 16.5px; }
+  h2 .bar { font-size: 13px; font-weight: 700; color: #111; margin-left: 10px; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  th, td { text-align: left; padding: 2px 6px 2px 0; vertical-align: middle; }
-  th { color: #555; font-size: 9px; font-weight: 700; }
-  td.set { overflow-wrap: anywhere; }
+  th, td { text-align: left; padding: 3px 7px 3px 0; vertical-align: middle; }
+  th { color: #555; font-size: 11px; font-weight: 700; }
+  td.set { white-space: nowrap; }
   td.set, td.num { font-variant-numeric: tabular-nums; }
   .opener td { font-weight: 700; background: #fff3c4; }
   .time { color: #333; white-space: nowrap; }
-  .gear { font-size: 9.5px; white-space: nowrap; }
+  .gear { font-size: 12px; white-space: nowrap; }
   .plates { white-space: nowrap; }
   .chip {
-    display: inline-block;
-    min-width: 1.5em;
-    margin-right: 2px;
-    padding: 1px 5px;
-    border: 1px solid #333;
-    border-radius: 3px;
-    font-size: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.65em;
+    height: 1.5em;
+    margin-right: 3px;
+    padding: 0 6px;
+    border: 1.25px solid #333;
+    border-radius: 4px;
+    font-size: 12.5px;
     font-weight: 700;
     text-align: center;
+    line-height: 1;
+    vertical-align: middle;
   }
   .empty { color: #666; }
-  .third { margin: 2px 0 0; font-size: 10px; font-style: italic; color: #444; }
-  .footer { margin-top: 12px; font-size: 9.5px; color: #333; }
-  .legend { margin-top: 6px; }
-  .legend-kg { margin-right: 12px; font-size: 10px; }
+  .third { margin: 3px 0 0; font-size: 12px; font-style: italic; color: #444; }
+  .footer { margin: 6px 0 0; font-size: 12px; color: #333; }
+  .legend { margin: 4px 0 0; }
+  .legend-kg { margin-right: 15px; font-size: 12.5px; }
 </style>
 </head>
 <body>
