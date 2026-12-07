@@ -25,7 +25,20 @@ export type BarSetup = 'gym' | 'meet';
 export const EMPTY_BAR_KG = 20;
 
 /** David's gym: 20 kg bar, no collars. Meet attempts: 20 kg bar plus a 2.5 kg collar each side. */
-const barWeight: { readonly [S in BarSetup]: number } = { gym: 20, meet: 25 };
+export const barWeight: { readonly [S in BarSetup]: number } = { gym: 20, meet: 25 };
+
+export const barLabels: { readonly [S in BarSetup]: string } = {
+	gym: 'Gym bar 20 kg, no collars',
+	meet: 'Meet bar + collars 25 kg'
+};
+
+export const COLLAR_NOTE = 'Meet bar has 2.5 kg collars: drop one black per side vs the gym.';
+
+export const EMPTY_BAR_LABEL = 'Empty 20 kg bar, no collars';
+
+export function totalKg(side: readonly Plate[], setup: BarSetup): number {
+	return barWeight[setup] + side.reduce((sum, plate) => sum + plate.kg, 0) * 2;
+}
 
 export function isEmptyBar(kg: number): boolean {
 	return kg === EMPTY_BAR_KG;

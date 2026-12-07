@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeLoad, describePlates, isEmptyBar, platesPerSide } from './plates.js';
+import { describeLoad, describePlates, isEmptyBar, platesPerSide, totalKg } from './plates.js';
 
 const colors = (kg: number, setup: 'gym' | 'meet') => {
 	const side = platesPerSide(kg, setup);
@@ -54,5 +54,17 @@ describe('meet-week collar chart loads', () => {
 			expect(colors(Number(kg), 'gym')).toBe(gym);
 			expect(colors(Number(kg), 'meet')).toBe(meet);
 		}
+	});
+});
+
+describe('totalKg', () => {
+	it('adds plates twice plus the gym or meet bar, so 137.5 is not the same plate stack', () => {
+		const gym = platesPerSide(137.5, 'gym')!;
+		const meet = platesPerSide(137.5, 'meet')!;
+		expect(describePlates(gym)).toBe('red, red, white, black, chrome');
+		expect(describePlates(meet)).toBe('red, red, white, chrome');
+		expect(totalKg(gym, 'gym')).toBe(137.5);
+		expect(totalKg(meet, 'meet')).toBe(137.5);
+		expect(totalKg(meet, 'gym')).toBe(132.5);
 	});
 });

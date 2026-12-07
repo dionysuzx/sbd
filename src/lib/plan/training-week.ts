@@ -28,7 +28,28 @@ export type Prescription = {
 	readonly rpe?: RpeTarget;
 	/** Exact bar load on David's collarless gym bar. Meet week only. */
 	readonly kg?: Kilograms;
+	readonly last?: readonly PriorLift[];
+	readonly ofMax?: OfMax;
 	readonly note?: string;
+};
+
+/** A previous logged lift this prescription or attempt is compared to. */
+export type PriorLift = {
+	readonly date: CalendarDate;
+	readonly kg: Kilograms;
+	/** Pound load as logged, when the session was on a pound bar. */
+	readonly lb?: number;
+	readonly rpe?: RpeTarget;
+	readonly sets?: Count;
+	readonly reps?: Count;
+	readonly variation?: string;
+};
+
+/** How this load sits relative to an estimated max. */
+export type OfMax = {
+	readonly maxKg: Kilograms;
+	readonly percent?: number;
+	readonly rpe?: RpeTarget;
 };
 
 type WarmUpShared = {
@@ -48,6 +69,8 @@ export type AttemptOption = { readonly kg: Kilograms; readonly when: string };
 
 export type Attempt = {
 	readonly kg: Kilograms;
+	readonly last?: readonly PriorLift[];
+	readonly ofMax?: OfMax;
 	readonly note?: string;
 	readonly options: readonly AttemptOption[];
 };

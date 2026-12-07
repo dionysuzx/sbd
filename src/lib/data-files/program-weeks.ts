@@ -14,8 +14,10 @@ import {
 	type MeetGear,
 	type MeetLiftPlan,
 	type MovementWarmUp,
+	type OfMax,
 	type PlannedDay,
 	type Prescription,
+	type PriorLift,
 	type RpeTarget,
 	type TrainingWeek,
 	type WeekIntensity
@@ -89,6 +91,28 @@ const barLoad = (setup: BarSetup) =>
 		)
 		.transform((kg) => kg as Kilograms);
 
+const PriorLiftFile = z.strictObject({
+	date: CalendarDate,
+	kg: z
+		.number()
+		.positive()
+		.transform((kg) => kg as Kilograms),
+	lb: z.number().positive().optional(),
+	rpe: RpeTargetFile.optional(),
+	sets: Count.optional(),
+	reps: Count.optional(),
+	variation: Note.optional()
+}) satisfies z.ZodType<PriorLift, unknown>;
+
+const OfMaxFile = z.strictObject({
+	maxKg: z
+		.number()
+		.positive()
+		.transform((kg) => kg as Kilograms),
+	percent: z.int().min(1).max(100).optional(),
+	rpe: RpeTargetFile.optional()
+}) satisfies z.ZodType<OfMax, unknown>;
+
 const PrescriptionFile = z
 	.strictObject({
 		exercise: z.enum(exerciseIds),
@@ -97,6 +121,8 @@ const PrescriptionFile = z
 		seconds: CountOrRange.optional(),
 		rpe: RpeTargetFile.optional(),
 		kg: barLoad('gym').optional(),
+		last: z.array(PriorLiftFile).nonempty().optional(),
+		ofMax: OfMaxFile.optional(),
 		note: Note.optional()
 	})
 	.transform((raw, context): Prescription => {
@@ -129,6 +155,8 @@ const PrescriptionFile = z
 			effort: { measure, count, perSide: isUnilateral(exercise) },
 			rpe: raw.rpe,
 			kg: raw.kg,
+			last: raw.last,
+			ofMax: raw.ofMax,
 			note: raw.note
 		};
 	});
@@ -149,6 +177,8 @@ const MinutesOut = Count;
 
 const AttemptFile = z.strictObject({
 	kg: MeetLoad,
+	last: z.array(PriorLiftFile).nonempty().optional(),
+	ofMax: OfMaxFile.optional(),
 	note: Note.optional(),
 	options: z.array(z.strictObject({ kg: MeetLoad, when: Note })).default([])
 }) satisfies z.ZodType<Attempt, unknown>;

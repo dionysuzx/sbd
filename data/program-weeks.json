@@ -657,7 +657,17 @@
 						"reps": 1,
 						"rpe": 6,
 						"kg": 137.5,
-						"note": "Sina: last warm-up before the opener. This is exactly the 137.5 you'll pull about 8–10 min before your meet opener. Hook grip, no straps. Last session: 160 kg top single @7.5 (Dec 5), so this is a planned taper drop."
+						"note": "Sina: last warm-up before the opener. This is exactly the 137.5 you'll pull about 8–10 min before your meet opener. Hook grip, no straps. Last session: 160 kg top single @7.5 (Dec 5), so this is a planned taper drop.",
+						"last": [
+							{
+								"date": "2026-12-05",
+								"kg": 160,
+								"lb": 352.5,
+								"reps": 1,
+								"rpe": 7.5,
+								"variation": "top single"
+							}
+						]
 					},
 					{
 						"exercise": "deadlift",
@@ -665,7 +675,23 @@
 						"reps": 3,
 						"rpe": "<=7",
 						"kg": 130,
-						"note": "Trainer's load (Sina left it open): about 74% of your ~175 kg estimated max, should feel like RPE 6. Fast and crisp, no grinders. Straps OK (back-off rule). Last back-offs: 142.5 kg 3×2 @6–7 (Dec 5), a taper drop."
+						"note": "Trainer's load (Sina left it open): about 74% of your ~175 kg estimated max, should feel like RPE 6. Fast and crisp, no grinders. Straps OK (back-off rule). Last back-offs: 142.5 kg 3×2 @6–7 (Dec 5), a taper drop.",
+						"ofMax": {
+							"maxKg": 175,
+							"percent": 74,
+							"rpe": 6
+						},
+						"last": [
+							{
+								"date": "2026-12-05",
+								"kg": 142.5,
+								"lb": 314,
+								"sets": 3,
+								"reps": 2,
+								"rpe": "6-7",
+								"variation": "back-offs"
+							}
+						]
 					},
 					{
 						"exercise": "hamstring-curl",
@@ -698,7 +724,33 @@
 						"reps": 1,
 						"rpe": 6,
 						"kg": 137.5,
-						"note": "Sina: last warm-up before the opener, same 137.5 as meet day. Belted and unpaused like the meet, wrist wraps on to rehearse meet setup. Last squat session: paused singles 340/345/350 lb (154/156.5/159 kg) @6/7.5/8.5 (Dec 5), a taper drop."
+						"note": "Sina: last warm-up before the opener, same 137.5 as meet day. Belted and unpaused like the meet, wrist wraps on to rehearse meet setup. Last squat session: paused singles 340/345/350 lb (154/156.5/159 kg) @6/7.5/8.5 (Dec 5), a taper drop.",
+						"last": [
+							{
+								"date": "2026-12-05",
+								"kg": 154,
+								"lb": 340,
+								"reps": 1,
+								"rpe": 6,
+								"variation": "paused"
+							},
+							{
+								"date": "2026-12-05",
+								"kg": 156.5,
+								"lb": 345,
+								"reps": 1,
+								"rpe": 7.5,
+								"variation": "paused"
+							},
+							{
+								"date": "2026-12-05",
+								"kg": 159,
+								"lb": 350,
+								"reps": 1,
+								"rpe": 8.5,
+								"variation": "paused"
+							}
+						]
 					},
 					{
 						"exercise": "squat",
@@ -706,7 +758,23 @@
 						"reps": 3,
 						"rpe": "<=7",
 						"kg": 130,
-						"note": "Trainer's load: about 76% of your ~172 kg estimated comp max, about RPE 6. Belted, no wraps. Last: 3×2 at 335 lb (152 kg) @8 (Dec 1), a taper drop."
+						"note": "Trainer's load: about 76% of your ~172 kg estimated comp max, about RPE 6. Belted, no wraps. Last: 3×2 at 335 lb (152 kg) @8 (Dec 1), a taper drop.",
+						"ofMax": {
+							"maxKg": 172,
+							"percent": 76,
+							"rpe": 6
+						},
+						"last": [
+							{
+								"date": "2026-12-01",
+								"kg": 152,
+								"lb": 335,
+								"sets": 3,
+								"reps": 2,
+								"rpe": 8,
+								"variation": "low-bar-belted"
+							}
+						]
 					},
 					{
 						"exercise": "bench",
@@ -722,7 +790,42 @@
 						"reps": 1,
 						"rpe": 7,
 						"kg": 120,
-						"note": "Sina: opener. Same three pauses. Last bench: comp standard doubles 255/255/260 lb (115.5–118 kg) (Dec 5). A single at 120 is a hold in effort, lighter than your 122.5 kg doubles from Nov 29."
+						"note": "Sina: opener. Same three pauses. Last bench: comp standard doubles 255/255/260 lb (115.5–118 kg) (Dec 5). A single at 120 is a hold in effort, lighter than your 122.5 kg doubles from Nov 29.",
+						"last": [
+							{
+								"date": "2026-12-05",
+								"kg": 115.5,
+								"lb": 255,
+								"sets": 1,
+								"reps": 2,
+								"variation": "comp standard"
+							},
+							{
+								"date": "2026-12-05",
+								"kg": 115.5,
+								"lb": 255,
+								"sets": 1,
+								"reps": 2,
+								"variation": "comp standard"
+							},
+							{
+								"date": "2026-12-05",
+								"kg": 118,
+								"lb": 260,
+								"sets": 1,
+								"reps": 2,
+								"variation": "comp standard"
+							},
+							{
+								"date": "2026-11-29",
+								"kg": 122.5,
+								"lb": 270,
+								"sets": 1,
+								"reps": 2,
+								"rpe": 8.5,
+								"variation": "comp standard"
+							}
+						]
 					},
 					{
 						"exercise": "bench",
@@ -730,7 +833,12 @@
 						"reps": 3,
 						"rpe": "<=7",
 						"kg": 105,
-						"note": "Trainer's load: about 80% of your ~132 kg estimated max, about RPE 6. Comp standard."
+						"note": "Trainer's load: about 80% of your ~132 kg estimated max, about RPE 6. Comp standard.",
+						"ofMax": {
+							"maxKg": 132,
+							"percent": 80,
+							"rpe": 6
+						}
 					}
 				]
 			},
@@ -794,11 +902,32 @@
 							"attempts": [
 								{
 									"kg": 150,
-									"note": "Lighter than your Dec 1 doubles (152 kg ×2 @8). A sure opener."
+									"note": "Lighter than your Dec 1 doubles (152 kg ×2 @8). A sure opener.",
+									"last": [
+										{
+											"date": "2026-12-01",
+											"kg": 152,
+											"lb": 335,
+											"sets": 3,
+											"reps": 2,
+											"rpe": 8,
+											"variation": "low-bar-belted"
+										}
+									]
 								},
 								{
 									"kg": 160,
-									"note": "About your 159 kg paused single @8.5 (Dec 5), without the pause."
+									"note": "About your 159 kg paused single @8.5 (Dec 5), without the pause.",
+									"last": [
+										{
+											"date": "2026-12-05",
+											"kg": 159,
+											"lb": 350,
+											"reps": 1,
+											"rpe": 8.5,
+											"variation": "paused"
+										}
+									]
 								},
 								{
 									"kg": 167.5,
@@ -812,7 +941,11 @@
 											"kg": 165,
 											"when": "if the 2nd grinds (RPE 9 or more)"
 										}
-									]
+									],
+									"ofMax": {
+										"maxKg": 172,
+										"rpe": 9
+									}
 								}
 							],
 							"gear": {
@@ -861,11 +994,26 @@
 							"attempts": [
 								{
 									"kg": 120,
-									"note": "Below your 122.5 kg doubles (Nov 29)."
+									"note": "Below your 122.5 kg doubles (Nov 29).",
+									"last": [
+										{
+											"date": "2026-11-29",
+											"kg": 122.5,
+											"lb": 270,
+											"sets": 1,
+											"reps": 2,
+											"rpe": 8.5,
+											"variation": "comp standard"
+										}
+									]
 								},
 								{
 									"kg": 125,
-									"note": "About RPE 8.5."
+									"note": "About RPE 8.5.",
+									"ofMax": {
+										"rpe": 8.5,
+										"maxKg": 132
+									}
 								},
 								{
 									"kg": 130,
@@ -879,7 +1027,11 @@
 											"kg": 127.5,
 											"when": "if the 2nd grinds (RPE 9 or more)"
 										}
-									]
+									],
+									"ofMax": {
+										"maxKg": 132,
+										"rpe": 9.5
+									}
 								}
 							]
 						},
@@ -917,11 +1069,42 @@
 							"attempts": [
 								{
 									"kg": 150,
-									"note": "About RPE 6: you pulled 150 ×2 ×3 @7.5 (Nov 29) and 155 @7 (Dec 5)."
+									"note": "About RPE 6: you pulled 150 ×2 ×3 @7.5 (Nov 29) and 155 @7 (Dec 5).",
+									"last": [
+										{
+											"date": "2026-11-29",
+											"kg": 150,
+											"lb": 330.5,
+											"sets": 3,
+											"reps": 2,
+											"rpe": 7.5
+										},
+										{
+											"date": "2026-12-05",
+											"kg": 155,
+											"lb": 341.5,
+											"reps": 1,
+											"rpe": 7
+										}
+									],
+									"ofMax": {
+										"maxKg": 175,
+										"rpe": 6
+									}
 								},
 								{
 									"kg": 162.5,
-									"note": "Just over your 160 @7.5 (Dec 5)."
+									"note": "Just over your 160 @7.5 (Dec 5).",
+									"last": [
+										{
+											"date": "2026-12-05",
+											"kg": 160,
+											"lb": 352.5,
+											"reps": 1,
+											"rpe": 7.5,
+											"variation": "top single"
+										}
+									]
 								},
 								{
 									"kg": 170,
@@ -935,7 +1118,11 @@
 											"kg": 167.5,
 											"when": "if the 2nd is slow (RPE 9 or more)"
 										}
-									]
+									],
+									"ofMax": {
+										"maxKg": 175,
+										"rpe": 9
+									}
 								}
 							],
 							"gear": {

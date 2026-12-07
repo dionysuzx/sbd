@@ -4,7 +4,7 @@
 	import LinkedText from './LinkedText.svelte';
 	import MeetDayPlan from './MeetDayPlan.svelte';
 	import Plates from './Plates.svelte';
-	import { describeLoad } from './plates.js';
+	import { barLabels, describeLoad } from './plates.js';
 	import { describeIntensity } from './intensity.js';
 	import {
 		describeDose,
@@ -62,6 +62,9 @@
 					<p class="note"><LinkedText text={day.note} /></p>
 				{/if}
 				{#if day.work.length > 0}
+					{#if day.work.some((item) => item.kg !== undefined)}
+						<p class="bar-setup">{barLabels.gym}</p>
+					{/if}
 					<ul>
 						{#each day.work as item, itemIndex (itemIndex)}
 							<li>
@@ -172,6 +175,13 @@
 		color: var(--muted);
 		font-size: 0.86rem;
 		overflow-wrap: anywhere;
+	}
+
+	.bar-setup {
+		margin: 4px 0 0;
+		color: var(--text);
+		font-size: 0.82rem;
+		font-weight: 600;
 	}
 
 	.week-note {

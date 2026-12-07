@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { platesPerSide, type BarSetup } from './plates.js';
+	import { barLabels, platesPerSide, type BarSetup } from './plates.js';
 
 	type Props = { kg: number; setup: BarSetup };
 
@@ -8,13 +8,14 @@
 	const side = $derived(platesPerSide(kg, setup) ?? []);
 </script>
 
-<span class="plates" aria-label="Plates per side">
+<span class="plates" aria-label="{barLabels[setup]}, plates per side">
 	{#each side as plate, index (index)}
 		<span class="plate {plate.color}" title="{plate.color} {plate.kg} kg">{plate.kg}</span>
 	{:else}
 		<span class="empty">empty bar</span>
 	{/each}
 	<span class="per-side">/side</span>
+	<span class="bar-label">{barLabels[setup]}</span>
 </span>
 
 <style>
@@ -69,7 +70,14 @@
 	}
 
 	.empty,
-	.per-side {
+	.per-side,
+	.bar-label {
 		color: var(--muted);
+	}
+
+	.bar-label {
+		margin-left: 4px;
+		font-weight: 600;
+		white-space: nowrap;
 	}
 </style>

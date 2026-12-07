@@ -1,7 +1,7 @@
 <script lang="ts">
 	import LinkedText from './LinkedText.svelte';
 	import Plates from './Plates.svelte';
-	import { describeLoad, isEmptyBar } from './plates.js';
+	import { barLabels, COLLAR_NOTE, describeLoad, isEmptyBar } from './plates.js';
 	import {
 		describeCount,
 		describeMinutesOut,
@@ -29,12 +29,12 @@
 	}
 </script>
 
-<p class="setup">Meet bar has 2.5 kg collars: drop one black per side vs the gym.</p>
+<p class="setup">{COLLAR_NOTE}</p>
 <p class="setup"><LinkedText text={meet.timingNote} /></p>
 
 {#each meet.lifts as lift (lift.exercise.id)}
 	<section>
-		<h4>{lift.exercise.name}</h4>
+		<h4>{lift.exercise.name} <span class="bar">{barLabels.meet}</span></h4>
 		{#if lift.note}<p class="note"><LinkedText text={lift.note} /></p>{/if}
 		<table>
 			<thead>
@@ -129,6 +129,12 @@
 	h4 {
 		margin: 0 0 2px;
 		font-size: 0.92rem;
+	}
+
+	h4 .bar {
+		font-weight: 600;
+		color: var(--text);
+		font-size: 0.8rem;
 	}
 
 	table {
