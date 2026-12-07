@@ -61,7 +61,7 @@ export type MeetCard = {
 };
 
 export const MEET_CARD_SUBTITLE =
-	"Men's Raw 105 kg · Weigh-in 7:00–8:30 (>205.0 lb) · Lifting 9:00 AM · Hand in openers at weigh-in";
+	"Men's Raw 105 kg · Weigh-in 7:00–8:30 AM\nFlight D (last morning), est. squat opener ~11:00 AM";
 
 const attemptLabels = ['OPENER', '2nd', '3rd'] as const;
 
@@ -384,7 +384,7 @@ export function meetCardHtml(card: MeetCard): string {
 </head>
 <body>
   <h1>${escape(card.title)}</h1>
-  <p class="sub">${escape(card.subtitle)}</p>
+  <p class="sub">${escape(card.subtitle).replaceAll('\n', '<br>')}</p>
   ${lifts}
   <div class="foot">
     <p class="footer">Fly = 2nd at RPE ≤7.5 · Grind = RPE 9+  ·  3–5 min between sets · last warm-up 8–10 min out</p>

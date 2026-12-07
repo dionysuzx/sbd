@@ -105,6 +105,10 @@ describe('one-pager data', () => {
 		expect(html).toContain('empty bar');
 		expect(html).toContain('Plates per side');
 		expect(html).toContain('Fly = 2nd at RPE');
+		expect(html).toContain('Weigh-in 7:00–8:30 AM');
+		expect(html).toContain('Flight D (last morning), est. squat opener ~11:00 AM');
+		expect(html).not.toContain('>205.0 lb');
+		expect(html).not.toContain('Lifting 9:00 AM');
 		expect(html).not.toContain(COLLAR_NOTE);
 		expect(html).not.toContain(barLabels.meet);
 		expect(html).not.toContain(barLabels.gym);
