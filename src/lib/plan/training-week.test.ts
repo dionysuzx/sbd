@@ -4,6 +4,7 @@ import type { Meet } from '#lib/competition/meet.js';
 import { ProgramWeeks } from '#lib/data-files/program-weeks.js';
 import {
 	describeDose,
+	describeGrip,
 	describeMinutesOut,
 	describeRpe,
 	describeWeek,
@@ -89,7 +90,8 @@ describe('prescriptions', () => {
 
 describe('gearFor', () => {
 	const squat = { sleeves: 60, belt: 110, wraps: 125 } as const;
-	const deadlift = { socks: 70, hook: 70 } as const;
+	const bench = { wraps: 100 } as const;
+	const deadlift = { belt: 120 } as const;
 
 	it('turns each piece of gear on at its threshold and keeps it on', () => {
 		expect(gearFor(20, squat)).toEqual([]);
@@ -97,10 +99,21 @@ describe('gearFor', () => {
 		expect(gearFor(110, squat)).toEqual(['sleeves', 'belt']);
 		expect(gearFor(125, squat)).toEqual(['sleeves', 'belt', 'wraps']);
 		expect(gearFor(150, squat)).toEqual(['sleeves', 'belt', 'wraps']);
-		expect(gearFor(20, deadlift)).toEqual([]);
-		expect(gearFor(70, deadlift)).toEqual(['socks', 'hook']);
-		expect(gearFor(150, deadlift)).toEqual(['socks', 'hook']);
+		expect(gearFor(85, bench)).toEqual([]);
+		expect(gearFor(100, bench)).toEqual(['wraps']);
+		expect(gearFor(120, bench)).toEqual(['wraps']);
+		expect(gearFor(100, deadlift)).toEqual([]);
+		expect(gearFor(120, deadlift)).toEqual(['belt']);
+		expect(gearFor(150, deadlift)).toEqual(['belt']);
 		expect(gearFor(150, undefined)).toEqual([]);
+	});
+});
+
+describe('describeGrip', () => {
+	it('says when double overhand gives way to hook grip', () => {
+		expect(describeGrip(120 as never, 100 as never)).toBe(
+			'Grip: double overhand through 100, hook grip from 120 on (all attempts). No straps.'
+		);
 	});
 });
 

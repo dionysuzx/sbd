@@ -4,6 +4,7 @@
 	import { barLabels, COLLAR_NOTE, describeLoad, isEmptyBar } from './plates.js';
 	import {
 		describeCount,
+		describeLiftGrip,
 		describeMinutesOut,
 		gearFor,
 		gearLabels,
@@ -33,8 +34,10 @@
 <p class="setup"><LinkedText text={meet.timingNote} /></p>
 
 {#each meet.lifts as lift (lift.exercise.id)}
+	{@const grip = describeLiftGrip(lift)}
 	<section>
 		<h4>{lift.exercise.name} <span class="bar">{barLabels.meet}</span></h4>
+		{#if grip}<p class="grip">{grip}</p>{/if}
 		{#if lift.note}<p class="note"><LinkedText text={lift.note} /></p>{/if}
 		<table>
 			<thead>
@@ -116,10 +119,16 @@
 	}
 
 	.setup,
-	.note {
+	.note,
+	.grip {
 		margin-bottom: 0;
 		color: var(--muted);
 		font-size: 0.82rem;
+	}
+
+	.grip {
+		margin-top: 2px;
+		color: var(--text);
 	}
 
 	section {

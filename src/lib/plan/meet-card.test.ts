@@ -81,7 +81,6 @@ describe('one-pager data', () => {
 		expect(card.collarNote).toBe(COLLAR_NOTE);
 		expect(card.lifts.map((lift) => lift.name)).toEqual(['SQUAT', 'BENCH', 'DEADLIFT']);
 		card.lifts.forEach((lift, index) => {
-			expect(lift.barLabel).toBe(barLabels.meet);
 			const planned = meet.lifts[index]!;
 			const barRows = lift.rows.filter((row) => row.kind === 'bar' || row.kind === 'attempt');
 			const plannedLoads = [
@@ -103,13 +102,42 @@ describe('one-pager data', () => {
 		});
 	});
 
-	it('puts the meet-bar label on the one-pager title block and every lift header', () => {
+	it('puts the meet-bar label once in the title block, not on each lift header', () => {
 		const html = meetCardHtml(card);
-		expect(html).toContain(barLabels.meet);
+		expect(html).toContain(`<p class="banner">${barLabels.meet}</p>`);
 		expect(html).toContain(COLLAR_NOTE);
 		expect(html).toContain('empty bar, no collars');
-		expect((html.match(/Meet bar \+ collars 25 kg/g) ?? []).length).toBeGreaterThanOrEqual(4);
+		expect(html).toContain('Fly = 2nd at RPE');
+		expect((html.match(/Meet bar \+ collars 25 kg/g) ?? []).length).toBe(1);
+		expect(html).not.toMatch(/<h2>[^<]*Meet bar/);
 		expect(html).not.toContain(barLabels.gym);
+	});
+
+	it('shows shared gear and the deadlift grip note, not socks or hook in the gear column', () => {
+		const [squat, bench, deadlift] = card.lifts;
+		const gearAt = (lift: (typeof card.lifts)[number], kg: number) =>
+			lift.rows.filter((row) => row.kg === kg).map((row) => row.gear);
+		expect(gearAt(squat, 60)).toEqual(['sleeves']);
+		expect(gearAt(squat, 110)).toEqual(['sleeves, belt']);
+		expect(gearAt(squat, 125)).toEqual(['sleeves, belt, wraps']);
+		expect(gearAt(squat, 150)).toEqual(['sleeves, belt, wraps']);
+		expect(gearAt(bench, 85)).toEqual(['']);
+		expect(gearAt(bench, 100)).toEqual(['wraps']);
+		expect(gearAt(bench, 120)).toEqual(['wraps']);
+		expect(gearAt(deadlift, 70)).toEqual(['']);
+		expect(gearAt(deadlift, 100)).toEqual(['']);
+		expect(gearAt(deadlift, 120)).toEqual(['belt']);
+		expect(gearAt(deadlift, 137.5)).toEqual(['belt']);
+		expect(gearAt(deadlift, 150)).toEqual(['belt']);
+		expect(deadlift.gripNote).toBe(
+			'Grip: double overhand through 100, hook grip from 120 on (all attempts). No straps.'
+		);
+		expect(squat.gripNote).toBeUndefined();
+		expect(bench.gripNote).toBeUndefined();
+		const html = meetCardHtml(card);
+		expect(html).toContain(deadlift.gripNote!);
+		expect(html).not.toContain('socks');
+		expect(html).not.toMatch(/class="gear">[^<]*hook/);
 	});
 });
 

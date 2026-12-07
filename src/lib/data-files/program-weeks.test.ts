@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import committedWeeks from '../../../data/program-weeks.json';
-import { describeRpe, gearFor, isBarWarmUp, lastBarWarmUp } from '#lib/plan/training-week.js';
+import {
+	describeLiftGrip,
+	describeRpe,
+	gearFor,
+	isBarWarmUp,
+	lastBarWarmUp
+} from '#lib/plan/training-week.js';
 import { ProgramWeeks } from './program-weeks.js';
 
 const week = (overrides: Record<string, unknown> = {}) => ({
@@ -219,26 +225,42 @@ describe('ProgramWeeks', () => {
 			['sleeves', 'belt', 'wraps'],
 			['sleeves', 'belt', 'wraps']
 		]);
-		expect(bench.gear).toBeUndefined();
+		expect(bench.gear).toEqual({ wraps: 100 });
 		expect(
-			bench.warmUps.filter(isBarWarmUp).every((set) => gearFor(set.kg, bench.gear).length === 0)
-		).toBe(true);
-		expect(deadlift.gear).toEqual({ socks: 70, hook: 70 });
+			bench.warmUps.filter(isBarWarmUp).map((set) => [set.kg, gearFor(set.kg, bench.gear)])
+		).toEqual([
+			[20, []],
+			[50, []],
+			[70, []],
+			[85, []],
+			[100, ['wraps']],
+			[110, ['wraps']]
+		]);
+		expect(bench.attempts.map((attempt) => gearFor(attempt.kg, bench.gear))).toEqual([
+			['wraps'],
+			['wraps'],
+			['wraps']
+		]);
+		expect(deadlift.gear).toEqual({ belt: 120 });
+		expect(deadlift.grip).toEqual({ hookFrom: 120 });
+		expect(describeLiftGrip(deadlift)).toBe(
+			'Grip: double overhand through 100, hook grip from 120 on (all attempts). No straps.'
+		);
 		expect(
 			deadlift.warmUps.map((set) =>
 				isBarWarmUp(set) ? [set.kg, gearFor(set.kg, deadlift.gear)] : [set.name, []]
 			)
 		).toEqual([
 			['Banded PVC hip hinge', []],
-			[70, ['socks', 'hook']],
-			[100, ['socks', 'hook']],
-			[120, ['socks', 'hook']],
-			[137.5, ['socks', 'hook']]
+			[70, []],
+			[100, []],
+			[120, ['belt']],
+			[137.5, ['belt']]
 		]);
 		expect(deadlift.attempts.map((attempt) => gearFor(attempt.kg, deadlift.gear))).toEqual([
-			['socks', 'hook'],
-			['socks', 'hook'],
-			['socks', 'hook']
+			['belt'],
+			['belt'],
+			['belt']
 		]);
 	});
 

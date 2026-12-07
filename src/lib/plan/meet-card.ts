@@ -2,6 +2,7 @@ import { formatWeekdayDate, type CalendarDate } from '#lib/calendar-date.js';
 import {
 	describeCount,
 	describeGear,
+	describeLiftGrip,
 	describeMinutesOut,
 	gearFor,
 	isBarWarmUp,
@@ -50,7 +51,7 @@ export type MeetCardRow = {
 
 export type MeetCardLift = {
 	readonly name: string;
-	readonly barLabel: string;
+	readonly gripNote?: string;
 	readonly note?: string;
 	readonly rows: readonly MeetCardRow[];
 	readonly thirdNote: string;
@@ -194,7 +195,7 @@ function cardLift(lift: MeetLiftPlan): MeetCardLift {
 		.join(' · ');
 	return {
 		name: lift.exercise.name.toUpperCase(),
-		barLabel: barLabels.meet,
+		gripNote: describeLiftGrip(lift),
 		note: lift.note,
 		rows,
 		thirdNote: thirdNote === '' ? '' : `3rd: ${thirdNote}`
@@ -310,8 +311,11 @@ export function meetCardHtml(card: MeetCard): string {
 				})
 				.join('');
 			const third = lift.thirdNote === '' ? '' : `<p class="third">${escape(lift.thirdNote)}</p>`;
+			const grip =
+				lift.gripNote === undefined ? '' : `<p class="grip">${escape(lift.gripNote)}</p>`;
 			return `<section>
-				<h2>${escape(lift.name)} <span class="bar">${escape(lift.barLabel)}</span></h2>
+				<h2>${escape(lift.name)}</h2>
+				${grip}
 				<table>
 					<colgroup>
 						<col style="width:28%"><col style="width:7%"><col style="width:7%">
@@ -342,7 +346,7 @@ export function meetCardHtml(card: MeetCard): string {
   html { margin: 0; padding: 0; }
   body {
     margin: 0;
-    padding: 0.3in;
+    padding: 0.28in;
     font: 13px/1.28 "DejaVu Sans", Arial, sans-serif;
     color: #111;
     background: #fff;
@@ -356,9 +360,9 @@ export function meetCardHtml(card: MeetCard): string {
     font-weight: 700;
     letter-spacing: 0.01em;
   }
-  section { margin-top: 10px; }
+  section { margin-top: 8px; }
   h2 { margin: 0 0 3px; font-size: 16.5px; }
-  h2 .bar { font-size: 13px; font-weight: 700; color: #111; margin-left: 10px; }
+  .grip { margin: 0 0 3px; font-size: 12px; color: #333; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   th, td { text-align: left; padding: 3px 7px 3px 0; vertical-align: middle; }
   th { color: #555; font-size: 11px; font-weight: 700; }
@@ -385,8 +389,8 @@ export function meetCardHtml(card: MeetCard): string {
     vertical-align: middle;
   }
   .empty { color: #666; }
-  .third { margin: 3px 0 0; font-size: 12px; font-style: italic; color: #444; }
-  .footer { margin: 6px 0 0; font-size: 12px; color: #333; }
+  .third { margin: 2px 0 0; font-size: 12px; font-style: italic; color: #444; }
+  .footer { margin: 4px 0 0; font-size: 12px; color: #333; }
   .legend { margin: 4px 0 0; }
   .legend-kg { margin-right: 15px; font-size: 12.5px; }
 </style>

@@ -6,12 +6,14 @@ import {
 	containsDate,
 	isBarWarmUp,
 	lastBarWarmUp,
+	lastDoubleOverhandKg,
 	phases,
 	type Attempt,
 	type BarWarmUp,
 	type CountRange,
 	type MeetDay,
 	type MeetGear,
+	type MeetGrip,
 	type MeetLiftPlan,
 	type MovementWarmUp,
 	type OfMax,
@@ -212,13 +214,15 @@ const MeetGearFile = z
 	.strictObject({
 		sleeves: GearThreshold.optional(),
 		belt: GearThreshold.optional(),
-		wraps: GearThreshold.optional(),
-		socks: GearThreshold.optional(),
-		hook: GearThreshold.optional()
+		wraps: GearThreshold.optional()
 	})
 	.refine((gear) => Object.values(gear).some((kg) => kg !== undefined), {
 		message: 'gear needs at least one threshold'
 	}) satisfies z.ZodType<MeetGear, unknown>;
+
+const MeetGripFile = z.strictObject({
+	hookFrom: GearThreshold
+}) satisfies z.ZodType<MeetGrip, unknown>;
 
 const ascending = (loads: readonly number[]) =>
 	loads.every((kg, index) => index === 0 || kg > loads[index - 1]!);
@@ -237,6 +241,7 @@ const meetLift = (id: 'squat' | 'bench' | 'deadlift') =>
 			exercise: z.literal(id),
 			note: Note.optional(),
 			gear: MeetGearFile.optional(),
+			grip: MeetGripFile.optional(),
 			warmUps: z.array(WarmUpFile).nonempty(),
 			attempts: z.tuple([AttemptFile, AttemptFile, AttemptFile])
 		})
@@ -266,6 +271,16 @@ const meetLift = (id: 'squat' | 'bench' | 'deadlift') =>
 			message: 'warm-up times must count down toward the opener',
 			path: ['warmUps']
 		})
+		.refine(
+			({ grip, warmUps }) =>
+				grip === undefined ||
+				(warmUps.some((set) => isBarWarmUp(set) && set.kg === grip.hookFrom) &&
+					lastDoubleOverhandKg(warmUps, grip.hookFrom) !== undefined),
+			{
+				message: 'hookFrom must be a warm-up load with a lighter loaded warm-up before it',
+				path: ['grip']
+			}
+		)
 		.transform((raw): MeetLiftPlan => ({ ...raw, exercise: exercises[raw.exercise] as MainLift }));
 
 /** Meet day always runs squat, then bench, then deadlift. */

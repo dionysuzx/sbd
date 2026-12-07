@@ -649,7 +649,7 @@
 			{
 				"date": "2026-12-07",
 				"title": "Deadlift",
-				"note": "Warm up exactly like meet day (gym plates per side, bare 20 kg bar, no collars): Banded PVC hip hinge ×8–10, 70×5 (red), 100×3 (red, yellow), 120×1 (red, red), then the 137.5 single (last warm-up). Same wedge setup on every floor pull. Light pull two days after Saturday's 160, then about 5 days to the meet.",
+				"note": "Warm up exactly like meet day (gym plates per side, bare 20 kg bar, no collars): Banded PVC hip hinge ×8–10, 70×5 (red), 100×3 (red, yellow), 120×1 (red, red), then the 137.5 single (last warm-up). Double overhand through 100; belt and hook grip from 120, no straps on the single. Same wedge setup on every floor pull. Light pull two days after Saturday's 160, then about 5 days to the meet.",
 				"work": [
 					{
 						"exercise": "deadlift",
@@ -657,7 +657,7 @@
 						"reps": 1,
 						"rpe": 6,
 						"kg": 137.5,
-						"note": "Sina: last warm-up before the opener. This is exactly the 137.5 you'll pull about 8–10 min before your meet opener. Hook grip, no straps. Last session: 160 kg top single @7.5 (Dec 5), so this is a planned taper drop.",
+						"note": "Sina: last warm-up before the opener. This is exactly the 137.5 you'll pull about 8–10 min before your meet opener. Belt on, hook grip, no straps. Last session: 160 kg top single @7.5 (Dec 5), so this is a planned taper drop.",
 						"last": [
 							{
 								"date": "2026-12-05",
@@ -716,7 +716,7 @@
 			{
 				"date": "2026-12-09",
 				"title": "Squat + comp bench",
-				"note": "Warm up exactly like meet day (gym plates per side, bare 20 kg bar, no collars). Squat: empty bar ×5–10, 60×5 (blue), 90×3 (red, green), 110×2 (red, blue), 125×1 (red, red, black), then the 137.5 single. Bench: empty bar ×10, 50×5 (yellow), 70×3 (red), 85×2 (red, white, black), 100×1 (red, yellow), then the 110 and 120 singles. Have someone call squat and rack, and start, press, rack on bench if you can.",
+				"note": "Warm up exactly like meet day (gym plates per side, bare 20 kg bar, no collars). Squat: empty bar ×5–10, 60×5 (blue), 90×3 (red, green), 110×2 (red, blue), 125×1 (red, red, black), then the 137.5 single. Bench: empty bar ×10, 50×5 (yellow), 70×3 (red), 85×2 (red, white, black), 100×1 (red, yellow), then the 110 and 120 singles, wrist wraps on from 100. Have someone call squat and rack, and start, press, rack on bench if you can.",
 				"work": [
 					{
 						"exercise": "squat",
@@ -782,7 +782,7 @@
 						"reps": 1,
 						"rpe": 6,
 						"kg": 110,
-						"note": "Sina: pre-opener (your meet-day last warm-up). Make it an extra-good pause: a small pause after the unrack, at the bottom, and after the press."
+						"note": "Sina: pre-opener (your meet-day last warm-up). Wrist wraps on (from 100, like meet day). Make it an extra-good pause: a small pause after the unrack, at the bottom, and after the press."
 					},
 					{
 						"exercise": "bench",
@@ -790,7 +790,7 @@
 						"reps": 1,
 						"rpe": 7,
 						"kg": 120,
-						"note": "Sina: opener. Same three pauses. Last bench: comp standard doubles 255/255/260 lb (115.5–118 kg) (Dec 5). A single at 120 is a hold in effort, lighter than your 122.5 kg doubles from Nov 29.",
+						"note": "Sina: opener. Same three pauses. Wrist wraps on. Last bench: comp standard doubles 255/255/260 lb (115.5–118 kg) (Dec 5). A single at 120 is a hold in effort, lighter than your 122.5 kg doubles from Nov 29.",
 						"last": [
 							{
 								"date": "2026-12-05",
@@ -857,7 +857,7 @@
 			{
 				"date": "2026-12-12",
 				"title": "Meet: King Prime Classic",
-				"note": "Wake 4:30, leave 5:00, arrive about 6:45 (The Trenches Gym, Richmond). Weigh-in 7:00–8:30 and you must be over 205.0 lb; hand in openers there (squat 150, bench 120, deadlift 150) plus rack heights, then eat and drink right away. Lifting starts 9:00; your flight and start time are unconfirmed (maybe the last flight, around 2–3 PM), so check the flight board. Start each warm-up ladder about 35–40 min before your first attempt, 3–5 min between sets, and take the last warm-up 8–10 min before the opener. Hand in your next attempt within a minute of each lift. Commands: squat (start, rack), bench (start, press, rack), deadlift (down). Wrist wraps on squat. Hook grip deadlift, no straps. Second and third attempts are the plan; pick the \"or\" option based on how the previous attempt moved.",
+				"note": "Wake 4:30, leave 5:00, arrive about 6:45 (The Trenches Gym, Richmond). Weigh-in 7:00–8:30 and you must be over 205.0 lb; hand in openers there (squat 150, bench 120, deadlift 150) plus rack heights, then eat and drink right away. Lifting starts 9:00; your flight and start time are unconfirmed (maybe the last flight, around 2–3 PM), so check the flight board. Start each warm-up ladder about 35–40 min before your first attempt, 3–5 min between sets, and take the last warm-up 8–10 min before the opener. Hand in your next attempt within a minute of each lift. Commands: squat (start, rack), bench (start, press, rack), deadlift (down). Wrist wraps on squat from 125 and on bench from 100. Deadlift: double overhand through 100, belt and hook grip from 120, no straps. Second and third attempts are the plan; pick the \"or\" option based on how the previous attempt moved.",
 				"work": [],
 				"meet": {
 					"timingNote": "On meet day, time is counted in attempts (about 1 attempt per minute). Watch the scoreboard and count how many attempts are left before yours. If your flight is first, the opener is about 9:00, so start squat warm-ups about 8:20.",
@@ -1033,11 +1033,14 @@
 										"rpe": 9.5
 									}
 								}
-							]
+							],
+							"gear": {
+								"wraps": 100
+							}
 						},
 						{
 							"exercise": "deadlift",
-							"note": "Hook grip, no straps, the same wedge setup on every floor pull. 70 kg is the lightest load with full-diameter plates (blue on the meet bar) so you get true pull height. There's typically a 45–90 min gap after bench, so this fuller ramp is needed. Eat and drink between lifts.",
+							"note": "The same wedge setup on every floor pull. 70 kg is the lightest load with full-diameter plates (blue on the meet bar) so you get true pull height. There's typically a 45–90 min gap after bench, so this fuller ramp is needed. Eat and drink between lifts.",
 							"warmUps": [
 								{
 									"name": "Banded PVC hip hinge",
@@ -1126,8 +1129,10 @@
 								}
 							],
 							"gear": {
-								"socks": 70,
-								"hook": 70
+								"belt": 120
+							},
+							"grip": {
+								"hookFrom": 120
 							}
 						}
 					]
