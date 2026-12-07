@@ -645,13 +645,6 @@
 		"start": "2026-12-07",
 		"phase": "meet-week",
 		"note": "Sina's \"Test Week 2 days\": lift Monday and Wednesday only; PT Tuesday and Thursday; everything else is rest. Sina wants each day's single at your last warm-up before the opener. Loads on the sets of 3 are Trainer's calls: light and crisp, about RPE 6, so you arrive fresh. Gym bar is 20 kg with no collars. Keep eating a surplus with at least 180 g protein; weigh-in must be over 205.0 lb. Daily knee rehab continues: TA/IO bracing, hooklying march, prone hip CARs, hip airplanes.",
-		"collarChart": [
-			70,
-			100,
-			120,
-			130,
-			137.5
-		],
 		"days": [
 			{
 				"date": "2026-12-07",
@@ -823,8 +816,9 @@
 								}
 							],
 							"gear": {
-								"beltFrom": 110,
-								"wrapsFrom": 125
+								"sleeves": 60,
+								"belt": 110,
+								"wraps": 125
 							}
 						},
 						{
@@ -943,7 +937,11 @@
 										}
 									]
 								}
-							]
+							],
+							"gear": {
+								"socks": 70,
+								"hook": 70
+							}
 						}
 					]
 				}

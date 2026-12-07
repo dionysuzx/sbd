@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { formatWeekdayDate, type CalendarDate } from '#lib/calendar-date.js';
 	import type { Meet } from '#lib/competition/meet.js';
-	import CollarChart from './CollarChart.svelte';
 	import LinkedText from './LinkedText.svelte';
 	import MeetDayPlan from './MeetDayPlan.svelte';
 	import Plates from './Plates.svelte';
@@ -51,10 +50,6 @@
 	{#if week.intensity}
 		<p class="week-note">{describeIntensity(week.intensity)}</p>
 	{/if}
-	{#if week.collarChart}
-		<CollarChart loads={week.collarChart} />
-	{/if}
-
 	<ol>
 		{#each week.days as day (day.date)}
 			<li class:today={day.date === today} class:rest={day.work.length === 0 && !day.meet}>

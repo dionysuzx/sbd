@@ -6,6 +6,7 @@
 		describeCount,
 		describeMinutesOut,
 		gearFor,
+		gearLabels,
 		isBarWarmUp,
 		type MeetDay,
 		type WarmUp
@@ -28,10 +29,7 @@
 	}
 </script>
 
-<p class="setup">
-	Totals below include the meet collars (25 kg before plates). Empty-bar sets are the 20 kg bar, no
-	collars. See the gym vs meet plate chart at the top of the week.
-</p>
+<p class="setup">Meet bar has 2.5 kg collars: drop one black per side vs the gym.</p>
 <p class="setup"><LinkedText text={meet.timingNote} /></p>
 
 {#each meet.lifts as lift (lift.exercise.id)}
@@ -39,6 +37,15 @@
 		<h4>{lift.exercise.name}</h4>
 		{#if lift.note}<p class="note"><LinkedText text={lift.note} /></p>{/if}
 		<table>
+			<thead>
+				<tr>
+					<th scope="col"></th>
+					<th scope="col">Load</th>
+					<th scope="col">Min to opener</th>
+					<th scope="col">Gear</th>
+					<th scope="col">Plates</th>
+				</tr>
+			</thead>
 			<tbody>
 				{#each lift.warmUps as set, index (index)}
 					<tr>
@@ -54,7 +61,7 @@
 						<td class="gear">
 							{#if isBarWarmUp(set)}
 								{#each gearFor(set.kg, lift.gear) as tag (tag)}
-									<span class="tag">{tag}</span>
+									<span class="tag">{gearLabels[tag]}</span>
 								{/each}
 							{/if}
 						</td>
@@ -75,7 +82,7 @@
 						<td class="time"></td>
 						<td class="gear">
 							{#each gearFor(attempt.kg, lift.gear) as tag (tag)}
-								<span class="tag">{tag}</span>
+								<span class="tag">{gearLabels[tag]}</span>
 							{/each}
 						</td>
 						<td><Plates kg={attempt.kg} setup="meet" /></td>
@@ -91,7 +98,7 @@
 							<td></td>
 							<td class="gear">
 								{#each gearFor(option.kg, lift.gear) as tag (tag)}
-									<span class="tag">{tag}</span>
+									<span class="tag">{gearLabels[tag]}</span>
 								{/each}
 							</td>
 							<td><Plates kg={option.kg} setup="meet" /></td>

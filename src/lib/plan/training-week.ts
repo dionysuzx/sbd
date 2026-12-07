@@ -52,12 +52,18 @@ export type Attempt = {
 	readonly options: readonly AttemptOption[];
 };
 
-export type GearTag = 'belt' | 'wraps';
+export const gearTags = ['sleeves', 'belt', 'wraps', 'socks', 'hook'] as const;
+export type GearTag = (typeof gearTags)[number];
 
-/** Load at or above which that gear goes on and stays on. */
-export type MeetGear = {
-	readonly beltFrom?: Kilograms;
-	readonly wrapsFrom?: Kilograms;
+/** Load at or above which that piece of gear goes on and stays on. */
+export type MeetGear = { readonly [K in GearTag]?: Kilograms };
+
+export const gearLabels: { readonly [K in GearTag]: string } = {
+	sleeves: 'sleeves',
+	belt: 'belt',
+	wraps: 'wraps',
+	socks: 'socks',
+	hook: 'hook grip'
 };
 
 /** One lift on meet day, loaded on a meet bar with collars. */
@@ -90,8 +96,6 @@ export type TrainingWeek = {
 	readonly phase: Phase;
 	readonly note?: string;
 	readonly intensity?: WeekIntensity;
-	/** Meet-week loads to show on both the collarless gym bar and the collared meet bar. */
-	readonly collarChart?: readonly Kilograms[];
 	readonly days: readonly PlannedDay[];
 };
 
@@ -101,16 +105,23 @@ export function lastBarWarmUp(warmUps: readonly WarmUp[]): BarWarmUp | undefined
 	return warmUps.findLast(isBarWarmUp);
 }
 
-export function gearFor(kg: number, gear: MeetGear | undefined): readonly GearTag[] {
+export function gearFor(
+	kg: number,
+	gear: { readonly [K in GearTag]?: number } | undefined
+): readonly GearTag[] {
 	if (gear === undefined) return [];
-	const tags: GearTag[] = [];
-	if (gear.beltFrom !== undefined && kg >= gear.beltFrom) tags.push('belt');
-	if (gear.wrapsFrom !== undefined && kg >= gear.wrapsFrom) tags.push('wraps');
-	return tags;
+	return gearTags.filter((tag) => {
+		const from = gear[tag];
+		return from !== undefined && kg >= from;
+	});
+}
+
+export function describeGear(tags: readonly GearTag[]): string {
+	return tags.map((tag) => gearLabels[tag]).join(', ');
 }
 
 export function describeMinutesOut(minutes: Count): string {
-	return `−${minutes} min`;
+	return `${minutes} min out`;
 }
 
 const phaseLabels: { readonly [P in Phase]: string } = {

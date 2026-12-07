@@ -145,15 +145,6 @@ const WarmUpLoad = z
 	)
 	.transform((kg) => kg as Kilograms);
 
-const ChartLoad = z
-	.number()
-	.positive()
-	.refine(
-		(kg) => platesPerSide(kg, 'gym') !== undefined && platesPerSide(kg, 'meet') !== undefined,
-		'collar chart loads must build on both the gym and meet bars'
-	)
-	.transform((kg) => kg as Kilograms);
-
 const MinutesOut = Count;
 
 const AttemptFile = z.strictObject({
@@ -182,21 +173,21 @@ const MovementWarmUpFile = z
 
 const WarmUpFile = z.union([BarWarmUpFile, MovementWarmUpFile]);
 
+const GearThreshold = z
+	.number()
+	.positive()
+	.transform((kg) => kg as Kilograms);
+
 const MeetGearFile = z
 	.strictObject({
-		beltFrom: z
-			.number()
-			.positive()
-			.transform((kg) => kg as Kilograms)
-			.optional(),
-		wrapsFrom: z
-			.number()
-			.positive()
-			.transform((kg) => kg as Kilograms)
-			.optional()
+		sleeves: GearThreshold.optional(),
+		belt: GearThreshold.optional(),
+		wraps: GearThreshold.optional(),
+		socks: GearThreshold.optional(),
+		hook: GearThreshold.optional()
 	})
-	.refine((gear) => gear.beltFrom !== undefined || gear.wrapsFrom !== undefined, {
-		message: 'gear needs a beltFrom or wrapsFrom load'
+	.refine((gear) => Object.values(gear).some((kg) => kg !== undefined), {
+		message: 'gear needs at least one threshold'
 	}) satisfies z.ZodType<MeetGear, unknown>;
 
 const ascending = (loads: readonly number[]) =>
@@ -261,28 +252,15 @@ const PlannedDayFile = z.strictObject({
 	meet: MeetDayFile.optional()
 }) satisfies z.ZodType<PlannedDay, unknown>;
 
-const CollarChartFile = z
-	.array(ChartLoad)
-	.nonempty()
-	.refine((loads) => ascending(loads), { message: 'collar chart loads must climb' });
-
 const PlannedWeek = z
 	.strictObject({
 		start: CalendarDate.refine((date) => isMonday(dayNumber(date)), 'a week starts on a Monday'),
 		phase: z.enum(phases),
 		note: Note.optional(),
 		intensity: IntensityFile.optional(),
-		collarChart: CollarChartFile.optional(),
 		days: z.array(PlannedDayFile)
 	})
 	.superRefine((week, context) => {
-		if (week.phase !== 'meet-week' && week.collarChart !== undefined) {
-			context.addIssue({
-				code: 'custom',
-				message: 'only meet week has a gym vs meet collar chart',
-				path: ['collarChart']
-			});
-		}
 		week.days.forEach((day, index) => {
 			if (week.phase !== 'meet-week') {
 				if (day.meet !== undefined) {

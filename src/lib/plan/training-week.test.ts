@@ -88,20 +88,25 @@ describe('prescriptions', () => {
 });
 
 describe('gearFor', () => {
-	const squat = { beltFrom: 110 as never, wrapsFrom: 125 as never };
+	const squat = { sleeves: 60, belt: 110, wraps: 125 } as const;
+	const deadlift = { socks: 70, hook: 70 } as const;
 
-	it('turns gear on at the threshold and keeps it on', () => {
-		expect(gearFor(90, squat)).toEqual([]);
-		expect(gearFor(110, squat)).toEqual(['belt']);
-		expect(gearFor(125, squat)).toEqual(['belt', 'wraps']);
-		expect(gearFor(150, squat)).toEqual(['belt', 'wraps']);
+	it('turns each piece of gear on at its threshold and keeps it on', () => {
+		expect(gearFor(20, squat)).toEqual([]);
+		expect(gearFor(60, squat)).toEqual(['sleeves']);
+		expect(gearFor(110, squat)).toEqual(['sleeves', 'belt']);
+		expect(gearFor(125, squat)).toEqual(['sleeves', 'belt', 'wraps']);
+		expect(gearFor(150, squat)).toEqual(['sleeves', 'belt', 'wraps']);
+		expect(gearFor(20, deadlift)).toEqual([]);
+		expect(gearFor(70, deadlift)).toEqual(['socks', 'hook']);
+		expect(gearFor(150, deadlift)).toEqual(['socks', 'hook']);
 		expect(gearFor(150, undefined)).toEqual([]);
 	});
 });
 
 describe('describeMinutesOut', () => {
-	it('shows minutes before the opener', () => {
-		expect(describeMinutesOut(40 as never)).toBe('−40 min');
-		expect(describeMinutesOut(9 as never)).toBe('−9 min');
+	it('says how many minutes remain until the opener', () => {
+		expect(describeMinutesOut(40 as never)).toBe('40 min out');
+		expect(describeMinutesOut(9 as never)).toBe('9 min out');
 	});
 });
