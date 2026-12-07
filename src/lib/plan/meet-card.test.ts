@@ -90,7 +90,7 @@ describe('one-pager data', () => {
 			expect(barRows.map((row) => row.kg)).toEqual(plannedLoads);
 			const timed = lift.rows.filter((row) => row.kind === 'bar' || row.kind === 'movement');
 			expect(timed.map((row) => row.minutesOut)).toEqual(
-				planned.warmUps.map((set) => `${set.minutesBeforeOpener} min out`)
+				planned.warmUps.map((set) => `${set.minutesBeforeOpener} min`)
 			);
 			const loaded = lift.rows.filter((row) => row.setup === 'meet' && row.kg !== undefined);
 			for (const row of loaded) {
@@ -104,12 +104,14 @@ describe('one-pager data', () => {
 
 	it('puts the meet-bar label once in the title block, not on each lift header', () => {
 		const html = meetCardHtml(card);
-		expect(html).toContain(`<p class="banner">${barLabels.meet}</p>`);
-		expect(html).toContain(COLLAR_NOTE);
+		expect(COLLAR_NOTE).toBe('Meet bar + collars 25 kg: drop one black per side vs the gym.');
+		expect(html).toContain(`<p class="banner">${COLLAR_NOTE}</p>`);
+		expect(html).not.toContain('Meet bar has 2.5 kg collars');
 		expect(html).toContain('empty bar, no collars');
 		expect(html).toContain('Fly = 2nd at RPE');
 		expect((html.match(/Meet bar \+ collars 25 kg/g) ?? []).length).toBe(1);
 		expect(html).not.toMatch(/<h2>[^<]*Meet bar/);
+		expect(html).not.toContain('class="collar"');
 		expect(html).not.toContain(barLabels.gym);
 	});
 

@@ -32,7 +32,7 @@ export const barLabels: { readonly [S in BarSetup]: string } = {
 	meet: 'Meet bar + collars 25 kg'
 };
 
-export const COLLAR_NOTE = 'Meet bar has 2.5 kg collars: drop one black per side vs the gym.';
+export const COLLAR_NOTE = `${barLabels.meet}: drop one black per side vs the gym.`;
 
 export const EMPTY_BAR_LABEL = 'Empty 20 kg bar, no collars';
 

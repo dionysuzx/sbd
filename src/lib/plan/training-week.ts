@@ -169,7 +169,7 @@ export function describeLiftGrip(lift: MeetLiftPlan): string | undefined {
 }
 
 export function describeMinutesOut(minutes: Count): string {
-	return `${minutes} min out`;
+	return `${minutes} min`;
 }
 
 const phaseLabels: { readonly [P in Phase]: string } = {

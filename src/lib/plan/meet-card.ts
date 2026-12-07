@@ -346,21 +346,22 @@ export function meetCardHtml(card: MeetCard): string {
   html { margin: 0; padding: 0; }
   body {
     margin: 0;
-    padding: 0.28in;
+    padding: 0.24in;
     font: 13px/1.28 "DejaVu Sans", Arial, sans-serif;
     color: #111;
     background: #fff;
   }
   h1 { margin: 0; text-align: center; font-size: 24px; }
-  .sub, .collar { margin: 4px 0 0; text-align: center; color: #333; font-size: 12px; }
+  .sub { margin: 4px 0 0; text-align: center; color: #333; font-size: 12px; }
   .banner {
-    margin: 5px 0 4px;
+    margin: 6px 0 0;
     text-align: center;
     font-size: 16px;
     font-weight: 700;
     letter-spacing: 0.01em;
   }
-  section { margin-top: 8px; }
+  section { margin-top: 14px; }
+  section:first-of-type { margin-top: 8px; }
   h2 { margin: 0 0 3px; font-size: 16.5px; }
   .grip { margin: 0 0 3px; font-size: 12px; color: #333; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -390,19 +391,25 @@ export function meetCardHtml(card: MeetCard): string {
   }
   .empty { color: #666; }
   .third { margin: 2px 0 0; font-size: 12px; font-style: italic; color: #444; }
-  .footer { margin: 4px 0 0; font-size: 12px; color: #333; }
-  .legend { margin: 4px 0 0; }
+  .foot {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #333;
+  }
+  .footer { margin: 0; font-size: 12px; color: #333; }
+  .legend { margin: 3px 0 0; }
   .legend-kg { margin-right: 15px; font-size: 12.5px; }
 </style>
 </head>
 <body>
   <h1>${escape(card.title)}</h1>
   <p class="sub">${escape(card.subtitle)}</p>
-  <p class="banner">${escape(card.barLabel)}</p>
-  <p class="collar">${escape(card.collarNote)}</p>
+  <p class="banner">${escape(card.collarNote)}</p>
   ${lifts}
-  <p class="footer">Fly = 2nd at RPE ≤7.5 · Grind = RPE 9+  ·  3–5 min between sets · last warm-up 8–10 min out</p>
-  <p class="legend">${legend}</p>
+  <div class="foot">
+    <p class="footer">Fly = 2nd at RPE ≤7.5 · Grind = RPE 9+  ·  3–5 min between sets · last warm-up 8–10 min out</p>
+    <p class="legend">${legend}</p>
+  </div>
 </body>
 </html>
 `;

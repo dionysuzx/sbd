@@ -119,7 +119,7 @@ describe('describeGrip', () => {
 
 describe('describeMinutesOut', () => {
 	it('says how many minutes remain until the opener', () => {
-		expect(describeMinutesOut(40 as never)).toBe('40 min out');
-		expect(describeMinutesOut(9 as never)).toBe('9 min out');
+		expect(describeMinutesOut(40 as never)).toBe('40 min');
+		expect(describeMinutesOut(9 as never)).toBe('9 min');
 	});
 });
