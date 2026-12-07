@@ -81,13 +81,16 @@ export type GearTag = (typeof gearTags)[number];
 /** Load at or above which that piece of gear goes on and stays on. */
 export type MeetGear = { readonly [K in GearTag]?: Kilograms };
 
-export const gearLabels: { readonly [K in GearTag]: string } = {
+export type DisplayedGearTag = GearTag | 'hook';
+
+export const gearLabels: { readonly [K in DisplayedGearTag]: string } = {
 	sleeves: 'sleeves',
 	belt: 'belt',
-	wraps: 'wraps'
+	wraps: 'wraps',
+	hook: 'hook'
 };
 
-/** Hook grip starts at this load and stays on through attempts. Not gear. */
+/** Hook grip starts at this load and stays on through attempts. Shown in the gear column, sourced from hookFrom. */
 export type MeetGrip = { readonly hookFrom: Kilograms };
 
 /** One lift on meet day, loaded on a meet bar with collars. */
@@ -141,8 +144,19 @@ export function gearFor(
 	});
 }
 
-export function describeGear(tags: readonly GearTag[]): string {
+export function describeGear(tags: readonly DisplayedGearTag[]): string {
 	return tags.map((tag) => gearLabels[tag]).join(', ');
+}
+
+/** Gear thresholds plus hook from hookFrom, when that load has been reached. */
+export function displayedGear(
+	kg: number,
+	gear: { readonly [K in GearTag]?: number } | undefined,
+	grip?: { readonly hookFrom: number }
+): readonly DisplayedGearTag[] {
+	const tags: DisplayedGearTag[] = [...gearFor(kg, gear)];
+	if (grip !== undefined && kg >= grip.hookFrom) tags.push('hook');
+	return tags;
 }
 
 /** Heaviest loaded warm-up still below the hook-grip threshold. */
@@ -153,19 +167,6 @@ export function lastDoubleOverhandKg(
 	return warmUps.findLast(
 		(set): set is BarWarmUp => isBarWarmUp(set) && set.kg > EMPTY_BAR_KG && set.kg < hookFrom
 	)?.kg;
-}
-
-export function describeGrip(hookFrom: Kilograms, throughKg: Kilograms): string {
-	return `Grip: double overhand through ${throughKg}, hook grip from ${hookFrom} on (all attempts). No straps.`;
-}
-
-export function describeLiftGrip(lift: MeetLiftPlan): string | undefined {
-	if (lift.grip === undefined) return undefined;
-	const through = lastDoubleOverhandKg(lift.warmUps, lift.grip.hookFrom);
-	if (through === undefined) {
-		throw new Error(`hookFrom ${lift.grip.hookFrom} needs a lighter loaded warm-up`);
-	}
-	return describeGrip(lift.grip.hookFrom, through);
 }
 
 export function describeMinutesOut(minutes: Count): string {

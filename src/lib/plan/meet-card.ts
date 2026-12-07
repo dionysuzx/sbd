@@ -2,9 +2,8 @@ import { formatWeekdayDate, type CalendarDate } from '#lib/calendar-date.js';
 import {
 	describeCount,
 	describeGear,
-	describeLiftGrip,
 	describeMinutesOut,
-	gearFor,
+	displayedGear,
 	isBarWarmUp,
 	type MeetDay,
 	type MeetLiftPlan,
@@ -51,7 +50,6 @@ export type MeetCardRow = {
 
 export type MeetCardLift = {
 	readonly name: string;
-	readonly gripNote?: string;
 	readonly note?: string;
 	readonly rows: readonly MeetCardRow[];
 	readonly thirdNote: string;
@@ -167,7 +165,7 @@ function cardLift(lift: MeetLiftPlan): MeetCardLift {
 			label: attemptLabels[index]!,
 			loadText: describeLoad(attempt.kg),
 			minutesOut: '',
-			gear: describeGear(gearFor(attempt.kg, lift.gear)),
+			gear: describeGear(displayedGear(attempt.kg, lift.gear, lift.grip)),
 			plates: platesPerSide(attempt.kg, 'meet') ?? [],
 			kg: attempt.kg,
 			setup: 'meet',
@@ -180,7 +178,7 @@ function cardLift(lift: MeetLiftPlan): MeetCardLift {
 				label: 'or',
 				loadText: describeLoad(option.kg),
 				minutesOut: '',
-				gear: describeGear(gearFor(option.kg, lift.gear)),
+				gear: describeGear(displayedGear(option.kg, lift.gear, lift.grip)),
 				plates: platesPerSide(option.kg, 'meet') ?? [],
 				kg: option.kg,
 				setup: 'meet',
@@ -195,7 +193,6 @@ function cardLift(lift: MeetLiftPlan): MeetCardLift {
 		.join(' · ');
 	return {
 		name: lift.exercise.name.toUpperCase(),
-		gripNote: describeLiftGrip(lift),
 		note: lift.note,
 		rows,
 		thirdNote: thirdNote === '' ? '' : `3rd: ${thirdNote}`
@@ -241,7 +238,7 @@ function warmUpRow(set: WarmUp, index: number, lastBar: number, lift: MeetLiftPl
 		label,
 		loadText: `${describeLoad(set.kg)} × ${describeCount(set.reps)}`,
 		minutesOut,
-		gear: describeGear(gearFor(set.kg, lift.gear)),
+		gear: describeGear(displayedGear(set.kg, lift.gear, lift.grip)),
 		plates: platesPerSide(set.kg, 'meet') ?? [],
 		kg: set.kg,
 		setup: 'meet',
@@ -311,11 +308,8 @@ export function meetCardHtml(card: MeetCard): string {
 				})
 				.join('');
 			const third = lift.thirdNote === '' ? '' : `<p class="third">${escape(lift.thirdNote)}</p>`;
-			const grip =
-				lift.gripNote === undefined ? '' : `<p class="grip">${escape(lift.gripNote)}</p>`;
 			return `<section>
 				<h2>${escape(lift.name)}</h2>
-				${grip}
 				<table>
 					<colgroup>
 						<col style="width:28%"><col style="width:7%"><col style="width:7%">
@@ -360,10 +354,9 @@ export function meetCardHtml(card: MeetCard): string {
     font-weight: 700;
     letter-spacing: 0.01em;
   }
-  section { margin-top: 14px; }
+  section { margin-top: 20px; }
   section:first-of-type { margin-top: 8px; }
   h2 { margin: 0 0 3px; font-size: 16.5px; }
-  .grip { margin: 0 0 3px; font-size: 12px; color: #333; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   th, td { text-align: left; padding: 3px 7px 3px 0; vertical-align: middle; }
   th { color: #555; font-size: 11px; font-weight: 700; }
@@ -392,7 +385,7 @@ export function meetCardHtml(card: MeetCard): string {
   .empty { color: #666; }
   .third { margin: 2px 0 0; font-size: 12px; font-style: italic; color: #444; }
   .foot {
-    margin-top: 8px;
+    margin-top: 12px;
     padding-top: 6px;
     border-top: 1px solid #333;
   }

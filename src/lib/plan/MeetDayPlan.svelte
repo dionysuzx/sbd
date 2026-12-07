@@ -4,9 +4,8 @@
 	import { barLabels, COLLAR_NOTE, describeLoad, isEmptyBar } from './plates.js';
 	import {
 		describeCount,
-		describeLiftGrip,
 		describeMinutesOut,
-		gearFor,
+		displayedGear,
 		gearLabels,
 		isBarWarmUp,
 		type MeetDay,
@@ -34,10 +33,8 @@
 <p class="setup"><LinkedText text={meet.timingNote} /></p>
 
 {#each meet.lifts as lift (lift.exercise.id)}
-	{@const grip = describeLiftGrip(lift)}
 	<section>
 		<h4>{lift.exercise.name} <span class="bar">{barLabels.meet}</span></h4>
-		{#if grip}<p class="grip">{grip}</p>{/if}
 		{#if lift.note}<p class="note"><LinkedText text={lift.note} /></p>{/if}
 		<table>
 			<thead>
@@ -63,7 +60,7 @@
 						<td class="time">{describeMinutesOut(set.minutesBeforeOpener)}</td>
 						<td class="gear">
 							{#if isBarWarmUp(set)}
-								{#each gearFor(set.kg, lift.gear) as tag (tag)}
+								{#each displayedGear(set.kg, lift.gear, lift.grip) as tag (tag)}
 									<span class="tag">{gearLabels[tag]}</span>
 								{/each}
 							{/if}
@@ -84,7 +81,7 @@
 						<td class="load">{describeLoad(attempt.kg)}</td>
 						<td class="time"></td>
 						<td class="gear">
-							{#each gearFor(attempt.kg, lift.gear) as tag (tag)}
+							{#each displayedGear(attempt.kg, lift.gear, lift.grip) as tag (tag)}
 								<span class="tag">{gearLabels[tag]}</span>
 							{/each}
 						</td>
@@ -100,7 +97,7 @@
 							>
 							<td></td>
 							<td class="gear">
-								{#each gearFor(option.kg, lift.gear) as tag (tag)}
+								{#each displayedGear(option.kg, lift.gear, lift.grip) as tag (tag)}
 									<span class="tag">{gearLabels[tag]}</span>
 								{/each}
 							</td>
@@ -119,16 +116,10 @@
 	}
 
 	.setup,
-	.note,
-	.grip {
+	.note {
 		margin-bottom: 0;
 		color: var(--muted);
 		font-size: 0.82rem;
-	}
-
-	.grip {
-		margin-top: 2px;
-		color: var(--text);
 	}
 
 	section {

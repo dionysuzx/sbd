@@ -4,7 +4,7 @@ import type { Meet } from '#lib/competition/meet.js';
 import { ProgramWeeks } from '#lib/data-files/program-weeks.js';
 import {
 	describeDose,
-	describeGrip,
+	displayedGear,
 	describeMinutesOut,
 	describeRpe,
 	describeWeek,
@@ -109,11 +109,16 @@ describe('gearFor', () => {
 	});
 });
 
-describe('describeGrip', () => {
-	it('says when double overhand gives way to hook grip', () => {
-		expect(describeGrip(120 as never, 100 as never)).toBe(
-			'Grip: double overhand through 100, hook grip from 120 on (all attempts). No straps.'
-		);
+describe('displayedGear', () => {
+	const deadlift = { belt: 120 } as const;
+	const grip = { hookFrom: 120 } as const;
+
+	it('adds hook from hookFrom onward, sourced from grip not the gear map', () => {
+		expect(displayedGear(100, deadlift, grip)).toEqual([]);
+		expect(displayedGear(120, deadlift, grip)).toEqual(['belt', 'hook']);
+		expect(displayedGear(137.5, deadlift, grip)).toEqual(['belt', 'hook']);
+		expect(displayedGear(150, deadlift, grip)).toEqual(['belt', 'hook']);
+		expect(displayedGear(120, deadlift)).toEqual(['belt']);
 	});
 });
 

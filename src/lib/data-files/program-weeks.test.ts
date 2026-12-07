@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import committedWeeks from '../../../data/program-weeks.json';
 import {
-	describeLiftGrip,
 	describeRpe,
+	displayedGear,
 	gearFor,
 	isBarWarmUp,
 	lastBarWarmUp
@@ -243,24 +243,25 @@ describe('ProgramWeeks', () => {
 		]);
 		expect(deadlift.gear).toEqual({ belt: 120 });
 		expect(deadlift.grip).toEqual({ hookFrom: 120 });
-		expect(describeLiftGrip(deadlift)).toBe(
-			'Grip: double overhand through 100, hook grip from 120 on (all attempts). No straps.'
-		);
 		expect(
 			deadlift.warmUps.map((set) =>
-				isBarWarmUp(set) ? [set.kg, gearFor(set.kg, deadlift.gear)] : [set.name, []]
+				isBarWarmUp(set)
+					? [set.kg, displayedGear(set.kg, deadlift.gear, deadlift.grip)]
+					: [set.name, []]
 			)
 		).toEqual([
 			['Banded PVC hip hinge', []],
 			[70, []],
 			[100, []],
-			[120, ['belt']],
-			[137.5, ['belt']]
+			[120, ['belt', 'hook']],
+			[137.5, ['belt', 'hook']]
 		]);
-		expect(deadlift.attempts.map((attempt) => gearFor(attempt.kg, deadlift.gear))).toEqual([
-			['belt'],
-			['belt'],
-			['belt']
+		expect(
+			deadlift.attempts.map((attempt) => displayedGear(attempt.kg, deadlift.gear, deadlift.grip))
+		).toEqual([
+			['belt', 'hook'],
+			['belt', 'hook'],
+			['belt', 'hook']
 		]);
 	});
 

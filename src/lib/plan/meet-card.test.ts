@@ -115,7 +115,7 @@ describe('one-pager data', () => {
 		expect(html).not.toContain(barLabels.gym);
 	});
 
-	it('shows shared gear and the deadlift grip note, not socks or hook in the gear column', () => {
+	it('shows hook in the deadlift gear column from hookFrom 120 on', () => {
 		const [squat, bench, deadlift] = card.lifts;
 		const gearAt = (lift: (typeof card.lifts)[number], kg: number) =>
 			lift.rows.filter((row) => row.kg === kg).map((row) => row.gear);
@@ -128,18 +128,17 @@ describe('one-pager data', () => {
 		expect(gearAt(bench, 120)).toEqual(['wraps']);
 		expect(gearAt(deadlift, 70)).toEqual(['']);
 		expect(gearAt(deadlift, 100)).toEqual(['']);
-		expect(gearAt(deadlift, 120)).toEqual(['belt']);
-		expect(gearAt(deadlift, 137.5)).toEqual(['belt']);
-		expect(gearAt(deadlift, 150)).toEqual(['belt']);
-		expect(deadlift.gripNote).toBe(
-			'Grip: double overhand through 100, hook grip from 120 on (all attempts). No straps.'
-		);
-		expect(squat.gripNote).toBeUndefined();
-		expect(bench.gripNote).toBeUndefined();
+		expect(gearAt(deadlift, 120)).toEqual(['belt, hook']);
+		expect(gearAt(deadlift, 137.5)).toEqual(['belt, hook']);
+		expect(gearAt(deadlift, 150)).toEqual(['belt, hook']);
+		expect(gearAt(deadlift, 162.5)).toEqual(['belt, hook']);
+		expect(gearAt(deadlift, 170)).toEqual(['belt, hook']);
 		const html = meetCardHtml(card);
-		expect(html).toContain(deadlift.gripNote!);
+		expect(html).toContain('belt, hook');
+		expect(html).toContain('Min to opener');
+		expect(html).not.toContain('Grip: double overhand');
 		expect(html).not.toContain('socks');
-		expect(html).not.toMatch(/class="gear">[^<]*hook/);
+		expect(html).toMatch(/class="gear">belt, hook/);
 	});
 });
 
