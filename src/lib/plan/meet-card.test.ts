@@ -77,8 +77,6 @@ describe('displayed bar loads', () => {
 describe('one-pager data', () => {
 	it('equals the site meet-day plan: same loads, times, gear, and plate math', () => {
 		const { meet } = meetDayOf(meetWeek);
-		expect(card.barLabel).toBe(barLabels.meet);
-		expect(card.collarNote).toBe(COLLAR_NOTE);
 		expect(card.lifts.map((lift) => lift.name)).toEqual(['SQUAT', 'BENCH', 'DEADLIFT']);
 		card.lifts.forEach((lift, index) => {
 			const planned = meet.lifts[index]!;
@@ -102,17 +100,17 @@ describe('one-pager data', () => {
 		});
 	});
 
-	it('puts the meet-bar label once in the title block, not on each lift header', () => {
+	it('is a meet-only sheet with no gym or collar comparison text', () => {
 		const html = meetCardHtml(card);
-		expect(COLLAR_NOTE).toBe('Meet bar + collars 25 kg: drop one black per side vs the gym.');
-		expect(html).toContain(`<p class="banner">${COLLAR_NOTE}</p>`);
-		expect(html).not.toContain('Meet bar has 2.5 kg collars');
-		expect(html).toContain('empty bar, no collars');
+		expect(html).toContain('empty bar');
+		expect(html).toContain('Plates per side');
 		expect(html).toContain('Fly = 2nd at RPE');
-		expect((html.match(/Meet bar \+ collars 25 kg/g) ?? []).length).toBe(1);
-		expect(html).not.toMatch(/<h2>[^<]*Meet bar/);
-		expect(html).not.toContain('class="collar"');
+		expect(html).not.toContain(COLLAR_NOTE);
+		expect(html).not.toContain(barLabels.meet);
 		expect(html).not.toContain(barLabels.gym);
+		expect(html.toLowerCase()).not.toContain('gym');
+		expect(html.toLowerCase()).not.toContain('collar');
+		expect(html).not.toContain('class="banner"');
 	});
 
 	it('shows hook in the deadlift gear column from hookFrom 120 on', () => {

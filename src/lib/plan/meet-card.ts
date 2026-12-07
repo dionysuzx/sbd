@@ -12,7 +12,6 @@ import {
 } from './training-week.js';
 import {
 	barLabels,
-	COLLAR_NOTE,
 	describeLoad,
 	EMPTY_BAR_LABEL,
 	isEmptyBar,
@@ -58,8 +57,6 @@ export type MeetCardLift = {
 export type MeetCard = {
 	readonly title: string;
 	readonly subtitle: string;
-	readonly barLabel: string;
-	readonly collarNote: string;
 	readonly lifts: readonly MeetCardLift[];
 };
 
@@ -147,8 +144,6 @@ export function meetCard(week: TrainingWeek, meetName: string, meetDate: Calenda
 	return {
 		title: `${meetName.toUpperCase()} · ${formatWeekdayDate(meetDate).replace(',', '').toUpperCase()}`,
 		subtitle: MEET_CARD_SUBTITLE,
-		barLabel: barLabels.meet,
-		collarNote: COLLAR_NOTE,
 		lifts: meet.lifts.map(cardLift)
 	};
 }
@@ -295,7 +290,7 @@ export function meetCardHtml(card: MeetCard): string {
 						row.kind === 'movement'
 							? ''
 							: row.plates.length === 0
-								? '<span class="empty">empty bar, no collars</span>'
+								? '<span class="empty">empty bar</span>'
 								: row.plates.map(chip).join('');
 					return `<tr class="${opener ? 'opener' : ''}">
 						<td class="set">${escape(row.label)}</td>
@@ -346,16 +341,9 @@ export function meetCardHtml(card: MeetCard): string {
     background: #fff;
   }
   h1 { margin: 0; text-align: center; font-size: 24px; }
-  .sub { margin: 4px 0 0; text-align: center; color: #333; font-size: 12px; }
-  .banner {
-    margin: 6px 0 0;
-    text-align: center;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.01em;
-  }
+  .sub { margin: 4px 0 10px; text-align: center; color: #333; font-size: 12px; }
   section { margin-top: 20px; }
-  section:first-of-type { margin-top: 8px; }
+  section:first-of-type { margin-top: 0; }
   h2 { margin: 0 0 3px; font-size: 16.5px; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   th, td { text-align: left; padding: 3px 7px 3px 0; vertical-align: middle; }
@@ -397,7 +385,6 @@ export function meetCardHtml(card: MeetCard): string {
 <body>
   <h1>${escape(card.title)}</h1>
   <p class="sub">${escape(card.subtitle)}</p>
-  <p class="banner">${escape(card.collarNote)}</p>
   ${lifts}
   <div class="foot">
     <p class="footer">Fly = 2nd at RPE ≤7.5 · Grind = RPE 9+  ·  3–5 min between sets · last warm-up 8–10 min out</p>
