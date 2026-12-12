@@ -857,10 +857,10 @@
 			{
 				"date": "2026-12-12",
 				"title": "Meet: King Prime Classic",
-				"note": "Wake 4:30, leave 5:00, arrive about 6:45 (The Trenches Gym, Richmond). Weigh-in 7:00–8:30 and you must be over 205.0 lb; hand in openers there (squat 150, bench 120, deadlift 150) plus rack heights, then eat and drink right away. You're in Session 1 Flight D (last morning flight); lifting starts 9:00, and your squat opener is estimated around 11:00, so start squat warm-ups about 10:20. Start each warm-up ladder about 35–40 min before your first attempt, 3–5 min between sets, and take the last warm-up 8–10 min before the opener. Hand in your next attempt within a minute of each lift. Commands: squat (start, rack), bench (start, press, rack), deadlift (down). Wrist wraps on squat from 125 and on bench from 100. Deadlift: double overhand through 100, belt and hook grip from 120, no straps. Second and third attempts are the plan; pick the \"or\" option based on how the previous attempt moved.",
+				"note": "Wake 4:30, leave 5:00, arrive about 6:45 (The Trenches Gym, Richmond). Weigh-in 7:00–8:30 and you must be over 205.0 lb; hand in openers there (squat 150, bench 120, deadlift 150) plus rack heights, then eat and drink right away. You're in Session 1 Flight D (last morning flight); lifting starts 9:00, and your squat opener is estimated around 11:00, so start squat warm-ups about 10:35. Start squat warm-ups about 25 min before your opener, and bench and deadlift warm-ups about 20 min before, with 2–3 min between light sets and 4–5 min before heavy ones, and take the last warm-up 6–8 min before the opener. Hand in your next attempt within a minute of each lift. Commands: squat (start, rack), bench (start, press, rack), deadlift (down). Wrist wraps on squat from 125 and on bench from 100. Deadlift: double overhand through 100, belt and hook grip from 120, no straps. Second and third attempts are the plan; pick the \"or\" option based on how the previous attempt moved.",
 				"work": [],
 				"meet": {
-					"timingNote": "On meet day, time is counted in attempts (about 1 attempt per minute). Watch the scoreboard and count how many attempts are left before yours. You're in Flight D, the last morning flight; the squat opener is estimated around 11:00, so start squat warm-ups about 10:20.",
+					"timingNote": "On meet day, time is counted in attempts (about 1 attempt per minute). Watch the scoreboard and count how many attempts are left before yours. You're in Flight D, the last morning flight; the squat opener is estimated around 11:00, so start squat warm-ups about 10:35.",
 					"lifts": [
 						{
 							"exercise": "squat",
@@ -870,33 +870,33 @@
 									"kg": 20,
 									"reps": "5-10",
 									"note": "Just the 20 kg bar, no collars.",
-									"minutesBeforeOpener": 40
+									"minutesBeforeOpener": 25
 								},
 								{
 									"kg": 60,
 									"reps": 5,
-									"minutesBeforeOpener": 35
+									"minutesBeforeOpener": 22
 								},
 								{
 									"kg": 90,
 									"reps": 3,
-									"minutesBeforeOpener": 30
+									"minutesBeforeOpener": 19
 								},
 								{
 									"kg": 110,
 									"reps": 2,
-									"minutesBeforeOpener": 25
+									"minutesBeforeOpener": 15
 								},
 								{
 									"kg": 125,
 									"reps": 1,
-									"minutesBeforeOpener": 18
+									"minutesBeforeOpener": 11
 								},
 								{
 									"kg": 137.5,
 									"reps": 1,
-									"note": "Same single as Wednesday. 8–10 min before the opener.",
-									"minutesBeforeOpener": 10
+									"note": "Same single as Wednesday. 6–8 min before the opener.",
+									"minutesBeforeOpener": 7
 								}
 							],
 							"attempts": [
@@ -962,33 +962,33 @@
 									"kg": 20,
 									"reps": 10,
 									"note": "Just the 20 kg bar, no collars.",
-									"minutesBeforeOpener": 35
+									"minutesBeforeOpener": 22
 								},
 								{
 									"kg": 50,
 									"reps": 5,
-									"minutesBeforeOpener": 30
+									"minutesBeforeOpener": 20
 								},
 								{
 									"kg": 70,
 									"reps": 3,
-									"minutesBeforeOpener": 25
+									"minutesBeforeOpener": 18
 								},
 								{
 									"kg": 85,
 									"reps": 2,
-									"minutesBeforeOpener": 20
+									"minutesBeforeOpener": 14
 								},
 								{
 									"kg": 100,
 									"reps": 1,
-									"minutesBeforeOpener": 15
+									"minutesBeforeOpener": 10
 								},
 								{
 									"kg": 110,
 									"reps": 1,
-									"note": "Same as Wednesday's pre-opener. 8–10 min before the opener.",
-									"minutesBeforeOpener": 9
+									"note": "Same as Wednesday's pre-opener. 6–8 min before the opener.",
+									"minutesBeforeOpener": 6
 								}
 							],
 							"attempts": [
@@ -1045,28 +1045,28 @@
 								{
 									"name": "Banded PVC hip hinge",
 									"reps": "8-10",
-									"minutesBeforeOpener": 32
+									"minutesBeforeOpener": 20
 								},
 								{
 									"kg": 70,
 									"reps": 5,
-									"minutesBeforeOpener": 27
+									"minutesBeforeOpener": 18
 								},
 								{
 									"kg": 100,
 									"reps": 3,
-									"minutesBeforeOpener": 21
+									"minutesBeforeOpener": 15
 								},
 								{
 									"kg": 120,
 									"reps": 1,
-									"minutesBeforeOpener": 15
+									"minutesBeforeOpener": 11
 								},
 								{
 									"kg": 137.5,
 									"reps": 1,
-									"note": "Same single as Monday. 8–10 min before the opener.",
-									"minutesBeforeOpener": 9
+									"note": "Same single as Monday. 6–8 min before the opener.",
+									"minutesBeforeOpener": 7
 								}
 							],
 							"attempts": [

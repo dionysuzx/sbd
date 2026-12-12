@@ -180,27 +180,27 @@ describe('ProgramWeeks', () => {
 				? [set.kg, set.reps, set.minutesBeforeOpener]
 				: [set.name, set.reps, set.minutesBeforeOpener];
 		expect(meet.lifts[0]!.warmUps.map(shown)).toEqual([
-			[20, { min: 5, max: 10 }, 40],
-			[60, { min: 5, max: 5 }, 35],
-			[90, { min: 3, max: 3 }, 30],
-			[110, { min: 2, max: 2 }, 25],
-			[125, { min: 1, max: 1 }, 18],
-			[137.5, { min: 1, max: 1 }, 10]
+			[20, { min: 5, max: 10 }, 25],
+			[60, { min: 5, max: 5 }, 22],
+			[90, { min: 3, max: 3 }, 19],
+			[110, { min: 2, max: 2 }, 15],
+			[125, { min: 1, max: 1 }, 11],
+			[137.5, { min: 1, max: 1 }, 7]
 		]);
 		expect(meet.lifts[1]!.warmUps.map(shown)).toEqual([
-			[20, { min: 10, max: 10 }, 35],
-			[50, { min: 5, max: 5 }, 30],
-			[70, { min: 3, max: 3 }, 25],
-			[85, { min: 2, max: 2 }, 20],
-			[100, { min: 1, max: 1 }, 15],
-			[110, { min: 1, max: 1 }, 9]
+			[20, { min: 10, max: 10 }, 22],
+			[50, { min: 5, max: 5 }, 20],
+			[70, { min: 3, max: 3 }, 18],
+			[85, { min: 2, max: 2 }, 14],
+			[100, { min: 1, max: 1 }, 10],
+			[110, { min: 1, max: 1 }, 6]
 		]);
 		expect(meet.lifts[2]!.warmUps.map(shown)).toEqual([
-			['Banded PVC hip hinge', { min: 8, max: 10 }, 32],
-			[70, { min: 5, max: 5 }, 27],
-			[100, { min: 3, max: 3 }, 21],
-			[120, { min: 1, max: 1 }, 15],
-			[137.5, { min: 1, max: 1 }, 9]
+			['Banded PVC hip hinge', { min: 8, max: 10 }, 20],
+			[70, { min: 5, max: 5 }, 18],
+			[100, { min: 3, max: 3 }, 15],
+			[120, { min: 1, max: 1 }, 11],
+			[137.5, { min: 1, max: 1 }, 7]
 		]);
 	});
 

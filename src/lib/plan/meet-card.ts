@@ -387,7 +387,7 @@ export function meetCardHtml(card: MeetCard): string {
   <p class="sub">${escape(card.subtitle).replaceAll('\n', '<br>')}</p>
   ${lifts}
   <div class="foot">
-    <p class="footer">Fly = 2nd at RPE ≤7.5 · Grind = RPE 9+  ·  3–5 min between sets · last warm-up 8–10 min out</p>
+    <p class="footer">Fly = 2nd at RPE ≤7.5 · Grind = RPE 9+  ·  2–3 min between light sets, 4–5 before heavy · last warm-up 6–8 min out</p>
     <p class="legend">${legend}</p>
   </div>
 </body>
