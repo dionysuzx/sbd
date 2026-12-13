@@ -19,7 +19,8 @@ const accessoryTarget: RpeTarget = { kind: 'exact', rpe: asRpe(9) };
 /**
  * RPE for a planned set. An explicit target on the prescription wins.
  * Weeks with an intensity block apply Sina's weekly main-lift targets, keep
- * knee-rehab work at 7–8, and take other accessories to about 9.
+ * knee-rehab work at 7–8, and take other accessories to about 9 unless the
+ * week sets its own accessory target.
  * Abs and weeks without intensity are left alone.
  */
 export function plannedRpe(
@@ -34,7 +35,7 @@ export function plannedRpe(
 	}
 	if (kneeRehab.has(exercise.id)) return kneeRehabTarget;
 	if (exercise.id === 'half-kneeling-pallof-press') return undefined;
-	return accessoryTarget;
+	return intensity.accessories ?? accessoryTarget;
 }
 
 export function describeIntensity(intensity: WeekIntensity): string {
@@ -45,6 +46,9 @@ export function describeIntensity(intensity: WeekIntensity): string {
 	} else if (intensity.bench) {
 		parts.push(`Bench ${describeRpe(intensity.bench)}`);
 	}
-	parts.push('knee rehab @7–8', 'other accessories @9');
+	parts.push(
+		`knee rehab ${describeRpe(kneeRehabTarget)}`,
+		`other accessories ${describeRpe(intensity.accessories ?? accessoryTarget)}`
+	);
 	return parts.join('; ');
 }

@@ -4,6 +4,8 @@ export type Meet = {
 	readonly name: string;
 	readonly date: CalendarDate;
 	readonly url?: string;
+	/** How it went, shown once the meet is over. */
+	readonly result?: string;
 };
 
 export type Countdown =
@@ -12,7 +14,9 @@ export type Countdown =
 	| { readonly kind: 'over' };
 
 export type CountdownLabel =
-	{ readonly kind: 'upcoming'; readonly weeks: string } | { readonly kind: 'meet-day' };
+	| { readonly kind: 'upcoming'; readonly weeks: string }
+	| { readonly kind: 'meet-day' }
+	| { readonly kind: 'over' };
 
 export function countdownTo(meet: Meet, today: CalendarDate): Countdown {
 	const days = daysBetween(today, meet.date);
@@ -20,7 +24,7 @@ export function countdownTo(meet: Meet, today: CalendarDate): Countdown {
 	return days === 0 ? { kind: 'meet-day' } : { kind: 'over' };
 }
 
-export function describeCountdown(meet: Meet, today: CalendarDate): CountdownLabel | undefined {
+export function describeCountdown(meet: Meet, today: CalendarDate): CountdownLabel {
 	const countdown = countdownTo(meet, today);
 	switch (countdown.kind) {
 		case 'upcoming':
@@ -28,6 +32,6 @@ export function describeCountdown(meet: Meet, today: CalendarDate): CountdownLab
 		case 'meet-day':
 			return { kind: 'meet-day' };
 		case 'over':
-			return undefined;
+			return { kind: 'over' };
 	}
 }

@@ -28,8 +28,8 @@ describe('describeCountdown', () => {
 		});
 	});
 
-	it('names meet day and stays silent afterward', () => {
+	it('names meet day and marks the days after it as post-meet', () => {
 		expect(describeCountdown(meet, '2026-12-12' as CalendarDate)).toEqual({ kind: 'meet-day' });
-		expect(describeCountdown(meet, '2026-12-13' as CalendarDate)).toBeUndefined();
+		expect(describeCountdown(meet, '2026-12-13' as CalendarDate)).toEqual({ kind: 'over' });
 	});
 });

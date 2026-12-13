@@ -52,6 +52,16 @@ describe('plannedRpe', () => {
 		expect(shown('curl', undefined)).toBeUndefined();
 	});
 
+	it('lets a week lower the target for non-rehab accessories but not knee rehab', () => {
+		const preload: WeekIntensity = { mainLifts: range(6, 7), accessories: range(7, 8) };
+		expect(shown('curl', preload)).toBe('@7–8');
+		expect(shown('rfe-lunge', preload)).toBe('@7–8');
+		expect(shown('squat', preload)).toBe('@6–7');
+		expect(describeIntensity(preload)).toBe(
+			'Main lifts @6–7; knee rehab @7–8; other accessories @7–8'
+		);
+	});
+
 	it('lets an explicit prescription target win', () => {
 		expect(shown('squat', week2, exact(7))).toBe('@7');
 	});

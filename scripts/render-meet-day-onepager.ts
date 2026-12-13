@@ -4,16 +4,16 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import program from '../data/program.json' with { type: 'json' };
-import committedWeeks from '../data/program-weeks.json' with { type: 'json' };
+import committedBlocks from '../data/program-blocks.json' with { type: 'json' };
 import { ProgramFile } from '#lib/data-files/program.js';
-import { ProgramWeeks } from '#lib/data-files/program-weeks.js';
+import { ProgramBlocks } from '#lib/data-files/program-weeks.js';
 import { meetCard, meetCardHtml, meetWeekOf } from '#lib/plan/meet-card.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const outputDir = resolve('/workspace/meet');
 const workDir = resolve(tmpdir(), 'sbd-meet-card');
 
-const weeks = ProgramWeeks.parse(committedWeeks);
+const weeks = ProgramBlocks.parse(committedBlocks).flatMap((block) => block.weeks);
 const programData = ProgramFile.parse(program);
 const card = meetCard(meetWeekOf(weeks), programData.meet.name, programData.meet.date);
 const html = meetCardHtml(card);

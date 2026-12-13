@@ -15,6 +15,8 @@ export type RpeTarget =
 export type WeekIntensity = {
 	readonly mainLifts?: RpeTarget;
 	readonly bench?: RpeTarget;
+	/** Overrides the usual ~9 for non-rehab accessories, e.g. a lighter preload week. */
+	readonly accessories?: RpeTarget;
 };
 
 export type Prescription = {
@@ -116,7 +118,7 @@ export type PlannedDay = {
 	readonly meet?: MeetDay;
 };
 
-export const phases = ['build', 'taper', 'meet-week', 'return'] as const;
+export const phases = ['preload', 'build', 'taper', 'meet-week', 'return'] as const;
 export type Phase = (typeof phases)[number];
 
 export type TrainingWeek = {
@@ -126,6 +128,20 @@ export type TrainingWeek = {
 	readonly intensity?: WeekIntensity;
 	readonly days: readonly PlannedDay[];
 };
+
+/** A run of consecutive weeks written as one plan, such as one of Sina's programs. */
+export type TrainingBlock = {
+	readonly name: string;
+	/** Trainer's guess at a plan Sina has not written yet. */
+	readonly predicted: boolean;
+	readonly note?: string;
+	readonly weeks: readonly TrainingWeek[];
+};
+
+/** The newest block is the one the Workout section shows; older blocks stay as history. */
+export function currentBlock(blocks: readonly TrainingBlock[]): TrainingBlock | undefined {
+	return blocks.at(-1);
+}
 
 export const isBarWarmUp = (set: WarmUp): set is BarWarmUp => set.kind === 'bar';
 
@@ -174,6 +190,7 @@ export function describeMinutesOut(minutes: Count): string {
 }
 
 const phaseLabels: { readonly [P in Phase]: string } = {
+	preload: 'Preload',
 	build: 'Build',
 	taper: 'Taper',
 	'meet-week': 'Meet week',
@@ -206,8 +223,12 @@ function describeRange(start: CalendarDate): string {
 	return `${formatShortDay(first)} – ${startMonth === endMonth ? endDay : `${endMonth} ${endDay}`}`;
 }
 
-export function describeWeek(week: TrainingWeek, meet: Meet): string {
-	const parts = [describeRange(week.start), phaseLabels[week.phase]];
+export function describeWeek(block: TrainingBlock, index: number, meet: Meet): string {
+	const week = block.weeks[index];
+	if (week === undefined) throw new Error(`week ${index} is outside ${block.name}`);
+	const parts = [describeRange(week.start)];
+	if (block.weeks.length > 1) parts.push(`Week ${index + 1} of ${block.weeks.length}`);
+	parts.push(phaseLabels[week.phase]);
 	const daysOut = daysBetween(week.start, meet.date);
 	if (!containsDate(week, meet.date) && daysOut > 0) {
 		const weeksOut = Math.floor(daysOut / DAYS_PER_WEEK);

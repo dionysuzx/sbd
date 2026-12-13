@@ -8,6 +8,8 @@ import {
 	describeMinutesOut,
 	describeRpe,
 	describeWeek,
+	currentBlock,
+	type TrainingBlock,
 	gearFor,
 	weekIndexFor
 } from './training-week.js';
@@ -36,12 +38,30 @@ describe('weekIndexFor', () => {
 });
 
 describe('describeWeek', () => {
-	it('labels the date range, phase, and whole weeks until the meet', () => {
-		expect(weeks.map((week) => describeWeek(week, meet))).toEqual([
-			'Nov 23 – 29 · Build · 2 weeks out',
-			'Nov 30 – Dec 6 · Taper · 1 week out',
-			'Dec 7 – 13 · Meet week'
+	const block: TrainingBlock = { name: 'Meet prep', predicted: false, weeks };
+
+	it('labels the date range, week of the block, phase, and whole weeks until the meet', () => {
+		expect(weeks.map((_, index) => describeWeek(block, index, meet))).toEqual([
+			'Nov 23 – 29 · Week 1 of 3 · Build · 2 weeks out',
+			'Nov 30 – Dec 6 · Week 2 of 3 · Taper · 1 week out',
+			'Dec 7 – 13 · Week 3 of 3 · Meet week'
 		]);
+	});
+
+	it('drops the weeks-out count once the meet is behind', () => {
+		const [after] = ProgramWeeks.parse([{ start: '2026-12-14', phase: 'preload', days: [] }]);
+		expect(describeWeek({ name: 'Post-meet', predicted: true, weeks: [after] }, 0, meet)).toBe(
+			'Dec 14 – 20 · Preload'
+		);
+	});
+});
+
+describe('currentBlock', () => {
+	it('shows the newest block', () => {
+		const older: TrainingBlock = { name: 'Old', predicted: false, weeks };
+		const newer: TrainingBlock = { name: 'New', predicted: true, weeks };
+		expect(currentBlock([older, newer])?.name).toBe('New');
+		expect(currentBlock([older])?.name).toBe('Old');
 	});
 });
 

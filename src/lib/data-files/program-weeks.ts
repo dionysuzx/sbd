@@ -21,6 +21,7 @@ import {
 	type Prescription,
 	type PriorLift,
 	type RpeTarget,
+	type TrainingBlock,
 	type TrainingWeek,
 	type WeekIntensity
 } from '#lib/plan/training-week.js';
@@ -75,7 +76,8 @@ const RpeTargetFile = z.union([
 const IntensityFile = z
 	.strictObject({
 		mainLifts: RpeTargetFile.optional(),
-		bench: RpeTargetFile.optional()
+		bench: RpeTargetFile.optional(),
+		accessories: RpeTargetFile.optional()
 	})
 	.refine((intensity) => intensity.mainLifts !== undefined || intensity.bench !== undefined, {
 		message: 'intensity needs a main-lift or bench target'
@@ -365,6 +367,32 @@ export const ProgramWeeks = z
 					code: 'custom',
 					message: `the week of ${week.start} must directly follow the week of ${previous.start}`,
 					path: [index, 'start']
+				});
+			}
+		});
+	});
+
+const TrainingBlockFile = z.strictObject({
+	name: Note,
+	predicted: z.boolean().default(false),
+	note: Note.optional(),
+	weeks: ProgramWeeks
+}) satisfies z.ZodType<TrainingBlock, unknown>;
+
+/** Every plan in order, oldest first. A block starts after the one before it ends. */
+export const ProgramBlocks = z
+	.array(TrainingBlockFile)
+	.nonempty()
+	.superRefine((blocks, context) => {
+		blocks.forEach((block, index) => {
+			const previous = blocks[index - 1];
+			if (previous === undefined) return;
+			const lastWeek = previous.weeks[previous.weeks.length - 1]!;
+			if (daysBetween(lastWeek.start, block.weeks[0].start) < 7) {
+				context.addIssue({
+					code: 'custom',
+					message: `${block.name} must start after ${previous.name} ends`,
+					path: [index, 'weeks', 0, 'start']
 				});
 			}
 		});

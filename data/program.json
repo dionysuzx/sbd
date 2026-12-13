@@ -1,6 +1,8 @@
 {
 	"therapyStart": { "date": "2026-09-16", "label": "Started PT with Sina" },
-	"meet": { "name": "King Prime Classic", "date": "2026-12-12", "url": "https://powerlifting-america.com/event/powerlifting-america-king-prime-classic/" },
+	"meet": { "name": "King Prime Classic", "date": "2026-12-12", "url": "https://powerlifting-america.com/event/powerlifting-america-king-prime-classic/",
+		"result": "9/9, 475 kg total, 2nd in 105 kg Raw Open"
+	},
 	"weightClasses": { "target": 93, "next": 105 },
 	"currentAccessories": [
 		"rfe-lunge",

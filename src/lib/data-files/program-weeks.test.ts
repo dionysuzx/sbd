@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import committedWeeks from '../../../data/program-weeks.json';
+import committedBlocks from '../../../data/program-blocks.json';
 import {
 	describeRpe,
 	displayedGear,
@@ -7,7 +7,14 @@ import {
 	isBarWarmUp,
 	lastBarWarmUp
 } from '#lib/plan/training-week.js';
-import { ProgramWeeks } from './program-weeks.js';
+import { ProgramBlocks, ProgramWeeks } from './program-weeks.js';
+
+const blockNamed = (name: string) => {
+	const block = committedBlocks.find((candidate) => candidate.name === name);
+	if (block === undefined) throw new Error(`no committed block named ${name}`);
+	return block;
+};
+const committedWeeks = blockNamed('King Prime Classic prep').weeks;
 
 const week = (overrides: Record<string, unknown> = {}) => ({
 	start: '2026-11-16',
@@ -28,7 +35,7 @@ const issuesFor = (weeks: unknown) => {
 };
 
 describe('ProgramWeeks', () => {
-	it('accepts the committed plan from Nov 9 through meet week', () => {
+	it('accepts the committed meet-prep plan from Nov 9 through meet week', () => {
 		const weeks = ProgramWeeks.parse(committedWeeks);
 		expect(weeks.map((planned) => planned.start)).toEqual([
 			'2026-11-09',
@@ -391,5 +398,77 @@ describe('ProgramWeeks', () => {
 				'Rest'
 			]);
 		}
+	});
+});
+
+describe('ProgramBlocks', () => {
+	const block = (name: string, start: string) => ({
+		name,
+		weeks: [{ start, phase: 'build', days: [] }]
+	});
+	const blockIssues = (blocks: unknown) => {
+		const result = ProgramBlocks.safeParse(blocks);
+		return result.success ? [] : result.error.issues.map((issue) => issue.message);
+	};
+
+	it('accepts the committed blocks, oldest first', () => {
+		const blocks = ProgramBlocks.parse(committedBlocks);
+		expect(
+			blocks.map((planned) => [planned.name, planned.predicted, planned.weeks.length])
+		).toEqual([
+			['King Prime Classic prep', false, 5],
+			['Post-meet block 1 (predicted)', true, 3]
+		]);
+	});
+
+	it('rejects a block that starts before the previous one ends', () => {
+		expect(blockIssues([block('A', '2026-11-16'), block('B', '2026-11-16')])).toEqual([
+			'B must start after A ends'
+		]);
+		expect(blockIssues([block('A', '2026-11-16'), block('B', '2026-11-23')])).toEqual([]);
+	});
+
+	it('starts the predicted post-meet block the Monday after the meet, as preload then build', () => {
+		const predicted = ProgramBlocks.parse(committedBlocks).at(-1)!;
+		expect(predicted.weeks.map((planned) => [planned.start, planned.phase])).toEqual([
+			['2026-12-14', 'preload'],
+			['2026-12-21', 'build'],
+			['2026-12-28', 'build']
+		]);
+	});
+
+	it("keeps Sina's week shape and labels every non-training day Rest", () => {
+		const predicted = ProgramBlocks.parse(committedBlocks).at(-1)!;
+		for (const planned of predicted.weeks) {
+			expect(planned.days.map((day) => day.title)).toEqual([
+				'Squat',
+				'Comp bench',
+				'Rest',
+				'Deadlift',
+				'Rest',
+				'Squat + bench',
+				'Rest'
+			]);
+			for (const day of planned.days) {
+				expect(day.work.length === 0).toBe(day.title === 'Rest');
+			}
+		}
+	});
+
+	it('runs an RPE wave across the predicted block with a light preload week', () => {
+		const predicted = ProgramBlocks.parse(committedBlocks).at(-1)!;
+		const rpeOf = (index: number, exercise: string) => {
+			const item = predicted.weeks[index]!.days.flatMap((day) => day.work).find(
+				(work) => work.exercise.id === exercise
+			)!;
+			return item.rpe && describeRpe(item.rpe);
+		};
+		expect([0, 1, 2].map((index) => rpeOf(index, 'squat'))).toEqual(['@6–7', '@7.5–8', '@8.5']);
+		expect([0, 1, 2].map((index) => rpeOf(index, 'incline-dumbbell-press'))).toEqual([
+			'@7–8',
+			'@9',
+			'@9'
+		]);
+		expect([0, 1, 2].map((index) => rpeOf(index, 'rfe-lunge'))).toEqual(['@7–8', '@7–8', '@7–8']);
 	});
 });

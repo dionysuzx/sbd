@@ -17,16 +17,16 @@
 	{/if}
 {/snippet}
 
-{#if label}
-	<p>
-		{#if label.kind === 'meet-day'}
-			Meet day: {@render meetName()}
-		{:else}
-			{label.weeks}
-			{@render meetName()}
-		{/if}
-	</p>
-{/if}
+<p>
+	{#if label.kind === 'meet-day'}
+		Meet day: {@render meetName()}
+	{:else if label.kind === 'over'}
+		Post-meet: {@render meetName()}{#if meet.result}&nbsp;· {meet.result}{/if}
+	{:else}
+		{label.weeks}
+		{@render meetName()}
+	{/if}
+</p>
 
 <style>
 	p {

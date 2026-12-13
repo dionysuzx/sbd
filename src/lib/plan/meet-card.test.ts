@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import program from '../../../data/program.json';
-import committedWeeks from '../../../data/program-weeks.json';
+import committedBlocks from '../../../data/program-blocks.json';
 import committedLog from '../../../data/training-log.json';
 import { ProgramFile } from '#lib/data-files/program.js';
-import { ProgramWeeks } from '#lib/data-files/program-weeks.js';
+import { ProgramBlocks } from '#lib/data-files/program-weeks.js';
 import { TrainingLog } from '#lib/data-files/training-log.js';
 import { kilogramsToPounds } from '#lib/mass.js';
 import { loadPounds } from '#lib/training/set-group.js';
@@ -24,7 +24,7 @@ import {
 	rowAddsUp
 } from './meet-card.js';
 
-const weeks = ProgramWeeks.parse(committedWeeks);
+const weeks = ProgramBlocks.parse(committedBlocks).flatMap((block) => block.weeks);
 const meetWeek = meetWeekOf(weeks);
 const programData = ProgramFile.parse(program);
 const log = TrainingLog.parse(committedLog);

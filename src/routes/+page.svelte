@@ -6,6 +6,7 @@
 	import Collapsible from '#lib/Collapsible.svelte';
 	import MeetCountdown from '#lib/competition/MeetCountdown.svelte';
 	import WeekPlan from '#lib/plan/WeekPlan.svelte';
+	import { currentBlock } from '#lib/plan/training-week.js';
 	import { isCharted } from '#lib/program.js';
 	import ExerciseCard from '#lib/training/ExerciseCard.svelte';
 	import { exercises, type Exercise } from '#lib/training/exercise.js';
@@ -23,6 +24,7 @@
 		(exercise) => exercise.category === 'main-lift'
 	);
 	const program = $derived(data.program);
+	const block = $derived(currentBlock(data.blocks));
 
 	let today = $derived(data.builtOn);
 	let selection = $state.raw<SessionSelection>();
@@ -89,7 +91,9 @@
 	<MeetCountdown meet={program.meet} {today} />
 
 	<Collapsible title="Workout">
-		<WeekPlan weeks={data.weeks} meet={program.meet} {today} />
+		{#if block}
+			<WeekPlan {block} meet={program.meet} {today} />
+		{/if}
 	</Collapsible>
 
 	{#each mainLifts as exercise (exercise.id)}

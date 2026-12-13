@@ -11,16 +11,18 @@
 		describeRpe,
 		describeWeek,
 		weekIndexFor,
-		type TrainingWeek
+		type TrainingBlock
 	} from './training-week.js';
 
 	type Props = {
-		weeks: readonly TrainingWeek[];
+		block: TrainingBlock;
 		meet: Meet;
 		today: CalendarDate;
 	};
 
-	let { weeks, meet, today }: Props = $props();
+	let { block, meet, today }: Props = $props();
+
+	const weeks = $derived(block.weeks);
 
 	let chosen = $state<number>();
 	const index = $derived(chosen ?? weekIndexFor(weeks, today));
@@ -28,6 +30,10 @@
 </script>
 
 {#if week}
+	<p class="block-name">{block.name}</p>
+	{#if block.note}
+		<p class="week-note"><LinkedText text={block.note} /></p>
+	{/if}
 	<nav aria-label="Training weeks">
 		<button
 			type="button"
@@ -35,7 +41,7 @@
 			disabled={index === 0}
 			onclick={() => (chosen = index - 1)}>‹</button
 		>
-		<h3 aria-live="polite">{describeWeek(week, meet)}</h3>
+		<h3 aria-live="polite">{describeWeek(block, index, meet)}</h3>
 		<button
 			type="button"
 			aria-label="Next week"
@@ -91,6 +97,11 @@
 {/if}
 
 <style>
+	.block-name {
+		margin: 0 0 4px;
+		font-weight: 600;
+	}
+
 	nav {
 		display: flex;
 		align-items: center;
