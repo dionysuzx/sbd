@@ -2652,5 +2652,99 @@
 				"note": "142.5 kg. Back-off 3 of 3."
 			}
 		]
+	},
+	{
+		"date": "2026-12-21",
+		"exercise": "squat",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 4,
+				"reps": 5,
+				"load": 308.5,
+				"rpe": 8,
+				"variation": "low-bar-belted",
+				"note": "140 kg (two red + blue per side), belted, no wrist wraps. Sets and reps assumed 4x5 as prescribed. Bump from 130 kg x5 x2 on Dec 14 (and 295 lb x5 on Dec 1). David reported RPE 8 and no head pain. Session duration ~2.5 hours; rest times not reported. Treadmill cardio planned after lifting."
+			}
+		]
+	},
+	{
+		"date": "2026-12-21",
+		"exercise": "rfe-lunge",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 12,
+				"load": 50,
+				"rpe": 8,
+				"variation": "hand-support",
+				"note": "Each leg. With hand support, slow tempo. First set. Reported RPE 8 and felt good."
+			},
+			{
+				"sets": 2,
+				"reps": 15,
+				"load": 50,
+				"rpe": 8,
+				"variation": "hand-support",
+				"note": "Each leg. With hand support, slow tempo. Reported RPE 8 and felt good."
+			}
+		]
+	},
+	{
+		"date": "2026-12-21",
+		"exercise": "leg-press",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 15,
+				"load": 320,
+				"rpe": 7.5,
+				"note": "Plates only, three 45s + 25 per side (320 lb plates; sled weight unknown). RPE assumed at target 7.5 (not reported)."
+			},
+			{
+				"sets": 1,
+				"reps": 15,
+				"load": 360,
+				"rpe": 7.5,
+				"note": "Plates only, four 45s per side (360 lb plates; sled weight unknown). RPE assumed at target 7.5 (not reported)."
+			},
+			{
+				"sets": 1,
+				"reps": 12,
+				"load": 410,
+				"rpe": 7.5,
+				"note": "Plates only, four 45s + 25 per side (410 lb plates; sled weight unknown). RPE assumed at target 7.5 (not reported). David reported knees felt great."
+			}
+		]
+	},
+	{
+		"date": "2026-12-21",
+		"exercise": "quad-extension",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 2,
+				"reps": 15,
+				"load": 90,
+				"rpe": 7.5,
+				"note": "Sets assumed 2 as prescribed; RPE assumed at target 7.5 (not reported). Bump from 70 lb on Nov 23."
+			}
+		]
+	},
+	{
+		"date": "2026-12-21",
+		"exercise": "half-kneeling-pallof-press",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 10,
+				"load": 70,
+				"rpe": 7.5,
+				"note": "Per side, with rotation. Sets and reps assumed 3x10 as prescribed; RPE assumed at target 7.5 (not reported). Bump from 60 lb on Dec 3; David noted room to push next time."
+			}
+		]
 	}
 ]
