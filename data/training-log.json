@@ -2746,5 +2746,126 @@
 				"note": "Per side, with rotation. Sets and reps assumed 3x10 as prescribed; RPE assumed at target 7.5 (not reported). Bump from 60 lb on Dec 3; David noted room to push next time."
 			}
 		]
+	},
+	{
+		"date": "2026-12-22",
+		"exercise": "bench",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 4,
+				"reps": 5,
+				"load": 225,
+				"rpe": 7,
+				"variation": "paused",
+				"note": "Comp standard. New wider grip: ring finger on the rings (previously pinky). David felt much more chest involvement. David reported RPE 6.5–7; logged as 7. Sets/reps assumed 4×5 as prescribed. Undershot; planned to push next time. Session duration and rest times not reported."
+			}
+		]
+	},
+	{
+		"date": "2026-12-22",
+		"exercise": "seated-pin-press",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 5,
+				"load": 135,
+				"rpe": 8,
+				"note": "RPE assumed at target (8); David didn't report RPE."
+			}
+		]
+	},
+	{
+		"date": "2026-12-22",
+		"exercise": "incline-dumbbell-press",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 12,
+				"load": 70,
+				"rpe": 9,
+				"note": "Load per dumbbell. David said RPE 9 for all sets."
+			},
+			{
+				"sets": 1,
+				"reps": 9,
+				"load": 80,
+				"rpe": 9,
+				"note": "Load per dumbbell. David said RPE 9 for all sets."
+			},
+			{
+				"sets": 1,
+				"reps": 6,
+				"load": 85,
+				"rpe": 9,
+				"note": "Load per dumbbell. David said RPE 9 for all sets."
+			}
+		]
+	},
+	{
+		"date": "2026-12-22",
+		"exercise": "hammer-strength-prone-row",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 10,
+				"load": 135,
+				"rpe": 9,
+				"variation": "neutral-inner",
+				"note": "Load per side: 3 plates each side, assumed three 45 lb plates. Reps 10 per David. Sets assumed 3 as prescribed. RPE assumed at target (9); not reported. David wished he got better activation."
+			}
+		]
+	},
+	{
+		"date": "2026-12-22",
+		"exercise": "bird-dog-row",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 8,
+				"load": 50,
+				"rpe": 9,
+				"note": "Per side. Slow, bodybuilding tempo. Reps assumed 8; RPE assumed at target (9)."
+			},
+			{
+				"sets": 1,
+				"reps": 8,
+				"load": 55,
+				"rpe": 9,
+				"note": "Per side. Slow, bodybuilding tempo. Reps assumed 8; RPE assumed at target (9)."
+			},
+			{
+				"sets": 1,
+				"reps": 8,
+				"load": 60,
+				"rpe": 9,
+				"note": "Per side. Slow, bodybuilding tempo. Reps assumed 8; RPE assumed at target (9). David felt he could have pushed it; plans to start at 60 next time."
+			}
+		]
+	},
+	{
+		"date": "2026-12-22",
+		"exercise": "back-supported-tricep-extension",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 20,
+				"load": 30,
+				"rpe": 9,
+				"note": "Reps assumed 20 as prescribed; RPE assumed at target (9). David said 30 lb was form breakdown and he felt it a bit in his back."
+			},
+			{
+				"sets": 1,
+				"reps": 20,
+				"load": 20,
+				"rpe": 9,
+				"note": "Reps assumed 20 as prescribed; RPE assumed at target (9). Super slow control; 20 lb was perfect. Hold 20 next time with emphasis on perfect form."
+			}
+		]
 	}
 ]
