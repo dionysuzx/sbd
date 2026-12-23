@@ -191,7 +191,6 @@ export const exercises: { readonly [Id in ExerciseId]: Exercise & { readonly id:
 		}
 	),
 	'hammer-strength-prone-row': accessory('hammer-strength-prone-row', 'Hammer Strength prone row', {
-		unilateral: true,
 		variations: [
 			{ id: 'wide-outer', label: 'Wide outer handles' },
 			{ id: 'neutral-inner', label: 'Neutral inner handles' }

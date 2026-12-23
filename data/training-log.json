@@ -1665,26 +1665,26 @@
 			{
 				"sets": 1,
 				"reps": 10,
-				"load": 115,
+				"load": 230,
 				"rpe": 9,
 				"variation": "wide-outer",
-				"note": "Hammer Strength prone row machine, hammer grip; load per side (machine, not comparable to DB rows); RPE assumed at target (9)."
+				"note": "Hammer Strength prone row machine, hammer grip; RPE assumed at target (9). Load is total plates on both sides (corrected Dec 23 from 115 lb per side)."
 			},
 			{
 				"sets": 1,
 				"reps": 12,
-				"load": 115,
+				"load": 230,
 				"rpe": 9,
 				"variation": "wide-outer",
-				"note": "Hammer Strength prone row machine, hammer grip; load per side (machine, not comparable to DB rows); RPE assumed at target (9)."
+				"note": "Hammer Strength prone row machine, hammer grip; RPE assumed at target (9). Load is total plates on both sides (corrected Dec 23 from 115 lb per side)."
 			},
 			{
 				"sets": 1,
 				"reps": 8,
-				"load": 135,
+				"load": 270,
 				"rpe": 9,
 				"variation": "wide-outer",
-				"note": "Hammer Strength prone row machine, hammer grip; load per side (machine, not comparable to DB rows); RPE assumed at target (9)."
+				"note": "Hammer Strength prone row machine, hammer grip; RPE assumed at target (9). Load is total plates on both sides (corrected Dec 23 from 135 lb per side)."
 			}
 		]
 	},
@@ -2113,18 +2113,18 @@
 			{
 				"sets": 1,
 				"reps": 10,
-				"load": 115,
+				"load": 230,
 				"rpe": 8,
 				"variation": "neutral-inner",
-				"note": "Inner vertical neutral handles (new; Nov 17 used the very wide outer handles). Load per side."
+				"note": "Inner vertical neutral handles (new; Nov 17 used the very wide outer handles). Load is total plates on both sides (corrected Dec 23 from 115 lb per side)."
 			},
 			{
 				"sets": 2,
 				"reps": 8,
-				"load": 125,
+				"load": 250,
 				"rpe": 9,
 				"variation": "neutral-inner",
-				"note": "Load per side. Reps assumed at prescribed 8; RPE assumed at target (9)."
+				"note": "Reps assumed at prescribed 8; RPE assumed at target (9). Load is total plates on both sides (corrected Dec 23 from 125 lb per side)."
 			}
 		]
 	},
@@ -2812,10 +2812,10 @@
 			{
 				"sets": 3,
 				"reps": 10,
-				"load": 135,
+				"load": 270,
 				"rpe": 9,
 				"variation": "neutral-inner",
-				"note": "Load per side: 3 plates each side, assumed three 45 lb plates. Reps 10 per David. Sets assumed 3 as prescribed. RPE assumed at target (9); not reported. David wished he got better activation."
+				"note": "3 plates each side, assumed three 45 lb plates per side. Reps 10 per David. Sets assumed 3 as prescribed. RPE assumed at target (9); not reported. David wished he got better activation. Load is total plates on both sides (corrected Dec 23 from 135 lb per side)."
 			}
 		]
 	},
