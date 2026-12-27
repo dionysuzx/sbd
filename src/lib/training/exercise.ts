@@ -124,7 +124,7 @@ export const exercises: { readonly [Id in ExerciseId]: Exercise & { readonly id:
 	]),
 	deadlift: mainLift('deadlift', 'Deadlift', [
 		{ id: 'conventional', label: 'Conventional' },
-		{ id: 'paused', label: 'Paused' },
+		{ id: 'paused', label: 'Conventional paused' },
 		{ id: 'sumo', label: 'Sumo' }
 	]),
 	'rfe-lunge': accessory('rfe-lunge', 'RFE lunge', {
