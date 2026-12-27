@@ -1,6 +1,12 @@
 import { formatLongDate } from '#lib/calendar-date.js';
 import { formatPounds } from '#lib/mass.js';
-import { loadKindOf, measureOf, type Exercise } from './exercise.js';
+import {
+	loadKindOf,
+	measureOf,
+	variationIndex,
+	type Exercise,
+	type Variation
+} from './exercise.js';
 import {
 	describeLoad,
 	describeVolume,
@@ -53,22 +59,38 @@ function workingSets(session: Session): readonly SetGroup[] {
 	});
 }
 
+type TrendLine = {
+	readonly count: Count;
+	readonly variation: Variation | undefined;
+	readonly points: ProgressPoint[];
+};
+
 export function progressSeries(exercise: Exercise, sessions: readonly Session[]): ProgressSeries[] {
-	const byCount = new Map<Count, ProgressPoint[]>();
+	const lines = new Map<string, TrendLine>();
 	const chronological = sessions.toSorted((a, b) => a.date.localeCompare(b.date));
 	for (const session of chronological) {
-		const groupsByCount = Map.groupBy(workingSets(session), (group) => group.effort.count);
-		for (const [count, groups] of groupsByCount) {
+		const groupsByTrend = Map.groupBy(workingSets(session), (group) =>
+			JSON.stringify([group.effort.count, group.variation?.id])
+		);
+		for (const [key, groups] of groupsByTrend) {
 			const top = heaviest(groups);
-			const points = byCount.get(count) ?? [];
-			points.push({ session, value: progressValue(top), top, groups });
-			byCount.set(count, points);
+			const line = lines.get(key) ?? {
+				count: top.effort.count,
+				variation: top.variation,
+				points: []
+			};
+			line.points.push({ session, value: progressValue(top), top, groups });
+			lines.set(key, line);
 		}
 	}
 	const unit = measureOf(exercise) === 'seconds' ? 'sec' : 'reps';
-	return [...byCount]
-		.sort(([a], [b]) => a - b)
-		.map(([count, points]) => ({ count, label: `${count} ${unit}`, points }));
+	return [...lines.values()]
+		.toSorted(
+			(a, b) =>
+				a.count - b.count ||
+				variationIndex(exercise, a.variation) - variationIndex(exercise, b.variation)
+		)
+		.map(({ count, points }) => ({ count, label: `${count} ${unit}`, points }));
 }
 
 export function headlineSet(session: Session): SetGroup {

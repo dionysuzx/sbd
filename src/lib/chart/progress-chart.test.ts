@@ -126,20 +126,19 @@ describe('progress chart markers', () => {
 
 	it('gives circle and triangle markers the same unselected area', () => {
 		const datasets = datasetRadii(chartOf(curls));
-		expect(datasets).toHaveLength(1);
-		expect(datasets[0].styles).toEqual(['circle', 'triangle']);
-		expect(datasets[0].radii[0]).toBe(5);
-		expect(datasets[0].radii[1]).toBeCloseTo(chartRadiusFor('triangle', 5));
+		expect(datasets.map(({ styles }) => styles)).toEqual([['circle'], ['triangle']]);
+		expect(datasets[0].radii).toEqual([5]);
+		expect(datasets[1].radii[0]).toBeCloseTo(chartRadiusFor('triangle', 5));
 	});
 
 	it('applies equal-area sizing to selected and hover triangle markers', () => {
 		const highlighted = curls[1].setGroups[0];
 		const datasets = datasetRadii(chartOf(curls, highlighted));
-		expect(datasets[0].styles).toEqual(['circle', 'triangle']);
-		expect(datasets[0].radii[0]).toBe(5);
-		expect(datasets[0].radii[1]).toBeCloseTo(chartRadiusFor('triangle', 7));
+		expect(datasets.map(({ styles }) => styles)).toEqual([['circle'], ['triangle']]);
+		expect(datasets[0].radii).toEqual([5]);
+		expect(datasets[1].radii[0]).toBeCloseTo(chartRadiusFor('triangle', 7));
 		expect(datasets[0].hoverRadii[0]).toBeCloseTo(chartRadiusFor('circle', 7));
-		expect(datasets[0].hoverRadii[1]).toBeCloseTo(chartRadiusFor('triangle', 9));
+		expect(datasets[1].hoverRadii[0]).toBeCloseTo(chartRadiusFor('triangle', 9));
 	});
 
 	it('enlarges only the selected marker and grows further on hover', () => {
@@ -171,6 +170,15 @@ describe('progress chart colors', () => {
 			'8 reps': plateColors[1],
 			'12 reps': plateColors[2]
 		});
+	});
+
+	it('gives variations that share a rep count the same rep-count color', () => {
+		const datasets = chartOf(curls).data.datasets;
+		expect(datasets.map((dataset) => dataset.label)).toEqual(['12 reps', '12 reps']);
+		expect(datasets.map((dataset) => dataset.borderColor)).toEqual([
+			plateColors[0],
+			plateColors[0]
+		]);
 	});
 
 	it('paints yellow with the same stroke treatment as the other plate colors', () => {

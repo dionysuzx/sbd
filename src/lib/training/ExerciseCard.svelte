@@ -28,8 +28,9 @@
 	const series = $derived(progressSeries(exercise, sessions));
 	const colors = $derived(plateColorsForCounts(series.map(({ count }) => count)));
 
+	// One line per rep count, even when that count is split into a series per variation.
 	const repEntries = $derived(
-		series.map(({ label, count }): LegendEntry => ({
+		[...Map.groupBy(series, ({ count }) => count)].map(([count, [{ label }]]): LegendEntry => ({
 			kind: 'line',
 			label,
 			color: colors.get(count)!

@@ -73,6 +73,36 @@ const pallof = TrainingLog.parse([
 		setGroups: [{ sets: 3, reps: 10, load: 30 }]
 	}
 ]);
+const deadlifts = TrainingLog.parse([
+	{
+		date: '2026-11-14',
+		exercise: 'deadlift',
+		source: 'trainer-log',
+		setGroups: [{ sets: 3, reps: 3, load: 300, variation: 'conventional' }]
+	},
+	{
+		date: '2026-11-21',
+		exercise: 'deadlift',
+		source: 'trainer-log',
+		setGroups: [
+			{ sets: 3, reps: 2, load: 319.5, variation: 'conventional' },
+			{ sets: 2, reps: 3, load: 242.5, variation: 'paused' }
+		]
+	},
+	{
+		date: '2026-11-28',
+		exercise: 'deadlift',
+		source: 'trainer-log',
+		setGroups: [{ sets: 3, reps: 3, load: 305, variation: 'conventional' }]
+	},
+	{
+		date: '2026-12-26',
+		exercise: 'deadlift',
+		source: 'trainer-log',
+		setGroups: [{ sets: 3, reps: 3, load: 264.5, variation: 'sumo' }]
+	}
+]);
+
 describe('progressSeries', () => {
 	it('plots the heaviest working set per day, one series per rep count', () => {
 		const series = progressSeries(exercises.bench, bench);
@@ -82,16 +112,43 @@ describe('progressSeries', () => {
 		]);
 	});
 
+	it('connects same-variation points in the same rep range with one trend line', () => {
+		const series = progressSeries(exercises.deadlift, deadlifts);
+		const conventionalTriples = series.find(
+			({ count, points }) =>
+				count === 3 && points.every((point) => point.top.variation?.id === 'conventional')
+		);
+		expect(conventionalTriples?.points.map((point) => point.value)).toEqual([300, 305]);
+	});
+
+	it('does not connect different variations in the same rep range with one trend line', () => {
+		const triples = progressSeries(exercises.deadlift, deadlifts).filter(
+			({ count }) => count === 3
+		);
+		expect(triples.map(({ points }) => points.map((point) => point.top.variation?.id))).toEqual([
+			['conventional', 'conventional'],
+			['paused'],
+			['sumo']
+		]);
+		for (const { points } of triples) {
+			expect(new Set(points.map((point) => point.top.variation?.id)).size).toBe(1);
+		}
+	});
+
 	it('leaves warm-ups off the chart', () => {
 		expect(progressSeries(exercises['hamstring-curl'], hamstringWarmup)).toEqual([]);
 	});
 
-	it('plots seated and lying hamstring curls on the same series', () => {
+	it('keeps seated and lying hamstring curls in separate series at the same rep count', () => {
 		const series = progressSeries(exercises['hamstring-curl'], hamstringCurls);
 		expect(series.map(({ label, points }) => [label, points.map((point) => point.value)])).toEqual([
-			['12 reps', [90, 45]]
+			['12 reps', [90]],
+			['12 reps', [45]]
 		]);
-		expect(series[0].points.map((point) => point.top.variation?.id)).toEqual(['seated', 'lying']);
+		expect(series.map(({ points }) => points.map((point) => point.top.variation?.id))).toEqual([
+			['seated'],
+			['lying']
+		]);
 	});
 
 	it('plots cable Pallof presses by weight and leaves the band session off the chart', () => {
