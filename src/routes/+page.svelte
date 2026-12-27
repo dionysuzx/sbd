@@ -4,7 +4,6 @@
 	import BodyweightOverview from '#lib/bodyweight/BodyweightOverview.svelte';
 	import { timelineFrom } from '#lib/chart/timeline.js';
 	import Collapsible from '#lib/Collapsible.svelte';
-	import MeetCountdown from '#lib/competition/MeetCountdown.svelte';
 	import WeekPlan from '#lib/plan/WeekPlan.svelte';
 	import { currentBlock } from '#lib/plan/training-week.js';
 	import { isCharted } from '#lib/program.js';
@@ -88,7 +87,6 @@
 
 <main>
 	<h1>{title}</h1>
-	<MeetCountdown meet={program.meet} {today} />
 
 	<Collapsible title="Workout">
 		{#if block}

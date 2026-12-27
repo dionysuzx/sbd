@@ -11,9 +11,7 @@ export const ProgramFile = z
 		therapyStart: z.strictObject({ date: CalendarDate, label: z.string().min(1) }),
 		meet: z.strictObject({
 			name: z.string().min(1),
-			date: CalendarDate,
-			url: z.url(),
-			result: z.string().min(1).optional()
+			date: CalendarDate
 		}),
 		weightClasses: z.strictObject({ target: Kilograms, next: Kilograms }),
 		currentAccessories: z
