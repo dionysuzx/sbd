@@ -38,21 +38,15 @@ describe('squat', () => {
 describe('deadlift', () => {
 	const deadlift = exercises.deadlift;
 
-	it('is one exercise with conventional, paused, and sumo variations', () => {
-		expect(deadlift.variations.map((variation) => variation.id)).toEqual([
-			'conventional',
-			'paused',
-			'sumo'
-		]);
+	it('is one exercise with conventional and sumo variations', () => {
+		expect(deadlift.variations.map((variation) => variation.id)).toEqual(['conventional', 'sumo']);
 	});
 
-	it('uses a circle for conventional and a triangle for paused', () => {
+	it('uses a circle for conventional and a triangle for sumo', () => {
 		expect(markerShape(variationIndex(deadlift, findVariation(deadlift, 'conventional')))).toBe(
 			'circle'
 		);
-		expect(markerShape(variationIndex(deadlift, findVariation(deadlift, 'paused')))).toBe(
-			'triangle'
-		);
+		expect(markerShape(variationIndex(deadlift, findVariation(deadlift, 'sumo')))).toBe('triangle');
 	});
 });
 
