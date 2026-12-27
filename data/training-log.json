@@ -406,7 +406,7 @@
 				"reps": 10,
 				"load": 60,
 				"variation": "dumbbells",
-				"note": "Set 2 confirmed: 60 × 10 (hard). Set 1 not reported. Set 3 dropped to 55 (reps not reported), so only the confirmed set is plotted."
+				"note": "Set 2 confirmed: 60 \u00d7 10 (hard). Set 1 not reported. Set 3 dropped to 55 (reps not reported), so only the confirmed set is plotted."
 			}
 		]
 	},
@@ -1398,7 +1398,7 @@
 				"reps": 12,
 				"load": 60,
 				"variation": "dumbbells",
-				"note": "60 lb dumbbells, 30-degree bench. Sets 1–2 of 12, all clean. RPE not reported."
+				"note": "60 lb dumbbells, 30-degree bench. Sets 1\u20132 of 12, all clean. RPE not reported."
 			},
 			{
 				"sets": 1,
@@ -1463,7 +1463,7 @@
 				"load": 295,
 				"rpe": 7,
 				"variation": "low-bar-belted",
-				"note": "RPE 6.5–7 (logged as 7). Different gym, 45 lb bar, lb plates. Low-bar bothering wrists."
+				"note": "RPE 6.5\u20137 (logged as 7). Different gym, 45 lb bar, lb plates. Low-bar bothering wrists."
 			},
 			{
 				"sets": 1,
@@ -1583,7 +1583,7 @@
 				"load": 225,
 				"rpe": 8,
 				"variation": "paused",
-				"note": "Sets 1–3 of the 4x5 @ 225. Sets 2–3 RPE 8 per David. 205 warm-up single flew (not logged). After PT."
+				"note": "Sets 1\u20133 of the 4x5 @ 225. Sets 2\u20133 RPE 8 per David. 205 warm-up single flew (not logged). After PT."
 			},
 			{
 				"sets": 1,
@@ -2035,7 +2035,7 @@
 				"load": 230,
 				"rpe": 8.5,
 				"variation": "paused",
-				"note": "Session ~2h15m (estimated from chat timestamps ~6:10–8:25 PM ET; David didn't time it). Pinky on rings grip. Tired and subpar nutrition that day."
+				"note": "Session ~2h15m (estimated from chat timestamps ~6:10\u20138:25 PM ET; David didn't time it). Pinky on rings grip. Tired and subpar nutrition that day."
 			},
 			{
 				"sets": 1,
@@ -2080,7 +2080,7 @@
 				"reps": 5,
 				"load": 135,
 				"rpe": 9,
-				"note": "Sets 2–3. RPE assumed at target (9)."
+				"note": "Sets 2\u20133. RPE assumed at target (9)."
 			}
 		]
 	},
@@ -2758,7 +2758,7 @@
 				"load": 225,
 				"rpe": 7,
 				"variation": "ring-finger-wider-grip",
-				"note": "Comp standard. Ring finger on the smooth ring (previously pinky). David felt much more chest involvement. David reported RPE 6.5–7; logged as 7. Sets/reps assumed 4×5 as prescribed. Undershot; planned to push next time. Session duration and rest times not reported."
+				"note": "Comp standard. Ring finger on the smooth ring (previously pinky). David felt much more chest involvement. David reported RPE 6.5\u20137; logged as 7. Sets/reps assumed 4\u00d75 as prescribed. Undershot; planned to push next time. Session duration and rest times not reported."
 			}
 		]
 	},
@@ -2865,6 +2865,21 @@
 				"load": 20,
 				"rpe": 9,
 				"note": "Reps assumed 20 as prescribed; RPE assumed at target (9). Super slow control; 20 lb was perfect. Hold 20 next time with emphasis on perfect form."
+			}
+		]
+	},
+	{
+		"date": "2026-12-26",
+		"exercise": "deadlift",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 3,
+				"load": 264.5,
+				"rpe": 5.5,
+				"variation": "sumo",
+				"note": "120 kg (two red plates per side). First session back to sumo per Sina's 'go light' guidance. Belted, hook grip with ring finger straddling the smooth/knurling border (pinky on knurling). Knee felt fine. RPE assumed at light target (5-6); not reported."
 			}
 		]
 	}

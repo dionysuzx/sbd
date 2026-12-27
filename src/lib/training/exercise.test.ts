@@ -38,10 +38,11 @@ describe('squat', () => {
 describe('deadlift', () => {
 	const deadlift = exercises.deadlift;
 
-	it('is one exercise with conventional and paused variations', () => {
+	it('is one exercise with conventional, paused, and sumo variations', () => {
 		expect(deadlift.variations.map((variation) => variation.id)).toEqual([
 			'conventional',
-			'paused'
+			'paused',
+			'sumo'
 		]);
 	});
 
