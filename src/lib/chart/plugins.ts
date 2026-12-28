@@ -1,6 +1,6 @@
 import type { Chart, ChartType, Plugin, PointElement } from 'chart.js';
 import { dodgeOffsets } from './dodge.js';
-import { milestoneColors } from './palette.js';
+import { glideColor, milestoneColors } from './palette.js';
 import type { StrokeScale } from './stroke-scale.js';
 
 export type MilestoneMarkerOptions = {
@@ -9,6 +9,21 @@ export type MilestoneMarkerOptions = {
 	readonly scale: StrokeScale;
 	readonly font: string;
 	readonly labelAlign?: 'left' | 'right';
+};
+
+export type GlideCorridorOptions = {
+	readonly from: { readonly x: number; readonly pounds: number };
+	readonly to: { readonly x: number; readonly pounds: number };
+	readonly bufferPounds: number;
+	readonly fill: string;
+};
+
+export type GoalMarkerOptions = {
+	readonly x: number;
+	readonly pounds: number;
+	readonly label: string;
+	readonly scale: StrokeScale;
+	readonly font: string;
 };
 
 export type ReferenceLine = {
@@ -24,21 +39,12 @@ export type ReferenceLinesOptions = {
 	readonly font: string;
 };
 
-export type TargetBandOptions = {
-	readonly yMin: number;
-	readonly yMax: number;
-	readonly label: string;
-	readonly fill: string;
-	readonly labelColor: string;
-	readonly scale: StrokeScale;
-	readonly font: string;
-};
-
 declare module 'chart.js' {
 	interface PluginOptionsByType<TType extends ChartType> {
 		milestoneMarker?: MilestoneMarkerOptions | false;
 		referenceLines?: ReferenceLinesOptions | false;
-		targetBand?: TargetBandOptions | false;
+		glideCorridor?: GlideCorridorOptions | false;
+		goalMarker?: GoalMarkerOptions | false;
 	}
 }
 
@@ -130,31 +136,58 @@ export const referenceLines: Plugin<'line'> = {
 	}
 };
 
-export const targetBand: Plugin<'line'> = {
-	id: 'targetBand',
-	beforeDatasetsDraw(chart, _, options: TargetBandOptions) {
-		if (typeof options?.yMin !== 'number' || typeof options?.yMax !== 'number') return;
+export const glideCorridor: Plugin<'line'> = {
+	id: 'glideCorridor',
+	beforeDatasetsDraw(chart, _, options: GlideCorridorOptions) {
 		const { chartArea: area, ctx } = chart;
-		const yHigh = chart.scales.y.getPixelForValue(options.yMax);
-		const yLow = chart.scales.y.getPixelForValue(options.yMin);
-		const top = Math.max(area.top, Math.min(yHigh, yLow));
-		const bottom = Math.min(area.bottom, Math.max(yHigh, yLow));
-		if (bottom <= top) return;
+		const { from, to, bufferPounds } = options;
+		if (to.x <= from.x) return;
+		const px = (x: number) => chart.scales.x.getPixelForValue(x);
+		const py = (y: number) => chart.scales.y.getPixelForValue(y);
 		ctx.save();
+		ctx.beginPath();
+		ctx.rect(area.left, area.top, area.right - area.left, area.bottom - area.top);
+		ctx.clip();
 		ctx.fillStyle = options.fill;
-		ctx.fillRect(area.left, top, area.right - area.left, bottom - top);
-		ctx.font = `600 ${options.scale.labelFont}px ${options.font}`;
-		ctx.fillStyle = options.labelColor;
-		ctx.textAlign = 'left';
-		const labelHeight = options.scale.labelFont;
-		const bandHeight = bottom - top;
-		if (bandHeight > labelHeight + 6) {
-			ctx.textBaseline = 'bottom';
-			ctx.fillText(options.label, area.left + 4, bottom - 2);
-		} else {
-			ctx.textBaseline = 'bottom';
-			ctx.fillText(options.label, area.left + 4, top - 2);
-		}
+		ctx.beginPath();
+		ctx.moveTo(px(from.x), py(from.pounds + bufferPounds));
+		ctx.lineTo(px(to.x), py(to.pounds + bufferPounds));
+		ctx.lineTo(px(to.x), py(to.pounds - bufferPounds));
+		ctx.lineTo(px(from.x), py(from.pounds - bufferPounds));
+		ctx.closePath();
+		ctx.fill();
+		ctx.restore();
+	}
+};
+
+export const goalMarker: Plugin<'line'> = {
+	id: 'goalMarker',
+	afterDatasetsDraw(chart, _, options: GoalMarkerOptions) {
+		const { chartArea: area, ctx } = chart;
+		const x = chart.scales.x.getPixelForValue(options.x);
+		const y = chart.scales.y.getPixelForValue(options.pounds);
+		if (x < area.left || x > area.right || y < area.top || y > area.bottom) return;
+		const { scale } = options;
+		ctx.save();
+		ctx.strokeStyle = glideColor;
+		ctx.lineWidth = scale.markerLine;
+		ctx.setLineDash([3, 3]);
+		ctx.beginPath();
+		ctx.moveTo(x, y);
+		ctx.lineTo(x, area.bottom);
+		ctx.stroke();
+		ctx.setLineDash([]);
+		ctx.beginPath();
+		ctx.arc(x, y, 5 * scale.point, 0, Math.PI * 2);
+		ctx.fillStyle = '#ffffff';
+		ctx.fill();
+		ctx.lineWidth = Math.max(2, scale.markerLine);
+		ctx.stroke();
+		ctx.font = `600 ${scale.labelFont}px ${options.font}`;
+		ctx.fillStyle = glideColor;
+		ctx.textAlign = 'right';
+		ctx.textBaseline = 'bottom';
+		ctx.fillText(options.label, Math.min(x, area.right) - 8, y - 6);
 		ctx.restore();
 	}
 };

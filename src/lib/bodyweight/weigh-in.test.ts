@@ -1,34 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { dayNumber, type CalendarDate } from '#lib/calendar-date.js';
 import { WeighIns } from '#lib/data-files/weigh-ins.js';
-import {
-	averageInTrailingWeek,
-	bodyweightChartDomain,
-	describeTargetStatus,
-	summarizeBodyweight
-} from './weigh-in.js';
+import type { BodyweightGoal } from './glide-path.js';
+import { averageInTrailingWeek, bodyweightChartDomain, summarizeBodyweight } from './weigh-in.js';
 
-const meetDate = '2026-12-12' as CalendarDate;
-const floorPounds = 205;
-const bandCeilingPounds = 207;
+const goal: BodyweightGoal = {
+	meet: { name: 'Summer Slamdown', date: '2027-08-14' as CalendarDate },
+	glideStart: { date: '2026-12-28' as CalendarDate, pounds: 207 },
+	targetPounds: 223,
+	bufferPounds: 2
+};
 
-describe('describeTargetStatus', () => {
-	it('says how far the latest weigh-in is below the floor', () => {
-		expect(describeTargetStatus(202.2, floorPounds)).toBe(
-			'2.8 lb below the 205.0 lb weigh-in target'
-		);
-	});
+const day = (date: string) => dayNumber(date as CalendarDate);
 
-	it('says how far the latest weigh-in is above the floor', () => {
-		expect(describeTargetStatus(205.6, floorPounds)).toBe(
-			'0.6 lb above the 205.0 lb weigh-in target'
-		);
-	});
-
-	it('notes when the latest weigh-in is exactly at the floor', () => {
-		expect(describeTargetStatus(205, floorPounds)).toBe('at the 205.0 lb weigh-in target');
-	});
-});
+const history = WeighIns.parse([
+	{ date: '2026-11-11', pounds: 199.1 },
+	{ date: '2026-11-28', pounds: 202.2 },
+	{ date: '2026-12-28', pounds: 207.8 }
+]);
 
 describe('averageInTrailingWeek', () => {
 	it('averages weigh-ins in the seven calendar days ending on the given date', () => {
@@ -43,92 +32,57 @@ describe('averageInTrailingWeek', () => {
 });
 
 describe('summarizeBodyweight', () => {
-	it('reports the latest weigh-in, trailing seven-day average, and target status', () => {
+	it('reports the latest weigh-in and trailing seven-day average', () => {
 		const weighIns = WeighIns.parse([
 			{ date: '2026-11-20', pounds: 203.5 },
 			{ date: '2026-11-23', pounds: 201.9 },
 			{ date: '2026-11-28', pounds: 202.2 }
 		]);
-		const summary = summarizeBodyweight(weighIns, floorPounds);
+		const summary = summarizeBodyweight(weighIns);
 		expect(summary?.latest.pounds).toBe(202.2);
 		expect(summary?.sevenDayAverage).toBeCloseTo(202.05);
-		expect(summary?.targetStatus).toBe('2.8 lb below the 205.0 lb weigh-in target');
 	});
 
 	it('has nothing to summarize without weigh-ins', () => {
-		expect(summarizeBodyweight([], floorPounds)).toBeUndefined();
+		expect(summarizeBodyweight([])).toBeUndefined();
 	});
 });
 
 describe('bodyweightChartDomain', () => {
-	it('spans the x axis from the first weigh-in to meet day, with a short pad', () => {
-		const domain = bodyweightChartDomain({
-			weighIns: WeighIns.parse([
-				{ date: '2026-11-11', pounds: 199.1 },
-				{ date: '2026-11-28', pounds: 202.2 }
-			]),
-			meetDate,
-			floorPounds,
-			bandCeilingPounds
-		});
-		expect(domain).toMatchObject({
-			xMin: dayNumber('2026-11-11' as CalendarDate) - 1,
-			xMax: dayNumber(meetDate) + 2
-		});
+	it('runs the full range from the first weigh-in through the goal meet', () => {
+		const domain = bodyweightChartDomain({ weighIns: history, goal, range: 'full' });
+		expect(domain).toMatchObject({ xMin: day('2026-11-11') - 1, xMax: day('2027-08-14') + 2 });
 	});
 
-	it('fits the y axis around the weigh-ins and the 205–207 lb target band', () => {
-		const domain = bodyweightChartDomain({
-			weighIns: WeighIns.parse([
-				{ date: '2026-11-15', pounds: 198.2 },
-				{ date: '2026-11-26', pounds: 205.6 }
-			]),
-			meetDate,
-			floorPounds,
-			bandCeilingPounds
-		});
-		expect(domain).toMatchObject({ yMin: 196, yMax: 210 });
+	it('keeps the 223 lb goal and its buffer in view on the full range', () => {
+		const domain = bodyweightChartDomain({ weighIns: history, goal, range: 'full' });
+		expect(domain?.yMax).toBeGreaterThanOrEqual(225);
+		expect(domain?.yMin).toBeLessThanOrEqual(197);
 	});
 
-	it('keeps the 205 lb floor in view when every weigh-in is heavier than the band', () => {
-		const domain = bodyweightChartDomain({
-			weighIns: WeighIns.parse([
-				{ date: '2026-11-11', pounds: 210 },
-				{ date: '2026-11-12', pounds: 212 }
-			]),
-			meetDate,
-			floorPounds,
-			bandCeilingPounds
-		});
-		expect(domain).toMatchObject({ yMin: 202, yMax: 214 });
+	it('zooms the recent range onto the latest weigh-ins and the next stretch of the glide', () => {
+		const domain = bodyweightChartDomain({ weighIns: history, goal, range: 'recent' });
+		expect(domain).toMatchObject({ xMin: day('2026-11-11') - 1, xMax: day('2027-02-08') + 2 });
 	});
 
-	it('keeps the 207 lb band ceiling in view when every weigh-in is lighter', () => {
-		const domain = bodyweightChartDomain({
-			weighIns: WeighIns.parse([
-				{ date: '2026-11-11', pounds: 190 },
-				{ date: '2026-11-12', pounds: 192 }
-			]),
-			meetDate,
-			floorPounds,
-			bandCeilingPounds
-		});
-		expect(domain).toMatchObject({ yMin: 188, yMax: 210 });
+	it('slides the recent window forward as newer weigh-ins arrive', () => {
+		const later = WeighIns.parse([...history, { date: '2027-04-01', pounds: 214 }]);
+		const domain = bodyweightChartDomain({ weighIns: later, goal, range: 'recent' });
+		expect(domain).toMatchObject({ xMin: day('2027-02-04') - 1, xMax: day('2027-05-13') + 2 });
 	});
 
-	it('extends the x axis to later weigh-ins if they fall after the meet', () => {
-		const domain = bodyweightChartDomain({
-			weighIns: WeighIns.parse([{ date: '2026-12-14', pounds: 206 }]),
-			meetDate,
-			floorPounds,
-			bandCeilingPounds
-		});
-		expect(domain?.xMax).toBe(dayNumber('2026-12-14' as CalendarDate) + 2);
+	it('keeps the recent range zoomed in vertically instead of stretching to 223 lb', () => {
+		const domain = bodyweightChartDomain({ weighIns: history, goal, range: 'recent' });
+		expect(domain?.yMax).toBeLessThan(220);
+	});
+
+	it('stops the recent range at the goal meet', () => {
+		const near = WeighIns.parse([...history, { date: '2027-08-01', pounds: 222 }]);
+		const domain = bodyweightChartDomain({ weighIns: near, goal, range: 'recent' });
+		expect(domain?.xMax).toBe(day('2027-08-14') + 2);
 	});
 
 	it('has no domain without weigh-ins', () => {
-		expect(
-			bodyweightChartDomain({ weighIns: [], meetDate, floorPounds, bandCeilingPounds })
-		).toBeUndefined();
+		expect(bodyweightChartDomain({ weighIns: [], goal, range: 'full' })).toBeUndefined();
 	});
 });

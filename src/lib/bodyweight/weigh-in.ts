@@ -1,13 +1,19 @@
 import { dayNumber, type CalendarDate } from '#lib/calendar-date.js';
-import { formatPounds, type Pounds } from '#lib/mass.js';
+import type { Pounds } from '#lib/mass.js';
+import { glideSegment, type BodyweightGoal } from './glide-path.js';
 
 export type WeighIn = { readonly date: CalendarDate; readonly pounds: Pounds };
 
-export const targetBandWidthPounds = 2;
 const domainYPadPounds = 2;
 const domainXPadStartDays = 1;
 const domainXPadEndDays = 2;
 const trailingWeekDays = 6;
+
+/** Recent shows the latest stretch of weigh-ins plus the next stretch of the glide path. */
+export const chartRanges = ['recent', 'full'] as const;
+export type ChartRange = (typeof chartRanges)[number];
+const recentLookbackDays = 56;
+const recentLookaheadDays = 42;
 
 export type BodyweightChartDomain = {
 	readonly xMin: number;
@@ -19,7 +25,6 @@ export type BodyweightChartDomain = {
 export type BodyweightSummary = {
 	readonly latest: WeighIn;
 	readonly sevenDayAverage: number;
-	readonly targetStatus: string;
 };
 
 export function averageInTrailingWeek(
@@ -44,45 +49,47 @@ export function rollingSevenDayAverages(
 	});
 }
 
-export function describeTargetStatus(latestPounds: number, floorPounds: number): string {
-	const delta = Math.round((latestPounds - floorPounds) * 10) / 10;
-	const floor = `${floorPounds.toFixed(1)} lb weigh-in target`;
-	if (delta === 0) return `at the ${floor}`;
-	if (delta < 0) return `${formatPounds(-delta)} lb below the ${floor}`;
-	return `${formatPounds(delta)} lb above the ${floor}`;
-}
-
-export function summarizeBodyweight(
-	weighIns: readonly WeighIn[],
-	floorPounds: number
-): BodyweightSummary | undefined {
+export function summarizeBodyweight(weighIns: readonly WeighIn[]): BodyweightSummary | undefined {
 	const latest = chronologicalWeighIns(weighIns).at(-1);
 	if (!latest) return undefined;
 	const sevenDayAverage = averageInTrailingWeek(weighIns, latest.date);
 	if (sevenDayAverage === undefined) return undefined;
-	return {
-		latest,
-		sevenDayAverage,
-		targetStatus: describeTargetStatus(latest.pounds, floorPounds)
-	};
+	return { latest, sevenDayAverage };
 }
 
 export function bodyweightChartDomain(input: {
 	readonly weighIns: readonly WeighIn[];
-	readonly meetDate: CalendarDate;
-	readonly floorPounds: number;
-	readonly bandCeilingPounds: number;
+	readonly goal: BodyweightGoal;
+	readonly range: ChartRange;
 }): BodyweightChartDomain | undefined {
 	const chronological = chronologicalWeighIns(input.weighIns);
 	const first = chronological[0];
 	const last = chronological.at(-1);
 	if (!first || !last) return undefined;
-	const pounds = chronological.map((weighIn) => weighIn.pounds);
+	const { goal, range } = input;
+	const firstDay = dayNumber(first.date);
+	const lastDay = dayNumber(last.date);
+	const runwayEnd = Math.max(dayNumber(goal.meet.date), lastDay);
+
+	const windowStart =
+		range === 'recent' ? Math.max(firstDay, lastDay - recentLookbackDays) : firstDay;
+	const windowEnd =
+		range === 'recent' ? Math.min(runwayEnd, lastDay + recentLookaheadDays) : runwayEnd;
+	const xMin = windowStart - domainXPadStartDays;
+	const xMax = windowEnd + domainXPadEndDays;
+
+	const visible = chronological
+		.filter((weighIn) => dayNumber(weighIn.date) >= windowStart)
+		.map((weighIn) => weighIn.pounds);
+	const glide = glideSegment(goal, xMin, xMax).map((point) => point.pounds);
+	const target = range === 'full' ? [goal.targetPounds] : [];
+	const lows = [...visible, ...glide.map((pounds) => pounds - goal.bufferPounds), ...target];
+	const highs = [...visible, ...glide.map((pounds) => pounds + goal.bufferPounds), ...target];
 	return {
-		xMin: dayNumber(first.date) - domainXPadStartDays,
-		xMax: Math.max(dayNumber(input.meetDate), dayNumber(last.date)) + domainXPadEndDays,
-		yMin: evenFloor(Math.min(...pounds, input.floorPounds) - domainYPadPounds),
-		yMax: evenCeil(Math.max(...pounds, input.bandCeilingPounds) + domainYPadPounds)
+		xMin,
+		xMax,
+		yMin: evenFloor(Math.min(...lows) - domainYPadPounds),
+		yMax: evenCeil(Math.max(...highs) + domainYPadPounds)
 	};
 }
 

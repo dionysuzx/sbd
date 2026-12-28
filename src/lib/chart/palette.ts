@@ -8,11 +8,8 @@ const fallbackPlateColors = ['#4B5563', '#374151', '#57534E'] as const;
 
 export const bodyweightColor = '#0072B2';
 export const bodyweightAverageColor = '#D55E00';
-
-export const targetBandColors = {
-	fill: 'rgba(180, 83, 9, 0.16)',
-	label: '#b45309'
-} as const;
+export const glideColor = '#6D28D9';
+export const glideCorridorFill = 'rgba(109, 40, 217, 0.10)';
 
 export const plateColorAt = (rank: number): string =>
 	rank < plateColors.length

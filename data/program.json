@@ -1,7 +1,13 @@
 {
 	"therapyStart": { "date": "2026-09-16", "label": "Started PT with Sina" },
 	"meet": { "name": "King Prime Classic", "date": "2026-12-12" },
-	"weightClasses": { "target": 93, "next": 105 },
+	"weightClasses": { "next": 105 },
+	"bodyweightGoal": {
+		"meet": { "name": "Summer Slamdown", "date": "2027-08-14" },
+		"glideStart": { "date": "2026-12-28", "pounds": 207 },
+		"targetPounds": 223,
+		"bufferPounds": 2
+	},
 	"currentAccessories": [
 		"rfe-lunge",
 		"leg-press",
