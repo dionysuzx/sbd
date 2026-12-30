@@ -2883,6 +2883,36 @@
 		]
 	},
 	{
+		"date": "2026-12-19",
+		"exercise": "squat",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 3,
+				"load": 275.5,
+				"rpe": 6.5,
+				"variation": "paused",
+				"note": "125 kg (red 25 + red 25 + black 2.5 kg per side; gym bar, no collars). Paused, belted, no wrist wraps. David asked for the day's rundown (sets, reps, and exercises) that afternoon. Assumed as prescribed. RPE assumed at target (6\u20137), logged as 6.5."
+			}
+		]
+	},
+	{
+		"date": "2026-12-19",
+		"exercise": "bench",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 3,
+				"load": 231.5,
+				"rpe": 6.5,
+				"variation": "paused",
+				"note": "105 kg (red 25 + yellow 15 + black 2.5 kg per side; gym bar, no collars). Comp standard with a long, deliberate pause. David asked for the day's rundown (sets, reps, and exercises) that afternoon. Assumed as prescribed. RPE assumed at target (6\u20137), logged as 6.5."
+			}
+		]
+	},
+	{
 		"date": "2026-12-21",
 		"exercise": "squat",
 		"source": "trainer-log",
