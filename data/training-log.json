@@ -2704,6 +2704,60 @@
 		]
 	},
 	{
+		"date": "2026-12-09",
+		"exercise": "squat",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 303,
+				"rpe": 6,
+				"variation": "low-bar-belted",
+				"note": "Sina meet-week rehearsal (Wednesday of Test Week 2 days); David saw Sina at the gym that day. Assumed done as prescribed; RPE assumed at target (6). 137.5 kg (red, red, white, black, chrome per side). Wrist wraps on, unpaused like meet day."
+			},
+			{
+				"sets": 2,
+				"reps": 3,
+				"load": 286.5,
+				"rpe": 6,
+				"variation": "low-bar-belted",
+				"note": "Sina meet-week rehearsal (Wednesday of Test Week 2 days); David saw Sina at the gym that day. Assumed done as prescribed; RPE assumed at target (about 6). 130 kg (red, red, white per side). Belted, no wraps."
+			}
+		]
+	},
+	{
+		"date": "2026-12-09",
+		"exercise": "bench",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 242.5,
+				"rpe": 6,
+				"variation": "paused",
+				"note": "Sina meet-week rehearsal (Wednesday of Test Week 2 days); David saw Sina at the gym that day. Assumed done as prescribed; RPE assumed at target (6). 110 kg pre-opener single, wrist wraps on."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 264.5,
+				"rpe": 7,
+				"variation": "paused",
+				"note": "Sina meet-week rehearsal (Wednesday of Test Week 2 days); David saw Sina at the gym that day. Assumed done as prescribed; RPE assumed at target (7). 120 kg opener single with meet commands."
+			},
+			{
+				"sets": 2,
+				"reps": 3,
+				"load": 231.5,
+				"rpe": 6,
+				"variation": "paused",
+				"note": "Sina meet-week rehearsal (Wednesday of Test Week 2 days); David saw Sina at the gym that day. Assumed done as prescribed; RPE assumed at target (about 6). 105 kg comp standard."
+			}
+		]
+	},
+	{
 		"date": "2026-12-12",
 		"exercise": "squat",
 		"source": "trainer-log",
