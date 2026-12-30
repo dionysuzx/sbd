@@ -1,10 +1,11 @@
 // IPF calibrated plates, heaviest first: 25 kg red, 20 kg blue, 15 kg yellow,
 // 10 kg green, 2.5 kg black. White 5 kg plates are skipped so series stay
-// visible on the light background. After those five, further rep counts fall
-// back to gray, then darker stone shades, then wrap.
+// visible on the light background. After those five, further rep counts use
+// distinct non-plate hues (orange, cyan, pink, violet) so neighbors never blur
+// into near-identical grays, then wrap.
 export const plateColors = ['#C8102E', '#003DA5', '#E5A800', '#00843D', '#1A1A1A'] as const;
 
-const fallbackPlateColors = ['#4B5563', '#374151', '#57534E'] as const;
+const fallbackPlateColors = ['#EA580C', '#0891B2', '#DB2777', '#7C3AED'] as const;
 
 export const bodyweightColor = '#0072B2';
 export const bodyweightAverageColor = '#D55E00';
