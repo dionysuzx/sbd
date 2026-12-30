@@ -1,3 +1,4 @@
+import { formatPounds, poundsOf } from '#lib/mass.js';
 import { formatWeekdayDate, type CalendarDate } from '#lib/calendar-date.js';
 import {
 	describeCount,
@@ -295,7 +296,7 @@ export function meetCardHtml(card: MeetCard): string {
 					return `<tr class="${opener ? 'opener' : ''}">
 						<td class="set">${escape(row.label)}</td>
 						<td class="num">${escape(row.kg === undefined ? '' : String(row.kg))}</td>
-						<td class="num">${escape(poundsOf(row.kg))}</td>
+						<td class="num">${escape(poundsColumn(row.kg))}</td>
 						<td class="time">${escape(row.minutesOut)}</td>
 						<td class="plates">${plates}</td>
 						<td class="gear">${escape(row.gear)}</td>
@@ -395,11 +396,8 @@ export function meetCardHtml(card: MeetCard): string {
 `;
 }
 
-function poundsOf(kg: Kilograms | undefined): string {
-	if (kg === undefined) return '';
-	const text = describeLoad(kg);
-	const match = text.match(/\((.+) lb\)/);
-	return match?.[1] ?? '';
+function poundsColumn(kg: Kilograms | undefined): string {
+	return kg === undefined ? '' : formatPounds(poundsOf(kg));
 }
 
 function escape(text: string): string {

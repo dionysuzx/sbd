@@ -1,6 +1,6 @@
 import type { z } from 'zod';
-import { formatPounds, type Pounds } from '#lib/mass.js';
-import { BAR_POUNDS, type Exercise, type Measure, type Variation } from './exercise.js';
+import { formatBarbellLoad, formatPounds, type Pounds } from '#lib/mass.js';
+import { isBarbellLift, type Exercise, type Measure, type Variation } from './exercise.js';
 
 export type Rpe = number & z.$brand<'Rpe'>;
 
@@ -43,8 +43,8 @@ export function describeVolume(group: SetGroup): string {
 export function describeLoad(load: Load, exercise: Exercise): string {
 	switch (load.kind) {
 		case 'weight':
-			return exercise.category === 'main-lift' && exercise.loadShown === 'plates-per-side'
-				? `${formatPounds(load.pounds)} lb (${formatPounds((load.pounds - BAR_POUNDS) / 2)}/side + ${BAR_POUNDS} bar)`
+			return isBarbellLift(exercise)
+				? formatBarbellLoad(load.pounds)
 				: `${formatPounds(load.pounds)} lb`;
 		case 'added-to-bodyweight':
 			return `Bodyweight + ${formatPounds(load.pounds)} lb`;
@@ -55,10 +55,11 @@ export function describeLoad(load: Load, exercise: Exercise): string {
 	}
 }
 
-export function abbreviateLoad(load: Load): string {
+/** Compact table cell: barbell loads kg first, everything else in lb. */
+export function abbreviateLoad(load: Load, exercise: Exercise): string {
 	switch (load.kind) {
 		case 'weight':
-			return formatPounds(load.pounds);
+			return isBarbellLift(exercise) ? formatBarbellLoad(load.pounds) : formatPounds(load.pounds);
 		case 'added-to-bodyweight':
 			return `BW + ${formatPounds(load.pounds)}`;
 		case 'bodyweight':

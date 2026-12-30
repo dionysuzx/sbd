@@ -1,6 +1,11 @@
 import { dayNumber } from '#lib/calendar-date.js';
 import type { Milestone } from '#lib/program.js';
-import { loadKindOf, variationIndex, type Exercise } from '#lib/training/exercise.js';
+import {
+	isBarbellLift,
+	loadKindOf,
+	variationIndex,
+	type Exercise
+} from '#lib/training/exercise.js';
 import { summarizePoint, type ProgressPoint, type ProgressSeries } from '#lib/training/progress.js';
 import type { SetGroup } from '#lib/training/set-group.js';
 import type { LineChartConfiguration } from './line-chart.svelte.js';
@@ -42,12 +47,14 @@ function largestMarkerExtent(scale: StrokeScale): number {
 
 function valueRange(exercise: Exercise, values: readonly number[]) {
 	const [lowest, highest] = [Math.min(...values), Math.max(...values)];
+	// Padding is about 20 lb for barbell lifts (shown in kg) and 10 lb for accessories.
 	if (exercise.category === 'main-lift') {
-		return { suggestedMin: lowest - 20, suggestedMax: highest + 20 };
+		return { suggestedMin: lowest - 10, suggestedMax: highest + 10 };
 	}
 	const kind = loadKindOf(exercise);
+	const padding = isBarbellLift(exercise) ? 5 : 10;
 	return kind === 'weight' || kind === 'added-to-bodyweight'
-		? { suggestedMin: lowest - 10, suggestedMax: highest + 10 }
+		? { suggestedMin: lowest - padding, suggestedMax: highest + padding }
 		: { suggestedMin: 0, suggestedMax: highest + 2 };
 }
 

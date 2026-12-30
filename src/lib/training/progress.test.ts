@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { TrainingLog } from '#lib/data-files/training-log.js';
 import { exercises } from './exercise.js';
-import { headlineSet, progressSeries, summarizePoint } from './progress.js';
+import { headlineSet, progressAxisLabel, progressSeries, summarizePoint } from './progress.js';
 
 const bench = TrainingLog.parse([
 	{
@@ -107,8 +107,8 @@ describe('progressSeries', () => {
 	it('plots the heaviest working set per day, one series per rep count', () => {
 		const series = progressSeries(exercises.bench, bench);
 		expect(series.map(({ label, points }) => [label, points.map((point) => point.value)])).toEqual([
-			['5 reps', [215, 221]],
-			['8 reps', [190]]
+			['5 reps', [97.5, 100]],
+			['8 reps', [86]]
 		]);
 	});
 
@@ -118,7 +118,7 @@ describe('progressSeries', () => {
 			({ count, points }) =>
 				count === 3 && points.every((point) => point.top.variation?.id === 'conventional')
 		);
-		expect(conventionalTriples?.points.map((point) => point.value)).toEqual([300, 305]);
+		expect(conventionalTriples?.points.map((point) => point.value)).toEqual([136, 138.5]);
 	});
 
 	it('does not connect different variations in the same rep range with one trend line', () => {
@@ -174,8 +174,37 @@ describe('summarizePoint', () => {
 		const [fiveReps] = progressSeries(exercises.bench, bench);
 		expect(summarizePoint(fiveReps.points[0])).toEqual({
 			title: 'Fri, Nov 6, 2026',
-			lines: ['215 lb', '1 × 5'],
-			details: ['RPE 7', '+ 1 set at 205 lb', 'Comp standard']
+			lines: ['97.5 kg (215 lb)', '1 × 5'],
+			details: ['RPE 7', '+ 1 set at 93 kg (205 lb)', 'Comp standard']
 		});
+	});
+});
+
+describe('progress units', () => {
+	it('labels barbell axes in kg and accessory axes in lb', () => {
+		expect(progressAxisLabel(exercises.squat)).toBe('Weight (kg)');
+		expect(progressAxisLabel(exercises.deadlift)).toBe('Weight (kg)');
+		expect(progressAxisLabel(exercises['seated-pin-press'])).toBe('Weight (kg)');
+		expect(progressAxisLabel(exercises['leg-press'])).toBe('Weight (lb)');
+		expect(progressAxisLabel(exercises.dip)).toBe('Added weight (lb)');
+	});
+
+	it('plots the seated pin press, a barbell accessory, in kg', () => {
+		const pinPress = TrainingLog.parse([
+			{
+				date: '2026-12-02',
+				exercise: 'seated-pin-press',
+				source: 'trainer-log',
+				setGroups: [{ sets: 1, reps: 5, load: 140 }]
+			}
+		]);
+		const [series] = progressSeries(exercises['seated-pin-press'], pinPress);
+		expect(series.points.map((point) => point.value)).toEqual([63.5]);
+		expect(summarizePoint(series.points[0]).lines[0]).toBe('63.5 kg (140 lb)');
+	});
+
+	it('keeps plotting machine accessories in lb', () => {
+		const [series] = progressSeries(exercises['hamstring-curl'], hamstringCurls);
+		expect(series.points.map((point) => point.value)).toEqual([90]);
 	});
 });

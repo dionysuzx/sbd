@@ -48,7 +48,6 @@ type ExerciseShape = {
 
 export type MainLift = ExerciseShape & {
 	readonly category: 'main-lift';
-	readonly loadShown: 'total' | 'plates-per-side';
 };
 
 export type Accessory = ExerciseShape & {
@@ -60,7 +59,13 @@ export type Accessory = ExerciseShape & {
 
 export type Exercise = MainLift | Accessory;
 
-export const BAR_POUNDS = 45;
+/**
+ * Barbell lifts are loaded with kilo plates, so their loads read kg first with lb
+ * in parentheses. Machine, cable, and dumbbell accessories stay in lb.
+ */
+export function isBarbellLift(exercise: Exercise): boolean {
+	return exercise.category === 'main-lift' || exercise.id === 'seated-pin-press';
+}
 
 export function loadKindOf(exercise: Exercise, variation?: Variation): LoadKind {
 	return variation?.load ?? (exercise.category === 'main-lift' ? 'weight' : exercise.load);
@@ -88,9 +93,8 @@ export function variationIndex(exercise: Exercise, variation: Variation | undefi
 const mainLift = <Id extends ExerciseId>(
 	id: Id,
 	name: string,
-	variations: Variation[],
-	loadShown: MainLift['loadShown'] = 'total'
-): MainLift & { readonly id: Id } => ({ id, name, category: 'main-lift', variations, loadShown });
+	variations: Variation[]
+): MainLift & { readonly id: Id } => ({ id, name, category: 'main-lift', variations });
 
 const accessory = <Id extends ExerciseId>(
 	id: Id,
@@ -107,16 +111,11 @@ const accessory = <Id extends ExerciseId>(
 });
 
 export const exercises: { readonly [Id in ExerciseId]: Exercise & { readonly id: Id } } = {
-	squat: mainLift(
-		'squat',
-		'Squat',
-		[
-			{ id: 'high-bar', label: 'High-bar' },
-			{ id: 'low-bar-belted', label: 'Low-bar (belted)' },
-			{ id: 'paused', label: 'Paused' }
-		],
-		'plates-per-side'
-	),
+	squat: mainLift('squat', 'Squat', [
+		{ id: 'high-bar', label: 'High-bar' },
+		{ id: 'low-bar-belted', label: 'Low-bar (belted)' },
+		{ id: 'paused', label: 'Paused' }
+	]),
 	bench: mainLift('bench', 'Bench', [
 		{ id: 'paused', label: 'Comp standard' },
 		{ id: 'touch-and-go', label: 'Touch-and-go' },

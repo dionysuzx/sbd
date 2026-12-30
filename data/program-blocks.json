@@ -728,7 +728,7 @@
 								"reps": 1,
 								"rpe": 6,
 								"kg": 137.5,
-								"note": "Sina: last warm-up before the opener, same 137.5 as meet day. Belted and unpaused like the meet, wrist wraps on to rehearse meet setup. Last squat session: paused singles 340/345/350 lb (154/156.5/159 kg) @6/7.5/8.5 (Dec 5), a taper drop.",
+								"note": "Sina: last warm-up before the opener, same 137.5 as meet day. Belted and unpaused like the meet, wrist wraps on to rehearse meet setup. Last squat session: paused singles 154/156.5/159 kg (340/345/350 lb) @6/7.5/8.5 (Dec 5), a taper drop.",
 								"last": [
 									{
 										"date": "2026-12-05",
@@ -762,7 +762,7 @@
 								"reps": 3,
 								"rpe": "<=7",
 								"kg": 130,
-								"note": "Trainer's load: about 76% of your ~172 kg estimated comp max, about RPE 6. Belted, no wraps. Last: 3×2 at 335 lb (152 kg) @8 (Dec 1), a taper drop.",
+								"note": "Trainer's load: about 76% of your ~172 kg estimated comp max, about RPE 6. Belted, no wraps. Last: 3×2 at 152 kg (335 lb) @8 (Dec 1), a taper drop.",
 								"ofMax": {
 									"maxKg": 172,
 									"percent": 76,
@@ -794,7 +794,7 @@
 								"reps": 1,
 								"rpe": 7,
 								"kg": 120,
-								"note": "Sina: opener. Same three pauses. Wrist wraps on. Last bench: comp standard doubles 255/255/260 lb (115.5–118 kg) (Dec 5). A single at 120 is a hold in effort, lighter than your 122.5 kg doubles from Nov 29.",
+								"note": "Sina: opener. Same three pauses. Wrist wraps on. Last bench: comp standard doubles 115.5/115.5/118 kg (255/255/260 lb) (Dec 5). A single at 120 is a hold in effort, lighter than your 122.5 kg doubles from Nov 29.",
 								"last": [
 									{
 										"date": "2026-12-05",
@@ -1173,7 +1173,7 @@
 								"exercise": "squat",
 								"sets": 4,
 								"reps": 5,
-								"note": "Straight sets, belted, heeled; no wrist wraps (no heavy top doubles this block). Pick the load by feel off the week's RPE. Last 5s: 295 lb ×5 @8 (Dec 1); meet: 170 kg single @7–8 (Dec 12)."
+								"note": "Straight sets, belted, heeled; no wrist wraps (no heavy top doubles this block). Pick the load by feel off the week's RPE. Last 5s: 134 kg (295 lb) ×5 @8 (Dec 1); meet: 170 kg single @7–8 (Dec 12)."
 							},
 							{
 								"exercise": "rfe-lunge",
@@ -1207,7 +1207,7 @@
 								"exercise": "bench",
 								"sets": 4,
 								"reps": 5,
-								"note": "Comp standard. Last: 230 lb 4×5 @8 (Dec 2); meet: 132.5 kg single @7–8 (Dec 12)."
+								"note": "Comp standard. Last: 104.5 kg (230 lb) 4×5 @8 (Dec 2); meet: 132.5 kg single @7–8 (Dec 12)."
 							},
 							{
 								"exercise": "seated-pin-press",
@@ -1252,7 +1252,7 @@
 								"exercise": "deadlift",
 								"sets": 3,
 								"reps": 5,
-								"note": "Conventional. Same wedge setup every rep, warm-ups included (wedge in, pull slack until the bar clicks). Hook grip on warm-ups and set 1, straps OK on sets 2–3. Last: 319.5 lb (145 kg) 3×5 @7.5 (Dec 3); meet: 172.5 kg single @7–8 (Dec 12). Thumb blister: if it is still raw, use straps on every set this week."
+								"note": "Conventional. Same wedge setup every rep, warm-ups included (wedge in, pull slack until the bar clicks). Hook grip on warm-ups and set 1, straps OK on sets 2–3. Last: 145 kg (319.5 lb) 3×5 @7.5 (Dec 3); meet: 172.5 kg single @7–8 (Dec 12). Thumb blister: if it is still raw, use straps on every set this week."
 							},
 							{
 								"exercise": "pull-up",
@@ -1343,7 +1343,7 @@
 								"exercise": "squat",
 								"sets": 4,
 								"reps": 5,
-								"note": "Straight sets, belted, heeled; no wrist wraps (no heavy top doubles this block). Pick the load by feel off the week's RPE. Last 5s: 295 lb ×5 @8 (Dec 1); meet: 170 kg single @7–8 (Dec 12)."
+								"note": "Straight sets, belted, heeled; no wrist wraps (no heavy top doubles this block). Pick the load by feel off the week's RPE. Last 5s: 134 kg (295 lb) ×5 @8 (Dec 1); meet: 170 kg single @7–8 (Dec 12)."
 							},
 							{
 								"exercise": "rfe-lunge",
@@ -1377,7 +1377,7 @@
 								"exercise": "bench",
 								"sets": 4,
 								"reps": 5,
-								"note": "Ring finger wider grip (ring finger on the smooth ring). Comp standard. Last: 230 lb 4×5 @8 (Dec 2); meet: 132.5 kg single @7–8 (Dec 12)."
+								"note": "Ring finger wider grip (ring finger on the smooth ring). Comp standard. Last: 104.5 kg (230 lb) 4×5 @8 (Dec 2); meet: 132.5 kg single @7–8 (Dec 12)."
 							},
 							{
 								"exercise": "seated-pin-press",
@@ -1422,7 +1422,7 @@
 								"exercise": "deadlift",
 								"sets": 3,
 								"reps": 5,
-								"note": "Conventional. Same wedge setup every rep, warm-ups included (wedge in, pull slack until the bar clicks). Hook grip on warm-ups and set 1, straps OK on sets 2–3. Last: 319.5 lb (145 kg) 3×5 @7.5 (Dec 3); meet: 172.5 kg single @7–8 (Dec 12)."
+								"note": "Conventional. Same wedge setup every rep, warm-ups included (wedge in, pull slack until the bar clicks). Hook grip on warm-ups and set 1, straps OK on sets 2–3. Last: 145 kg (319.5 lb) 3×5 @7.5 (Dec 3); meet: 172.5 kg single @7–8 (Dec 12)."
 							},
 							{
 								"exercise": "pull-up",
@@ -1513,7 +1513,7 @@
 								"exercise": "squat",
 								"sets": 4,
 								"reps": 5,
-								"note": "Straight sets, belted, heeled; no wrist wraps (no heavy top doubles this block). Pick the load by feel off the week's RPE. Last 5s: 295 lb ×5 @8 (Dec 1); meet: 170 kg single @7–8 (Dec 12)."
+								"note": "Straight sets, belted, heeled; no wrist wraps (no heavy top doubles this block). Pick the load by feel off the week's RPE. Last 5s: 134 kg (295 lb) ×5 @8 (Dec 1); meet: 170 kg single @7–8 (Dec 12)."
 							},
 							{
 								"exercise": "rfe-lunge",
@@ -1547,7 +1547,7 @@
 								"exercise": "bench",
 								"sets": 4,
 								"reps": 5,
-								"note": "Ring finger wider grip (ring finger on the smooth ring). Comp standard. Last: 230 lb 4×5 @8 (Dec 2); meet: 132.5 kg single @7–8 (Dec 12)."
+								"note": "Ring finger wider grip (ring finger on the smooth ring). Comp standard. Last: 104.5 kg (230 lb) 4×5 @8 (Dec 2); meet: 132.5 kg single @7–8 (Dec 12)."
 							},
 							{
 								"exercise": "seated-pin-press",
@@ -1591,7 +1591,7 @@
 								"exercise": "deadlift",
 								"sets": 3,
 								"reps": 5,
-								"note": "Conventional. Same wedge setup every rep, warm-ups included (wedge in, pull slack until the bar clicks). Hook grip on warm-ups and set 1, straps OK on sets 2–3. Last: 319.5 lb (145 kg) 3×5 @7.5 (Dec 3); meet: 172.5 kg single @7–8 (Dec 12)."
+								"note": "Conventional. Same wedge setup every rep, warm-ups included (wedge in, pull slack until the bar clicks). Hook grip on warm-ups and set 1, straps OK on sets 2–3. Last: 145 kg (319.5 lb) 3×5 @7.5 (Dec 3); meet: 172.5 kg single @7–8 (Dec 12)."
 							},
 							{
 								"exercise": "pull-up",

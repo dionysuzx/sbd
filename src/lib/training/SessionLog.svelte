@@ -74,7 +74,7 @@
 				<tr>
 					<th scope="col">Date</th>
 					<th scope="col">{tab.exerciseHeading}</th>
-					<th scope="col">Weight (lb)</th>
+					<th scope="col">Weight</th>
 					<th scope="col">Sets × reps</th>
 					<th scope="col">RPE</th>
 					<th scope="col">Variation</th>
@@ -102,7 +102,7 @@
 								{/if}
 							</td>
 							<td class="nowrap">{session.exercise.name}</td>
-							<td class="nowrap">{abbreviateLoad(group.load)}</td>
+							<td class="nowrap">{abbreviateLoad(group.load, session.exercise)}</td>
 							<td class="nowrap">{describeVolume(group)}{group.warmup ? ' (warm-up)' : ''}</td>
 							<td class="nowrap">{group.rpe ?? ''}</td>
 							<td>{group.variation?.label ?? '—'}</td>

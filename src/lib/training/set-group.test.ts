@@ -35,13 +35,19 @@ const birdDog = firstSetOf('bird-dog-row');
 const squat = firstSetOf('squat');
 
 describe('set group descriptions', () => {
-	it('shows squat loads as plates per side on a 45 lb bar', () => {
-		expect(describeLoad(squat.load, exercises.squat)).toBe('245 lb (100/side + 45 bar)');
+	it('shows barbell loads kg first with the logged pounds in parentheses', () => {
+		expect(describeLoad(squat.load, exercises.squat)).toBe('111 kg (245 lb)');
+		expect(abbreviateLoad(squat.load, exercises.squat)).toBe('111 kg (245 lb)');
+	});
+
+	it('keeps machine and dumbbell accessory loads in pounds only', () => {
+		expect(describeLoad(birdDog.load, exercises['bird-dog-row'])).toBe('20 lb');
+		expect(abbreviateLoad(birdDog.load, exercises['bird-dog-row'])).toBe('20');
 	});
 
 	it('shows weight added to bodyweight', () => {
 		expect(describeLoad(dip.load, exercises.dip)).toBe('Bodyweight + 45 lb');
-		expect(abbreviateLoad(dip.load)).toBe('BW + 45');
+		expect(abbreviateLoad(dip.load, exercises.dip)).toBe('BW + 45');
 	});
 
 	it('marks per-side reps on unilateral exercises', () => {

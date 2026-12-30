@@ -1,6 +1,7 @@
 import { formatLongDate } from '#lib/calendar-date.js';
-import { formatPounds } from '#lib/mass.js';
+import { formatBarbellLoad, formatPounds, kilogramsOf } from '#lib/mass.js';
 import {
+	isBarbellLift,
 	loadKindOf,
 	measureOf,
 	variationIndex,
@@ -29,14 +30,16 @@ export type ProgressSeries = {
 	readonly points: readonly ProgressPoint[];
 };
 
-function progressValue(group: SetGroup): number {
-	return loadPounds(group.load) ?? group.effort.count;
+function progressValue(exercise: Exercise, group: SetGroup): number {
+	const pounds = loadPounds(group.load);
+	if (pounds === undefined) return group.effort.count;
+	return isBarbellLift(exercise) ? kilogramsOf(pounds) : pounds;
 }
 
 export function progressAxisLabel(exercise: Exercise): string {
 	switch (loadKindOf(exercise)) {
 		case 'weight':
-			return 'Weight (lb)';
+			return isBarbellLift(exercise) ? 'Weight (kg)' : 'Weight (lb)';
 		case 'added-to-bodyweight':
 			return 'Added weight (lb)';
 		default:
@@ -45,7 +48,11 @@ export function progressAxisLabel(exercise: Exercise): string {
 }
 
 const heaviest = (groups: readonly SetGroup[]) =>
-	groups.reduce((best, group) => (progressValue(group) > progressValue(best) ? group : best));
+	groups.reduce((best, group) =>
+		(loadPounds(group.load) ?? group.effort.count) > (loadPounds(best.load) ?? best.effort.count)
+			? group
+			: best
+	);
 
 function chartsByWeight(exercise: Exercise): boolean {
 	const kind = loadKindOf(exercise);
@@ -79,7 +86,7 @@ export function progressSeries(exercise: Exercise, sessions: readonly Session[])
 				variation: top.variation,
 				points: []
 			};
-			line.points.push({ session, value: progressValue(top), top, groups });
+			line.points.push({ session, value: progressValue(exercise, top), top, groups });
 			lines.set(key, line);
 		}
 	}
@@ -118,7 +125,7 @@ export function summarizePoint(point: ProgressPoint): PointSummary {
 		.sort(([a], [b]) => b - a)
 		.map(([pounds, same]) => {
 			const sets = same.reduce((total, group) => total + group.sets, 0);
-			return `${sets} set${sets === 1 ? '' : 's'} at ${formatPounds(pounds)} lb`;
+			return `${sets} set${sets === 1 ? '' : 's'} at ${isBarbellLift(session.exercise) ? formatBarbellLoad(pounds) : `${formatPounds(pounds)} lb`}`;
 		});
 	const rpes = unique(atTopLoad.flatMap((group) => (group.rpe === undefined ? [] : [group.rpe])));
 	const variations = unique(

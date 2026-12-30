@@ -34,10 +34,10 @@ describe('isEmptyBar', () => {
 });
 
 describe('describeLoad', () => {
-	it('shows kilos with rounded pounds', () => {
+	it('shows kilos first with pounds to the nearest half pound', () => {
 		expect(describeLoad(20)).toBe('20 kg (44 lb)');
 		expect(describeLoad(137.5)).toBe('137.5 kg (303 lb)');
-		expect(describeLoad(150)).toBe('150 kg (331 lb)');
+		expect(describeLoad(150)).toBe('150 kg (330.5 lb)');
 	});
 });
 

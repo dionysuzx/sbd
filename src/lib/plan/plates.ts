@@ -1,5 +1,5 @@
 import type { z } from 'zod';
-import { formatPounds, kilogramsToPounds } from '#lib/mass.js';
+import { formatKilogramLoad } from '#lib/mass.js';
 
 export type Kilograms = number & z.$brand<'Kilograms'>;
 
@@ -63,5 +63,5 @@ export function describePlates(side: readonly Plate[]): string {
 }
 
 export function describeLoad(kg: number): string {
-	return `${kg} kg (${formatPounds(Math.round(kilogramsToPounds(kg)))} lb)`;
+	return formatKilogramLoad(kg);
 }
