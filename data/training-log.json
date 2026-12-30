@@ -2882,5 +2882,28 @@
 				"note": "120 kg (two red plates per side). First session back to sumo per Sina's 'go light' guidance. Belted, hook grip with ring finger straddling the smooth/knurling border (pinky on knurling). Knee felt fine. RPE assumed at light target (5-6); not reported."
 			}
 		]
+	},
+	{
+		"date": "2026-12-29",
+		"exercise": "squat",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 10,
+				"load": 275,
+				"rpe": 8.5,
+				"variation": "low-bar-belted",
+				"note": "Tuesday-night session done around 2 AM. First time squatting in flat shoes; felt good. RPE not reported; assumed 8.5 (a bit under the second set)."
+			},
+			{
+				"sets": 1,
+				"reps": 10,
+				"load": 275,
+				"rpe": 9,
+				"variation": "low-bar-belted",
+				"note": "Flat shoes. David reported about RPE 9.25 (logged as 9). Third set skipped by coaching call."
+			}
+		]
 	}
 ]
