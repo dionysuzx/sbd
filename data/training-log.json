@@ -2654,6 +2654,181 @@
 		]
 	},
 	{
+		"date": "2026-12-07",
+		"exercise": "deadlift",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 292,
+				"rpe": 6,
+				"variation": "conventional",
+				"note": "132.5 kg (red 25 + red 25 + white 5 + chrome 1.25 kg per side; gym bar, no collars). Belted, hook grip, no straps. David loaded the meet-bar plate combination on the gym bar, so this single was 132.5 kg instead of the planned 137.5 kg; he went straight to the back-offs. RPE assumed at target (6)."
+			},
+			{
+				"sets": 2,
+				"reps": 3,
+				"load": 286.5,
+				"rpe": 6,
+				"variation": "conventional",
+				"note": "130 kg (red 25 + red 25 + white 5 kg per side; gym bar, no collars). Back-offs. Assumed as prescribed. RPE assumed at target (6)."
+			}
+		]
+	},
+	{
+		"date": "2026-12-07",
+		"exercise": "hamstring-curl",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 2,
+				"reps": 15,
+				"load": 45,
+				"rpe": 6.5,
+				"variation": "lying",
+				"note": "Optional pump. David asked for the weight during the workout and later said he was done. Assumed as prescribed. RPE assumed at target (6\u20137), logged as 6.5."
+			}
+		]
+	},
+	{
+		"date": "2026-12-07",
+		"exercise": "side-plank",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 2,
+				"reps": 5,
+				"note": "Per side. Exhale fully and reach. Assumed as prescribed: the site listed 2 sets of 5; Sina's plan was 1\u20132 sets of 5. RPE not reported."
+			}
+		]
+	},
+	{
+		"date": "2026-12-12",
+		"exercise": "squat",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 330.5,
+				"variation": "low-bar-belted",
+				"note": "150 kg (red 25 + red 25 + green 10 + black 2.5 kg per side; meet bar with collars). King Prime Classic attempt 1, white lights. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 352.5,
+				"variation": "low-bar-belted",
+				"note": "160 kg (red 25 + red 25 + yellow 15 + black 2.5 kg per side; meet bar with collars). King Prime Classic attempt 2, white lights. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 375,
+				"rpe": 7.5,
+				"variation": "low-bar-belted",
+				"note": "170 kg (red 25 + red 25 + blue 20 + black 2.5 kg per side; meet bar with collars). King Prime Classic attempt 3, white lights. David said all his thirds looked like RPE 7\u20138; logged as the midpoint 7.5."
+			}
+		]
+	},
+	{
+		"date": "2026-12-12",
+		"exercise": "bench",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 264.5,
+				"variation": "paused",
+				"note": "120 kg (red 25 + blue 20 + black 2.5 kg per side; meet bar with collars). King Prime Classic attempt 1, white lights. Comp standard. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 281,
+				"variation": "paused",
+				"note": "127.5 kg (red 25 + red 25 + chrome 1.25 kg per side; meet bar with collars). King Prime Classic attempt 2, white lights. Comp standard. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 292,
+				"rpe": 7.5,
+				"variation": "paused",
+				"note": "132.5 kg (red 25 + red 25 + black 2.5 + chrome 1.25 kg per side; meet bar with collars). King Prime Classic attempt 3, white lights. Comp standard. David said all his thirds looked like RPE 7\u20138; logged as the midpoint 7.5."
+			}
+		]
+	},
+	{
+		"date": "2026-12-12",
+		"exercise": "deadlift",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 330.5,
+				"rpe": 6,
+				"variation": "conventional",
+				"note": "150 kg (red 25 + red 25 + green 10 + black 2.5 kg per side; meet bar with collars). King Prime Classic attempt 1, white lights. RPE assumed at target (6)."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 358.5,
+				"variation": "conventional",
+				"note": "162.5 kg (red 25 + red 25 + yellow 15 + black 2.5 + chrome 1.25 kg per side; meet bar with collars). King Prime Classic attempt 2, white lights. RPE not reported."
+			},
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 380.5,
+				"rpe": 7.5,
+				"variation": "conventional",
+				"note": "172.5 kg (red 25 + red 25 + blue 20 + black 2.5 + chrome 1.25 kg per side; meet bar with collars). King Prime Classic attempt 3, white lights. David said all his thirds looked like RPE 7\u20138; logged as the midpoint 7.5."
+			}
+		]
+	},
+	{
+		"date": "2026-12-14",
+		"exercise": "squat",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 2,
+				"reps": 5,
+				"load": 286.5,
+				"rpe": 7,
+				"variation": "low-bar-belted",
+				"note": "130 kg (red 25 + red 25 + white 5 kg per side; gym bar, no collars). Belted, no wrist wraps. David reported RPE 7. Reps assumed 5 as prescribed; two sets inferred from David saying he might change load for the last 2 sets of the planned 4."
+			},
+			{
+				"sets": 1,
+				"reps": 5,
+				"load": 275.5,
+				"variation": "low-bar-belted",
+				"note": "125 kg (red 25 + red 25 + black 2.5 kg per side; gym bar, no collars). Belted, no wrist wraps. Third set at 125 kg inferred: David planned to drop to this load, then said he had one set left out of the planned 4. Reps assumed 5 as prescribed. Final set skipped because of a mild headache. RPE not reported."
+			}
+		]
+	},
+	{
+		"date": "2026-12-18",
+		"exercise": "deadlift",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 5,
+				"load": 345,
+				"rpe": 8,
+				"variation": "conventional",
+				"note": "Deadlift day moved from Dec 17. David reported 345 lb at RPE 8. Sets and reps assumed 3\u00d75 as prescribed."
+			}
+		]
+	},
+	{
 		"date": "2026-12-21",
 		"exercise": "squat",
 		"source": "trainer-log",
