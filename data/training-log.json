@@ -3202,5 +3202,34 @@
 				"note": "Back-offs after the 295 single, two 45s per side, comp standard. David reported about RPE 7."
 			}
 		]
+	},
+	{
+		"date": "2026-12-30",
+		"exercise": "rfe-lunge",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 12,
+				"load": 50,
+				"rpe": 7.5,
+				"variation": "hand-support",
+				"note": "Slow tempo, hand support. Assumed done as prescribed (3x12-15 at 50 lb), logged at the low end of 12 reps. RPE assumed at target (7-8)."
+			}
+		]
+	},
+	{
+		"date": "2026-12-30",
+		"exercise": "quad-extension",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 2,
+				"reps": 15,
+				"load": 105,
+				"rpe": 6.5,
+				"note": "Bumped from 90. Reps assumed as prescribed (2x15). David reported about RPE 6.5 and said to go higher next time."
+			}
+		]
 	}
 ]
