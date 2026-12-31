@@ -3179,5 +3179,20 @@
 				"note": "Flat shoes. David reported about RPE 9.25 (logged as 9). Third set skipped by coaching call."
 			}
 		]
+	},
+	{
+		"date": "2026-12-30",
+		"exercise": "bench",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 1,
+				"reps": 1,
+				"load": 295,
+				"rpe": 9.5,
+				"variation": "ring-finger-wider-grip",
+				"note": "Heavy single, lb plates (45 bar + two 45s, 25, 10 per side), paused comp standard, wrist wraps. David reported RPE 9.5. Planned 315 attempt skipped based on this single. First heavy single with the ring-finger wider grip; came about 17 hours after a 2x10 squat session."
+			}
+		]
 	}
 ]
