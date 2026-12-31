@@ -3231,5 +3231,20 @@
 				"note": "Bumped from 90. Reps assumed as prescribed (2x15). David reported about RPE 6.5 and said to go higher next time."
 			}
 		]
+	},
+	{
+		"date": "2026-12-30",
+		"exercise": "hammer-strength-prone-row",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 2,
+				"reps": 12,
+				"load": 270,
+				"rpe": 8,
+				"variation": "neutral-inner",
+				"note": "Three plates per side (270 total). Done one arm at a time, 2x12 each arm, up from 3x10 last time. Felt amazing. Handles assumed neutral inner like last time. RPE not reported; assumed 8."
+			}
+		]
 	}
 ]
