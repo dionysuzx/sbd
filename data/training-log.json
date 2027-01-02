@@ -3246,5 +3246,28 @@
 				"note": "Three plates per side (270 total). Done one arm at a time, 2x12 each arm, up from 3x10 last time. Felt amazing. Handles assumed neutral inner like last time. RPE not reported; assumed 8."
 			}
 		]
+	},
+	{
+		"date": "2027-01-01",
+		"exercise": "bench",
+		"source": "trainer-log",
+		"setGroups": [
+			{
+				"sets": 3,
+				"reps": 5,
+				"load": 225,
+				"rpe": 7,
+				"variation": "middle-finger-feet-up",
+				"note": "Middle finger on the smooth ring, feet up on the bench. Two 45s per side. RPE not reported; assumed 7."
+			},
+			{
+				"sets": 2,
+				"reps": 10,
+				"load": 185,
+				"rpe": 7.5,
+				"variation": "middle-finger-touch-and-go",
+				"note": "Middle finger on the smooth ring, feet down, touch-and-go. A 45 and a 25 per side. RPE not reported; assumed 7.5."
+			}
+		]
 	}
 ]

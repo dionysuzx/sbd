@@ -119,7 +119,9 @@ export const exercises: { readonly [Id in ExerciseId]: Exercise & { readonly id:
 	bench: mainLift('bench', 'Bench', [
 		{ id: 'paused', label: 'Comp standard' },
 		{ id: 'touch-and-go', label: 'Touch-and-go' },
-		{ id: 'ring-finger-wider-grip', label: 'Ring finger wider grip' }
+		{ id: 'ring-finger-wider-grip', label: 'Ring finger wider grip' },
+		{ id: 'middle-finger-feet-up', label: 'Middle finger wider grip, feet up' },
+		{ id: 'middle-finger-touch-and-go', label: 'Middle finger wider grip, touch-and-go' }
 	]),
 	deadlift: mainLift('deadlift', 'Deadlift', [
 		{ id: 'conventional', label: 'Conventional' },
